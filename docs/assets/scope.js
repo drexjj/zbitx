@@ -18,12 +18,12 @@
   function grid() {
     const step = 48 * dpr;
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(184,242,124,.07)';
+    ctx.strokeStyle = 'rgba(210,230,176,.07)';
     ctx.beginPath();
     for (let x = (w / 2) % step; x < w; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
     for (let y = (h / 2) % step; y < h; y += step) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(184,242,124,.14)';
+    ctx.strokeStyle = 'rgba(210,230,176,.14)';
     ctx.beginPath(); ctx.moveTo(0, h * .38); ctx.lineTo(w, h * .38); ctx.moveTo(0, h * .78); ctx.lineTo(w, h * .78); ctx.stroke();
   }
 
@@ -54,7 +54,7 @@
     const mid = h * .38, amp = h * .2;
     // SSB: a fast carrier inside the moving voice envelope
     trace(x => mid + Math.sin(x * .18 * (1 / dpr) * 2 + t * 9) * amp * env(x / dpr, t),
-      'rgba(184,242,124,.7)', 'rgba(184,242,124,.55)', 1);
+      'rgba(210,230,176,.45)', 'rgba(210,230,176,.4)', 1);
     // CW: keyed square-edged tone scrolling left
     const unit = 22 * dpr, base = h * .78, a = h * .07;
     trace(x => {

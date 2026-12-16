@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PA Hardware Calibration · zBitx manual</title>
 <meta name="description" content="Each zBitx leaves the factory with calibrated PA (power amplifier) values. They are stored in a file that the zBitx application reads when it starts. You may need to recalibrate if that file is corrup">
-<meta name="theme-color" content="#0b2c21">
+<meta name="theme-color" content="#1a1e1d">
 <link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
 <link rel="stylesheet" href="manual.css">
@@ -112,14 +112,14 @@ ssb_val=x.x
 hw=x
 [tcxo]
 cal=xxx</code></p>
-<p>and any TCI or HPSDR settings you added (see <a href="TCI-and-SDR-Apps.html#advanced-settings">TCI &amp; SDR Apps</a>). Before you start, <strong>copy <code>hw_settings.ini</code> somewhere safe</strong>. Afterwards, open both files in a text editor and copy back every line that's missing from the new file:</p>
+<p>and any TCI or HPSDR settings you added (see <a href="TCI-and-SDR-Apps.html#advanced-settings">TCI &amp; SDR Apps</a>). Before you start, <strong>copy <code>hw_settings.ini</code> somewhere safe</strong>. Afterward, open both files in a text editor and copy back every line that's missing from the new file:</p>
 <ul>
 <li>Paste them at the <strong>top of the file</strong>, after <code>bfo_freq=</code> and <strong>above the first <code>[tx_band]</code></strong>.</li>
 <li>Put the plain <code>name=value</code> lines first, and the <code>[tcxo]</code> header with its <code>cal=</code> line last, just before the first <code>[tx_band]</code>. <code>cal=</code> is ignored if it isn't directly under <code>[tcxo]</code>.</li>
 <li>Keep the new <code>scale=</code> values. Those are the new calibration.</li>
 </ul>
 </blockquote>
-<p>If you want to adjust a particular band afterwards, use the manual procedure below.</p>
+<p>If you want to adjust a particular band afterward, use the manual procedure below.</p>
 <hr>
 <h2 id="manual-calibration-hw-calibrator">Manual Calibration (HW Calibrator)<a class="hl" href="#manual-calibration-hw-calibrator" aria-label="Link to this section">#</a></h2>
 <h3 id="what-you-need">What You Need<a class="hl" href="#what-you-need" aria-label="Link to this section">#</a></h3>

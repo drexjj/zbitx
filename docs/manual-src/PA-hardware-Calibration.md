@@ -64,13 +64,13 @@ The app asks you to confirm these pre‑flight safety checks before it will begi
 > cal=xxx
 > ```
 >
-> and any TCI or HPSDR settings you added (see [TCI & SDR Apps](TCI-and-SDR-Apps#advanced-settings)). Before you start, **copy `hw_settings.ini` somewhere safe**. Afterwards, open both files in a text editor and copy back every line that's missing from the new file:
+> and any TCI or HPSDR settings you added (see [TCI & SDR Apps](TCI-and-SDR-Apps#advanced-settings)). Before you start, **copy `hw_settings.ini` somewhere safe**. Afterward, open both files in a text editor and copy back every line that's missing from the new file:
 >
 > - Paste them at the **top of the file**, after `bfo_freq=` and **above the first `[tx_band]`**.
 > - Put the plain `name=value` lines first, and the `[tcxo]` header with its `cal=` line last, just before the first `[tx_band]`. `cal=` is ignored if it isn't directly under `[tcxo]`.
 > - Keep the new `scale=` values. Those are the new calibration.
 
-If you want to adjust a particular band afterwards, use the manual procedure below.
+If you want to adjust a particular band afterward, use the manual procedure below.
 
 ---
 

@@ -104,7 +104,7 @@ With DRIVE and MIC at 0 and no audio, the PA has no signal to amplify. The only 
 4. Unkey.
 
 > [!WARNING]
-> **Never let the bias go more than 200 mA above idle.** The current rises steeply near the top of the trimmer's range. If the reading jumps or keeps climbing on its own, unkey immediately and turn the trimmer back towards minimum.
+> **Never let the bias go more than 200 mA above idle.** The current rises steeply near the top of the trimmer's range. If the reading jumps or keeps climbing on its own, unkey immediately and turn the trimmer back toward minimum.
 
 ### 5. Check that it's stable
 
@@ -153,7 +153,7 @@ New transistors don't have exactly the same gain as the old ones, so the per‑b
 | Current jumps by far more than 200 mA | Unkey at once and turn to minimum. Check for a shorted transistor or a solder bridge before trying again. |
 | Bias creeps upward while keyed | Bias too high, or poor cooling. Turn it down, and on the v1 make sure a fan is blowing on the PA. |
 | Plenty of current but little RF output | A final mounted or soldered wrongly, or a problem in the output transformer or low‑pass filters. |
-| Output fine but SSB sounds distorted | Bias too low. Bring it towards the middle of the window (about +150 mA). |
+| Output fine but SSB sounds distorted | Bias too low. Bring it toward the middle of the window (about +150 mA). |
 
 ---
 

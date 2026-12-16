@@ -103,7 +103,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · zBitx manual</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0b2c21">
+<meta name="theme-color" content="#1a1e1d">
 <link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
 <link rel="stylesheet" href="manual.css">

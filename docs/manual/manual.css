@@ -1,7 +1,7 @@
-:root { --bg: #f3f5ee; --panel: #ffffff; --line: #d8ddd1; --text: #14201a; --muted: #56665c;
-  --accent: #1f6b4c; --amber: #ff5b1f; --code: #e9eee5; --bar: #0b2c21; }
+:root { --bg: #f6f6f3; --panel: #ffffff; --line: #dededa; --text: #1c201e; --muted: #5c6360;
+  --accent: #3b6b57; --amber: #ff5b1f; --code: #ecece8; --bar: #1a1e1d; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0c1511; --panel: #12201a; --line: #23362c; --text: #e6eee8; --muted: #93a69a; --accent: #6fd39f; --amber: #ff7a45; --code: #07130e; }
+  :root { --bg: #131514; --panel: #1b1e1d; --line: #2e3231; --text: #e8eae9; --muted: #a0a6a3; --accent: #9cc7b2; --amber: #ff7a45; --code: #121514; }
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 70px; }
@@ -102,12 +102,12 @@ blockquote.alert.caution .alert-t { color: #e5484d; }
 /* zBitx: forest header bar, orange rule, Space Grotesk headings */
 .top { background: var(--bar); border-bottom: 3px solid var(--amber); }
 .top .brand, .top .brand b { color: #fff; font-family: "Space Grotesk", "Inter", sans-serif; }
-.top .brand span { color: #b8f27c; border-left-color: #2c5a48; }
-.top .out { color: #cfe0d6; }
-.top .search input { background: #0f3b2c; border-color: #2c5a48; color: #fff; }
-.top .search input::placeholder { color: #9fc2ae; }
+.top .brand span { color: #d2e6b0; border-left-color: #3b4340; }
+.top .out { color: #d8dcda; }
+.top .search input { background: #252b29; border-color: #3b4340; color: #fff; }
+.top .search input::placeholder { color: #a6aeaa; }
 .top .search input:focus { outline-color: var(--amber); }
-details.side-menu > summary { border-color: #2c5a48; }
+details.side-menu > summary { border-color: #3b4340; }
 details.side-menu > summary span { background: #fff; }
 article h1, article h2, article h3 { font-family: "Space Grotesk", "Inter", sans-serif; letter-spacing: -.015em; }
 article h2 { border-bottom: 0; }
@@ -115,6 +115,6 @@ article h2::before { content: ""; display: block; width: 36px; height: 4px; back
 .side a[aria-current="page"] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; }
 #results .hit:hover, #results .hit.on { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 #results mark { background: color-mix(in srgb, var(--amber) 30%, transparent); }
-pre { background: #0b2c21; color: #b8f27c; border-color: #0b2c21; }
+pre { background: #1a1e1d; color: #d2e6b0; border-color: #1a1e1d; }
 th { background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
 blockquote { border-left-color: var(--accent); }

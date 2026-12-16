@@ -40,7 +40,7 @@ There is currently no iPhone version.
 ## Quick start (home WiFi)
 
 1. **Connect the radio to WiFi** ([WiFi Setup](WiFi-Setup)) and set your **passkey** under **Menu → SETUP**.
-2. **Check the web interface works.** On your phone's browser, open `https://zbitx.local:8443`, accept the certificate warning, and log in. If this works, the app will too. **Close the browser tab afterwards** (see *One session at a time* below).
+2. **Check the web interface works.** On your phone's browser, open `https://zbitx.local:8443`, accept the certificate warning, and log in. If this works, the app will too. **Close the browser tab afterward** (see *One session at a time* below).
 3. **Install the app.** On your phone, open
    **[zBitx-Remote.apk (latest)](https://github.com/drexjj/zbitx-remote/releases/latest/download/zBitx-Remote.apk)**
    and open the downloaded file. The app isn't on the Play Store, so Android will ask you to allow installs from your browser, and Play Protect may warn that it doesn't recognize the app. Choose **Install anyway**.
