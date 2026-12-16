@@ -1,11 +1,11 @@
-:root { --bg: #0b0f14; --panel: #111a23; --line: #22303d; --text: #e6edf3; --muted: #8b9aab;
-  --accent: #19d0fc; --amber: #fdb906; --code: #0f1720; }
-@media (prefers-color-scheme: light) {
-  :root { --bg: #ffffff; --panel: #f4f6f9; --line: #d9e0e7; --text: #18212b; --muted: #5b6977; --accent: #0070c9; --amber: #a86d00; --code: #f2f4f7; }
+:root { --bg: #f3f5ee; --panel: #ffffff; --line: #d8ddd1; --text: #14201a; --muted: #56665c;
+  --accent: #1f6b4c; --amber: #ff5b1f; --code: #e9eee5; --bar: #0b2c21; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0c1511; --panel: #12201a; --line: #23362c; --text: #e6eee8; --muted: #93a69a; --accent: #6fd39f; --amber: #ff7a45; --code: #07130e; }
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 70px; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; padding: 10px 20px;
@@ -22,7 +22,7 @@ a:hover { text-decoration: underline; }
 #results { position: absolute; left: 0; right: 0; top: 44px; max-height: 70vh; overflow: auto; background: var(--panel);
   border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,.35); padding: 6px; }
 #results .hit { display: block; padding: 8px 10px; border-radius: 6px; color: var(--text); }
-#results .hit:hover, #results .hit.on { background: rgba(25,208,252,.14); text-decoration: none; }
+#results .hit:hover, #results .hit.on { background: rgba(31,107,76,.12); text-decoration: none; }
 #results .hit b { display: block; }
 #results .pg { display: block; font-size: .8rem; color: var(--muted); }
 #results .sn { display: block; font-size: .85rem; color: var(--muted); }
@@ -39,7 +39,7 @@ a:hover { text-decoration: underline; }
 .side ul { list-style: none; margin: 0; padding: 0; }
 .side li a { display: block; padding: 3px 8px; border-radius: 6px; color: var(--text); }
 .side li a:hover { background: var(--panel); text-decoration: none; }
-.side a[aria-current="page"] { background: rgba(25,208,252,.16); color: var(--accent); }
+.side a[aria-current="page"] { background: rgba(31,107,76,.14); color: var(--accent); }
 .side .ver { color: var(--muted); font-size: .8rem; margin-top: 20px; }
 main { padding: 10px 40px 60px; min-width: 0; }
 article { max-width: 860px; }
@@ -98,3 +98,23 @@ blockquote.alert.warning, blockquote.alert.important { border-left-color: var(--
 blockquote.alert.warning .alert-t, blockquote.alert.important .alert-t { color: var(--amber); }
 blockquote.alert.caution { border-left-color: #e5484d; }
 blockquote.alert.caution .alert-t { color: #e5484d; }
+
+/* zBitx: forest header bar, orange rule, Space Grotesk headings */
+.top { background: var(--bar); border-bottom: 3px solid var(--amber); }
+.top .brand, .top .brand b { color: #fff; font-family: "Space Grotesk", "Inter", sans-serif; }
+.top .brand span { color: #b8f27c; border-left-color: #2c5a48; }
+.top .out { color: #cfe0d6; }
+.top .search input { background: #0f3b2c; border-color: #2c5a48; color: #fff; }
+.top .search input::placeholder { color: #9fc2ae; }
+.top .search input:focus { outline-color: var(--amber); }
+details.side-menu > summary { border-color: #2c5a48; }
+details.side-menu > summary span { background: #fff; }
+article h1, article h2, article h3 { font-family: "Space Grotesk", "Inter", sans-serif; letter-spacing: -.015em; }
+article h2 { border-bottom: 0; }
+article h2::before { content: ""; display: block; width: 36px; height: 4px; background: var(--amber); border-radius: 2px; margin-bottom: 12px; }
+.side a[aria-current="page"] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; }
+#results .hit:hover, #results .hit.on { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+#results mark { background: color-mix(in srgb, var(--amber) 30%, transparent); }
+pre { background: #0b2c21; color: #b8f27c; border-color: #0b2c21; }
+th { background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+blockquote { border-left-color: var(--accent); }
