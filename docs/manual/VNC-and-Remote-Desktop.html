@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VNC &amp; Remote Desktop · zBitx manual</title>
+<meta name="description" content="The Raspberry Pi inside the zBitx has its own graphical desktop , where ham applications like zBitx Toolbox and the zBitx are installed. You can open that desktop inside your web browser using the bui">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html" aria-current="page">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-the-vnc-button-does">What the VNC button does</a><a href="#opening-the-desktop">Opening the desktop</a><a href="#closing-the-desktop--and-why-it-matters">Closing the desktop — and why it matters</a><a href="#running-apps-on-the-desktop">Running apps on the desktop</a><a href="#performance-notes">Performance notes</a><a href="#troubleshooting">Troubleshooting</a></nav><article><h1 id="vnc--remote-desktop">VNC &amp; Remote Desktop<a class="hl" href="#vnc--remote-desktop" aria-label="Link to this section">#</a></h1>
+<p>The Raspberry Pi inside the zBitx has its own <strong>graphical desktop</strong>, where ham applications like zBitx Toolbox and the zBitx are installed. You can open that desktop <strong>inside your web browser</strong> using the built‑in VNC feature — no extra software on your device.</p>
+<hr>
+<h2 id="what-the-vnc-button-does">What the VNC button does<a class="hl" href="#what-the-vnc-button-does" aria-label="Link to this section">#</a></h2>
+<p>In the <a href="Voice-and-Digital-Modes.html">web interface</a>, the <strong>VNC</strong> button launches the <strong>Main Desktop</strong> — the Pi's graphical environment — in a new browser window. From there you can run and interact with the desktop apps as if you had a monitor and mouse plugged into the Pi.</p>
+<hr>
+<h2 id="opening-the-desktop">Opening the desktop<a class="hl" href="#opening-the-desktop" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Make sure the radio is on your network (<a href="WiFi-Setup.html">WiFi Setup</a>).</li>
+<li>Open the <a href="Voice-and-Digital-Modes.html">web interface</a> at <strong>https://zbitx.local:8443</strong> and log in. If that name doesn't resolve on your network, use the IP address shown in the WiFi menu instead (see the certificate note below).</li>
+<li>Click the <strong>VNC</strong> button.</li>
+<li>The desktop starts up (this takes a few seconds while the virtual display comes up) and opens in a <strong>new browser window</strong>.</li>
+<li>Interact with the desktop — launch WSJT‑X, adjust settings, whatever you need.</li>
+</ol>
+<blockquote>
+<p><strong>Certificate note:</strong> Since v5.11 the radio's SSL certificate is issued for the name <code>zbitx.local</code>. Connecting by name is preferred. If you connect by IP address instead, your browser may warn that the certificate doesn't match the site name — that's expected, and you can proceed.</p>
+</blockquote>
+<hr>
+<h2 id="closing-the-desktop--and-why-it-matters">Closing the desktop — and why it matters<a class="hl" href="#closing-the-desktop--and-why-it-matters" aria-label="Link to this section">#</a></h2>
+<p>When you're done, <strong>close the VNC browser window</strong>. This is important: closing that window tells the radio to <strong>shut down the virtual display and free up its resources</strong>.</p>
+<ul>
+<li>The virtual desktop uses memory and CPU on the little Pi Zero 2 W.</li>
+<li>Leaving it running in the background steals resources from the radio's real‑time signal processing.</li>
+<li>Closing the window cleanly tears it down automatically, so the radio gets those resources back.</li>
+</ul>
+<p>The VNC button's status indicator will return to its normal state once the display has been shut down.</p>
+<hr>
+<h2 id="running-apps-on-the-desktop">Running apps on the desktop<a class="hl" href="#running-apps-on-the-desktop" aria-label="Link to this section">#</a></h2>
+<p>Once you're in the desktop you can use the installed ham applications. Audio and CAT between these apps and the radio are handled internally on the Pi — you don't need extra cables or adapters. For example, WSJT‑X can decode the radio's audio and key it for transmit, all within the Pi.</p>
+<p>See <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a> for more on running third‑party software.</p>
+<hr>
+<h2 id="performance-notes">Performance notes<a class="hl" href="#performance-notes" aria-label="Link to this section">#</a></h2>
+<p>The Pi Zero 2 W is a modest computer running a real‑time radio <em>and</em> a graphical desktop at the same time. A few realities:</p>
+<ul>
+<li>Expect the desktop to feel <strong>slower</strong> than a normal PC — it's sharing a small processor with the radio.</li>
+<li>Heavy desktop use can affect radio performance. If you notice the radio getting sluggish, <strong>close the VNC window</strong> to give resources back.</li>
+<li>For the smoothest experience, do your desktop configuration (e.g. setting up WSJT‑X) when you're not in the middle of critical operating.</li>
+</ul>
+<hr>
+<h2 id="troubleshooting">Troubleshooting<a class="hl" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VNC window doesn't open</td>
+<td>Allow pop‑ups for the radio's web page in your browser, then click VNC again.</td>
+</tr>
+<tr>
+<td>Desktop is very slow</td>
+<td>Normal for the Pi Zero 2 W under load; close other apps and the radio's heavy tasks.</td>
+</tr>
+<tr>
+<td>Resources not freed after use</td>
+<td>Make sure you <strong>closed the VNC browser window</strong> — that's what triggers the shutdown of the virtual display.</td>
+</tr>
+<tr>
+<td>Button doesn't respond</td>
+<td>Confirm the radio is on the network and your software is current.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p><strong>Related:</strong> <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes »</a> · <a href="WiFi-Setup.html">WiFi Setup »</a> · <a href="USB-Mode.html">USB Mode »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

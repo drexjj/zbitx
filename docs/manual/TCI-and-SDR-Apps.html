@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCI &amp; SDR Apps · zBitx manual</title>
+<meta name="description" content="Added in v5.15.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html" aria-current="page">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#tci">TCI</a><a href="#hpsdr-protocol-1-receive-only-panadapter">HPSDR Protocol 1 (receive‑only panadapter)</a><a href="#advanced-settings">Advanced settings</a><a href="#troubleshooting">Troubleshooting</a></nav><article><h1 id="tci--sdr-apps">TCI &amp; SDR Apps<a class="hl" href="#tci--sdr-apps" aria-label="Link to this section">#</a></h1>
+<p><em>Added in v5.15.</em></p>
+<p>Starting with v5.15 the zBitx can talk to computer software over your <strong>network</strong>, with no USB cable, no audio loopback, and no separate CAT connection. There are two ways in:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Best for</th>
+<th>Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TCI</strong> (recommended)</td>
+<td>Full control, receive and transmit audio, panadapter I/Q, and CW. Works with <strong>SDR Oxide</strong>, JTDX, WSJT‑X Improved, MSHV and TCI‑aware loggers.</td>
+<td>TCP <strong>50001</strong></td>
+</tr>
+<tr>
+<td><strong>HPSDR Protocol 1</strong></td>
+<td>Receive‑only panadapter in classic SDR programs (SparkSDR, SDR Console, Thetis, piHPSDR, linHPSDR).</td>
+<td>UDP <strong>1024</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Both run automatically when the zBitx software starts. You only need the radio's address: <code>zbitx.local</code>, or the IP address shown in <strong>Menu → WIFI</strong>.</p>
+<blockquote>
+<p>The computer running the app must be on the <strong>same network</strong> as the radio (or connected to it over a VPN such as Tailscale).</p>
+</blockquote>
+<hr>
+<h2 id="tci">TCI<a class="hl" href="#tci" aria-label="Link to this section">#</a></h2>
+<p>TCI (Transceiver Control Interface) is a protocol that carries everything over one network connection: frequency, mode, PTT, drive, volume, RIT, CW speed and text, the S‑meter, <strong>receive audio</strong>, <strong>transmit audio</strong>, and <strong>I/Q</strong> for a panadapter.</p>
+<ul>
+<li>Up to <strong>4 apps</strong> can be connected at once.</li>
+<li>Everything stays in sync. Changes made from the front panel, the web interface or Hamlib CAT show up in every TCI app, and the other way round.</li>
+</ul>
+<h3 id="recommended-sdr-oxide">Recommended: SDR Oxide<a class="hl" href="#recommended-sdr-oxide" aria-label="Link to this section">#</a></h3>
+<p>We recommend <strong><a href="https://github.com/dividebysandwich/sdroxide" target="_blank" rel="noopener">SDR Oxide</a></strong> for TCI. It gives you a full panadapter, waterfall, receive and transmit audio, and keyboard CW in one app. It runs on Windows, macOS and Linux.</p>
+<p><strong>Setting it up:</strong></p>
+<ol>
+<li>Install SDR Oxide on your computer from its <a href="https://github.com/dividebysandwich/sdroxide" target="_blank" rel="noopener">GitHub page</a>.</li>
+<li>Make sure the zBitx is on and connected to your network.</li>
+<li>In SDR Oxide, open <strong>Settings → Radio</strong> and add a radio using the <strong>TCI</strong> interface.</li>
+<li>Enter the zBitx's address and port: <strong><code>zbitx.local</code></strong> (or its IP address) and <strong><code>50001</code></strong>.</li>
+<li>Set the <strong>sample rate to 48 kHz</strong>. This is the recommended setting for the zBitx: it matches the radio's native TCI rate and gives the most reliable audio and I/Q.</li>
+<li>Press <strong>Apply / reconnect</strong>. The waterfall should start, and tuning in SDR Oxide moves the zBitx.</li>
+</ol>
+<p><strong>Tuning:</strong> SDR Oxide keeps the panadapter centered and moves your receive frequency within it. Turning the knob on the zBitx, or tuning from the web interface, re‑centers it.</p>
+<p><strong>CW from the keyboard:</strong> SDR Oxide sends keyboard CW as its own keyed tone, and the zBitx transmits it in CW mode. <strong>Set SDR Oxide's CW pitch to the same value as the zBitx's PITCH</strong>, otherwise your signal will be off frequency from where the display shows it.</p>
+<h3 id="jtdx-wsjt-x-improved-and-mshv-digital-modes">JTDX, WSJT‑X Improved and MSHV (digital modes)<a class="hl" href="#jtdx-wsjt-x-improved-and-mshv-digital-modes" aria-label="Link to this section">#</a></h3>
+<p>With TCI these programs need <strong>no audio cables, virtual audio devices or loopbacks</strong>:</p>
+<ol>
+<li><strong>Radio:</strong> choose <strong>TCI Client RX1</strong>. Server: <code>zbitx.local:50001</code> (or <code>&lt;radio-IP&gt;:50001</code>).</li>
+<li><strong>PTT method:</strong> <strong>CAT</strong>.</li>
+<li><strong>Audio:</strong> set both the <strong>input</strong> and <strong>output</strong> devices to <strong>TCI audio</strong>.</li>
+<li>Set the zBitx's mode to <strong>DIGI</strong> (it reports as <code>digu</code> over TCI).</li>
+</ol>
+<blockquote>
+<p>Standard <strong>WSJT‑X</strong> doesn't support TCI. Use <strong>WSJT‑X Improved</strong> or <strong>JTDX</strong>, or connect standard WSJT‑X through Hamlib CAT instead (see <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a>).</p>
+</blockquote>
+<h3 id="loggers-and-other-apps">Loggers and other apps<a class="hl" href="#loggers-and-other-apps" aria-label="Link to this section">#</a></h3>
+<p>Any TCI‑aware program can connect to <code>zbitx.local:50001</code>. Programs that only speak Hamlib should use the zBitx's Hamlib server on port <strong>4532</strong> (rigctld / "Hamlib NET rigctl").</p>
+<blockquote>
+<p><strong>Don't use Hamlib's "TCI" rig backend.</strong> It's unfinished in current Hamlib releases and doesn't work. Connect the program to TCI directly, or use Hamlib NET rigctl on port 4532.</p>
+</blockquote>
+<h3 id="what-tci-can-and-cant-control">What TCI can and can't control<a class="hl" href="#what-tci-can-and-cant-control" aria-label="Link to this section">#</a></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Works over TCI</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequency, mode</td>
+<td>USB, LSB, CW, CWR, AM, DIGI. FT8 mode shows as DIGI.</td>
+</tr>
+<tr>
+<td>PTT</td>
+<td>Transmits the app's audio. In CW, transmits the app's keyed tone, or keys the zBitx's own keyer.</td>
+</tr>
+<tr>
+<td>Drive</td>
+<td>0–100</td>
+</tr>
+<tr>
+<td>Volume / mute</td>
+<td></td>
+</tr>
+<tr>
+<td>RIT</td>
+<td>On/off and offset</td>
+</tr>
+<tr>
+<td>CW speed and CW text</td>
+<td>Text is sent by the zBitx's keyer, in CW or CWR.</td>
+</tr>
+<tr>
+<td>S‑meter</td>
+<td>Not calibrated (S9 is reported as −73 dBm).</td>
+</tr>
+<tr>
+<td>Receive audio</td>
+<td>48, 24, 12 or 8 kHz. <strong>Use 48 kHz.</strong></td>
+</tr>
+<tr>
+<td>I/Q for a panadapter</td>
+<td>48 kHz (default, recommended) or 96 kHz. About 30 kHz of usable span.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Split, XIT, TUNE and the DSP switches (ANR, NOTCH, etc.) aren't controlled over TCI. Use the front panel or web interface for those.</p>
+<h3 id="safety-notes">Safety notes<a class="hl" href="#safety-notes" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>If a TCI app disconnects while transmitting, the radio unkeys.</li>
+<li>If the radio stops transmitting by itself (front panel, timeout), the app is told.</li>
+<li>A transmission started from the front panel, mic PTT or Hamlib is never unkeyed by a TCI app.</li>
+</ul>
+<hr>
+<h2 id="hpsdr-protocol-1-receive-only-panadapter">HPSDR Protocol 1 (receive‑only panadapter)<a class="hl" href="#hpsdr-protocol-1-receive-only-panadapter" aria-label="Link to this section">#</a></h2>
+<p>Classic SDR programs that speak openHPSDR <strong>Protocol 1</strong> see the zBitx as a single‑receiver <strong>Hermes</strong> radio.</p>
+<ol>
+<li>Start the zBitx as usual.</li>
+<li>In the SDR program, choose <strong>Protocol 1 / Hermes</strong> and run <strong>discovery</strong>. The zBitx appears (MAC address <code>00:1C:C0:A2:22:5B</code>).</li>
+<li>Pick a sample rate of <strong>48 kHz</strong> (or 96 kHz). Higher rates are sent as 96 kHz.</li>
+<li>Tuning in the program tunes the radio.</li>
+<li>Protocol 1 can't report the zBitx's frequency back to the program. If you want the program to follow the zBitx's knob, also set up its CAT as <strong>Hamlib rigctld</strong> at <code>zbitx.local:4532</code>.</li>
+</ol>
+<p><strong>Limits:</strong> receive only (transmit from the program is off by default), one program at a time, and about 30 kHz of usable span because of the radio's crystal filter. While the zBitx transmits, the program receives silence.</p>
+<hr>
+<h2 id="advanced-settings">Advanced settings<a class="hl" href="#advanced-settings" aria-label="Link to this section">#</a></h2>
+<p>Both servers work out of the box, and most operators never need these settings. To change one, add a <code>name=value</code> line to <code>~/sbitx/data/hw_settings.ini</code>, for example:</p>
+<pre><code class="language-ini">tci_port=50001
+iq_swap=1
+</code></pre>
+<p>Put the lines at the <strong>very top of the file</strong>, before any <code>[section]</code> header (such as <code>[tcxo]</code> or <code>[tx_band]</code>), so they're easy to find and can't get mixed up with a section. The settings are read only when the zBitx software starts, so <strong>restart the software or reboot</strong> after editing.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tci_port</code></td>
+<td><code>50001</code></td>
+<td>TCI port. <code>0</code> turns TCI off.</td>
+</tr>
+<tr>
+<td><code>tci_bind</code></td>
+<td>(all)</td>
+<td>Listen on one IPv4 address only, e.g. <code>127.0.0.1</code> to allow only apps running on the Pi itself. Must be a numeric address, not a name.</td>
+</tr>
+<tr>
+<td><code>hpsdr_enable</code></td>
+<td><code>1</code></td>
+<td><code>0</code> turns HPSDR Protocol 1 off.</td>
+</tr>
+<tr>
+<td><code>hpsdr_allow_mox</code></td>
+<td><code>0</code></td>
+<td><code>1</code> lets the SDR program's MOX key the radio (TX audio comes from the loopback; the program's own TX signal isn't used).</td>
+</tr>
+<tr>
+<td><code>hpsdr_iq_gain_db</code></td>
+<td><code>0</code></td>
+<td>Extra gain on the HPSDR I/Q.</td>
+</tr>
+<tr>
+<td><code>iq_swap</code></td>
+<td><code>0</code></td>
+<td><code>1</code> swaps I and Q, if signals appear mirrored (a carrier above the dial shows below center).</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="alert warning"><p class="alert-t">Warning</p><p><strong>PA calibration removes these lines.</strong> When <strong>zBitx Autocal</strong> finishes, the radio rewrites <code>hw_settings.ini</code> with only its calibration values, and any settings you added here are deleted. The <strong>HW Calibrator</strong> app rewrites the file when it saves too, and may remove them the same way. After calibrating, check the file and add your lines back. See <a href="PA-hardware-Calibration.html">PA Hardware Calibration</a>.</p>
+<p>Back up <code>hw_settings.ini</code> before editing it. It holds your PA calibration. See <a href="Saving-Your-Configuration-Files.html">Saving Your Configuration Files</a>.</p>
+</blockquote>
+<hr>
+<h2 id="troubleshooting">Troubleshooting<a class="hl" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App can't connect</td>
+<td>Check the address and port (<code>50001</code> for TCI). Try the IP address from <strong>Menu → WIFI</strong> instead of <code>zbitx.local</code>. Make sure the computer is on the same network, and that your computer's firewall allows the app.</td>
+</tr>
+<tr>
+<td>Connects, but no audio or waterfall</td>
+<td>Set the sample rate to <strong>48 kHz</strong>. In JTDX/WSJT‑X Improved, set both audio devices to <strong>TCI audio</strong>.</td>
+</tr>
+<tr>
+<td>Audio is choppy</td>
+<td>Use 48 kHz, and keep the radio close to the WiFi router. A weak WiFi link is the most common cause.</td>
+</tr>
+<tr>
+<td>CW from SDR Oxide is off frequency</td>
+<td>Set SDR Oxide's CW pitch to match the zBitx's <strong>PITCH</strong>.</td>
+</tr>
+<tr>
+<td>Signals look mirrored in an HPSDR program</td>
+<td>Set <code>iq_swap=1</code> (see Advanced settings).</td>
+</tr>
+<tr>
+<td>HPSDR program says the radio is busy</td>
+<td>Another HPSDR program is already streaming. Only one at a time is allowed.</td>
+</tr>
+<tr>
+<td>Hamlib "TCI" rig doesn't work</td>
+<td>Expected. Use TCI directly, or Hamlib NET rigctl on port 4532.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p><strong>Related:</strong> <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes »</a> · <a href="zBitx-Remote-App.html">zBitx Remote App »</a> · <a href="WiFi-Setup.html">WiFi Setup »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

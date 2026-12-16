@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · zBitx manual</title>
+<meta name="description" content="This page collects the most common problems and their fixes. Start with the symptom that matches yours.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#settings-arent-remembered-after-a-power-cycle">Settings aren't remembered after a power cycle</a><a href="#the-front-panel-shows-blank-or-default-values">The front panel shows blank or default values</a><a href="#the-setup-menus-software-version-stays-at----">The Setup menu's "Software version" stays at ---</a><a href="#the-radio-app-hangs-or-audio-is-stuck">The radio app hangs, or audio is stuck</a><a href="#cant-log-in-to-the-web-interface-with-my-passkey">Can't log in to the web interface with my passkey</a><a href="#the-web-interface-or-remote-app-keeps-logging-me-out">The web interface or remote app keeps logging me out</a><a href="#wifi-wont-connect">WiFi won't connect</a><a href="#ft8-decodes-poorly-or-not-at-all">FT8 decodes poorly or not at all</a><a href="#the-watts--swr-meters-read-wrong-during-transmit">The Watts / SWR meters read wrong during transmit</a><a href="#the-web-interface-wont-load">The web interface won't load</a><a href="#vnc-desktop-is-slow-or-wont-free-resources">VNC desktop is slow or won't free resources</a><a href="#low-or-distorted-output-after-replacing-the-pa-transistors">Low or distorted output after replacing the PA transistors</a><a href="#high-swr-when-transmitting">High SWR when transmitting</a><a href="#the-radio-behaves-oddly-after-an-update">The radio behaves oddly after an update</a><a href="#when-all-else-fails">When all else fails</a></nav><article><h1 id="troubleshooting">Troubleshooting<a class="hl" href="#troubleshooting" aria-label="Link to this section">#</a></h1>
+<p>This page collects the most common problems and their fixes. Start with the symptom that matches yours.</p>
+<blockquote>
+<p><strong>First move for almost anything:</strong> confirm your <strong>software versions match</strong>. Many odd problems come from a Pi application and front‑panel firmware that are out of sync. Check both under <strong>Menu → SETUP</strong> and compare against the project's release notes in the repository. When in doubt, <a href="Upgrading-the-Software.html">update both</a>.</p>
+</blockquote>
+<hr>
+<h2 id="settings-arent-remembered-after-a-power-cycle">Settings aren't remembered after a power cycle<a class="hl" href="#settings-arent-remembered-after-a-power-cycle" aria-label="Link to this section">#</a></h2>
+<p><strong>Symptom:</strong> After powering off and on, your callsign, grid, passkey, last frequency, or band‑stack memories come back blank or at defaults.</p>
+<p><strong>Things to check:</strong></p>
+<ol>
+<li><strong>Shut down cleanly.</strong> Always use <strong>Menu → SHUTDOWN → OK</strong> and <strong>wait for the green LED to go out</strong> before removing power. Pulling power abruptly can lose recent changes and, over time, corrupt the SD card.</li>
+<li><strong>Give changes time to save.</strong> The radio saves a few seconds after a change, when you key up to transmit, and on a clean shutdown. A change made and <em>immediately</em> followed by yanking power might not have been written yet.</li>
+<li><strong>Update your software.</strong> Settings save/recall — especially in the headless configuration — has been fixed and improved across releases. If you're on an older version, <a href="Upgrading-the-Software.html">update</a>.</li>
+</ol>
+<p><strong>If it still won't recall after updating:</strong> the settings file is stored on the Pi under <code>sbitx/data/user_settings.ini</code>. On a healthy system the startup log shows a line like <code>loading settings from /home/pi/sbitx/data/user_settings.ini</code>. If your system logs a <em>different</em> path, or can't write that file, that's the culprit — the software includes a fallback for this, so make sure you're on a current build.</p>
+<p><strong>What gets restored:</strong> your callsign, grid, passkey, last frequency and mode, band‑stack memories, and (since v5.12) whether you were on <strong>VFO A or VFO B</strong>.</p>
+<p><strong>Fresh install defaults:</strong> if you see callsign <strong><code>MYCALL</code></strong> and a frequency of <strong>7.100 MHz</strong>, the radio is running on its built‑in defaults — either it's a fresh install or your <code>user_settings.ini</code> wasn't found. Restore your backup (see <a href="Saving-Your-Configuration-Files.html">Saving Your Configuration Files</a>) or re‑enter your settings.</p>
+<hr>
+<h2 id="the-front-panel-shows-blank-or-default-values">The front panel shows blank or default values<a class="hl" href="#the-front-panel-shows-blank-or-default-values" aria-label="Link to this section">#</a></h2>
+<p><strong>Symptom:</strong> The panel comes up without your callsign/frequency, or fields look empty even though they should be set.</p>
+<p><strong>Cause:</strong> The panel gets its values from the Pi over I2C. If the panel finished booting <em>before</em> the Pi was ready (or the panel reset), it may have missed the initial data.</p>
+<p><strong>Fix:</strong> Since v5.12 (with panel firmware 5.14f or newer) this heals itself:</p>
+<ul>
+<li>When the panel boots, it asks the Pi for a <strong>full resync</strong>, and the Pi resends every value.</li>
+<li>If the Pi stops hearing from the panel (after several failed reads in a row — for example a panel reset, reflash, or brown‑out), it marks the panel as gone and resends everything as soon as the panel answers again.</li>
+</ul>
+<p>This normally takes about a second. If it doesn't, update both components to current builds and power‑cycle cleanly. Persistent blank fields point to a panel↔Pi communication problem or a version mismatch.</p>
+<hr>
+<h2 id="the-setup-menus-software-version-stays-at----">The Setup menu's "Software version" stays at <code>---</code><a class="hl" href="#the-setup-menus-software-version-stays-at----" aria-label="Link to this section">#</a></h2>
+<p><strong>Symptom:</strong> Opening Menu → SETUP shows the Panel version but the Software (Pi) version stays <code>---</code>.</p>
+<p><strong>Cause:</strong> The panel asks the Pi for its version when you open Setup; if the reply never arrives, the panel and Pi aren't communicating.</p>
+<p><strong>Fix:</strong> Confirm both are powered and running, check the panel firmware isn't badly mismatched, and update both to current versions. A momentary <code>---</code> that fills in is normal.</p>
+<hr>
+<h2 id="the-radio-app-hangs-or-audio-is-stuck">The radio app hangs, or audio is stuck<a class="hl" href="#the-radio-app-hangs-or-audio-is-stuck" aria-label="Link to this section">#</a></h2>
+<p><strong>Symptom:</strong> The radio stops responding, there's no receive audio, or the app won't restart because an audio device is "busy".</p>
+<p><strong>Fix:</strong> Use the restart helper script. From a terminal on the Pi (or the Pi desktop over VNC):</p>
+<pre><code class="language-console">~/sbitx/zrestart.sh
+</code></pre>
+<p>It stops the running zBitx application, shows which processes are holding the sound devices, and starts the application again. If that doesn't clear it, reboot cleanly.</p>
+<hr>
+<h2 id="cant-log-in-to-the-web-interface-with-my-passkey">Can't log in to the web interface with my passkey<a class="hl" href="#cant-log-in-to-the-web-interface-with-my-passkey" aria-label="Link to this section">#</a></h2>
+<p>Since v5.12 the passkey is <strong>case‑sensitive</strong> and stored exactly as typed. If you set it on the front panel with an older version, it was saved in all uppercase — try typing it in uppercase, or re‑enter it under <strong>Menu → SETUP</strong>. See <a href="Front-Panel-Setup-Menu.html">Setup Menu</a>.</p>
+<hr>
+<h2 id="the-web-interface-or-remote-app-keeps-logging-me-out">The web interface or remote app keeps logging me out<a class="hl" href="#the-web-interface-or-remote-app-keeps-logging-me-out" aria-label="Link to this section">#</a></h2>
+<p>The radio allows <strong>one remote session at a time</strong>. Logging in from the web interface on another device, or from the <a href="zBitx-Remote-App.html">zBitx Remote</a> app, ends the previous session. Close the extra browser tabs or devices and log in again. The front panel isn't affected, and <a href="TCI-and-SDR-Apps.html">TCI apps</a> connect separately.</p>
+<hr>
+<h2 id="wifi-wont-connect">WiFi won't connect<a class="hl" href="#wifi-wont-connect" aria-label="Link to this section">#</a></h2>
+<p>See the full <a href="WiFi-Setup.html">WiFi Setup</a> page. The short version:</p>
+<ul>
+<li><strong>Type the SSID exactly</strong> — names are case‑sensitive and may contain spaces.</li>
+<li><strong>Passwords need lowercase/symbols</strong> — the keyboard starts uppercase; tap the case/symbol key.</li>
+<li><strong>"Connect failed"</strong> is almost always a wrong password or a network out of range.</li>
+<li><strong>Buttons don't respond at all?</strong> Update your software — WiFi control has been fixed across releases.</li>
+</ul>
+<hr>
+<h2 id="ft8-decodes-poorly-or-not-at-all">FT8 decodes poorly or not at all<a class="hl" href="#ft8-decodes-poorly-or-not-at-all" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Wrong frequency/mode:</strong> confirm you're on the band's FT8 frequency in FT8 mode.</li>
+<li><strong>Clock accuracy:</strong> FT8 needs an accurate clock. Connect to <a href="WiFi-Setup.html">WiFi</a> so the Pi can sync time. Poor decodes with a valid signal usually mean clock drift.</li>
+<li><strong>Activity:</strong> try a busier band/time (20 m by day, 40 m by evening are reliable).</li>
+</ul>
+<p>See <a href="FT8-Operation.html">FT8 Operation</a>.</p>
+<hr>
+<h2 id="the-watts--swr-meters-read-wrong-during-transmit">The Watts / SWR meters read wrong during transmit<a class="hl" href="#the-watts--swr-meters-read-wrong-during-transmit" aria-label="Link to this section">#</a></h2>
+<p><strong>Symptom:</strong> The web interface shows 0 watts / SWR 1.0 during transmit, or an obviously wrong scale.</p>
+<p><strong>Fix:</strong> This was fixed in v5.10 and again in v5.13 — the meters now update from both power and SWR data, show live values during transmit, and use a 0–5 W / 1.0–5.0 SWR scale suited to the QRP radio. <a href="Upgrading-the-Software.html">Update your software</a> and refresh your browser.</p>
+<hr>
+<h2 id="the-web-interface-wont-load">The web interface won't load<a class="hl" href="#the-web-interface-wont-load" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Confirm the radio is on the network and you have its correct <strong>IP address</strong> (shown on the WiFi status line, Menu → WIFI).</li>
+<li>Make sure you're on the <strong>same network</strong> as the radio (or have set up remote access).</li>
+<li>Log in with your <strong>passkey</strong> (Menu → SETUP).</li>
+<li>Try a different browser or clear the cache/refresh.</li>
+</ul>
+<hr>
+<h2 id="vnc-desktop-is-slow-or-wont-free-resources">VNC desktop is slow or won't free resources<a class="hl" href="#vnc-desktop-is-slow-or-wont-free-resources" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Slowness is expected — the Pi Zero 2 W runs the radio and a desktop on a small processor.</li>
+<li><strong>Always close the VNC browser window when done</strong> — that's what shuts the virtual display down and returns resources to the radio.</li>
+<li>If the VNC window is blocked, allow pop‑ups for the radio's page.</li>
+</ul>
+<p>See <a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a>.</p>
+<hr>
+<h2 id="low-or-distorted-output-after-replacing-the-pa-transistors">Low or distorted output after replacing the PA transistors<a class="hl" href="#low-or-distorted-output-after-replacing-the-pa-transistors" aria-label="Link to this section">#</a></h2>
+<p>New final transistors need their <strong>bias set</strong> before anything else, then a <strong>power recalibration</strong>. See <a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a>, then <a href="PA-hardware-Calibration.html">PA Hardware Calibration</a>.</p>
+<hr>
+<h2 id="high-swr-when-transmitting">High SWR when transmitting<a class="hl" href="#high-swr-when-transmitting" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Keep SWR under about 2:1.</strong> A high reading means the antenna isn't a good match on this frequency.</li>
+<li>Retune your antenna/tuner, or move frequency.</li>
+<li>Reduce <strong>DRIVE</strong> (power) until you sort out the match — protecting the finals.</li>
+<li>Use a modest <strong>TNPWR</strong> and short <strong>TNDUR</strong> when sending a tune carrier (see <a href="Front-Panel-Options-and-Controls.html">Options &amp; Controls</a>).</li>
+</ul>
+<hr>
+<h2 id="the-radio-behaves-oddly-after-an-update">The radio behaves oddly after an update<a class="hl" href="#the-radio-behaves-oddly-after-an-update" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Confirm the <strong>panel firmware meets the minimum</strong> the new Pi release requires (see the repository's release notes).</li>
+<li>If you only updated one of the two components, update the other.</li>
+<li>Reboot cleanly and re‑check both versions under Menu → SETUP.</li>
+</ul>
+<hr>
+<h2 id="when-all-else-fails">When all else fails<a class="hl" href="#when-all-else-fails" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Reboot cleanly</strong> (Menu → SHUTDOWN, wait for the LED, then power back up).</li>
+<li><strong>Re‑seat connections</strong> — antenna, USB, power.</li>
+<li><strong>Check power</strong> — a weak/sagging supply causes all sorts of intermittent issues; watch the battery voltage readout.</li>
+<li><strong>Update both software components</strong> to the latest.</li>
+<li>Consult the project's Releases/issues pages for known problems with your specific version.</li>
+</ul>
+<hr>
+<p><strong>Related:</strong> <a href="Upgrading-the-Software.html">Upgrading the Software »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

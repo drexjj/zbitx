@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA Hardware Calibration · zBitx manual</title>
+<meta name="description" content="Each zBitx leaves the factory with calibrated PA (power amplifier) values. They are stored in a file that the zBitx application reads when it starts. You may need to recalibrate if that file is corrup">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html" aria-current="page">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#background">Background</a><a href="#automatic-calibration-zbitx-autocal">Automatic Calibration (zBitx Autocal)</a><a href="#manual-calibration-hw-calibrator">Manual Calibration (HW Calibrator)</a><a href="#typical-output-power-v2-transceiver">Typical Output Power (v2 transceiver)</a></nav><article><h1 id="pa-hardware-calibration">PA Hardware Calibration<a class="hl" href="#pa-hardware-calibration" aria-label="Link to this section">#</a></h1>
+<h2 id="background">Background<a class="hl" href="#background" aria-label="Link to this section">#</a></h2>
+<p>Each zBitx leaves the factory with calibrated PA (power amplifier) values. They are stored in a file that the zBitx application reads when it starts. You may need to recalibrate if that file is corrupted or deleted, or if you want to fine-tune output power.</p>
+<blockquote class="alert important"><p class="alert-t">Important</p><p><strong>Replaced the PA (final) transistors?</strong> Set the <strong><a href="PA-Bias-Adjustment.html">PA bias</a></strong> first, then calibrate. Calibrating with the bias wrong gives the wrong scale values and can overheat the new transistors.</p>
+</blockquote>
+<p>As on the sBitx, the values are stored in <strong><code>hw_settings.ini</code></strong> in the <strong><code>/home/pi/sbitx/data</code></strong> folder. Each band has a frequency range and a <strong>scale</strong> factor. The scale factor sets the gain of the mixer input to the RF amplifier chain. In other words, it controls how much of the audio signal is passed on to the amplifier, and so how much power the radio puts out.</p>
+<p>Example entry for 80 m:</p>
+<pre><code class="language-ini">[tx_band]
+f_start=3500000
+f_stop=4000000
+scale=0.0042
+</code></pre>
+<blockquote>
+<p><strong>Scope:</strong> This procedure gives a good starting point, not a precision alignment. Exact alignment needs additional test equipment, voltage and current measurements at specific points on the mainboard, and the two-tone method, which are beyond the scope of this page.</p>
+</blockquote>
+<p>There are two ways to calibrate:</p>
+<ul>
+<li><strong><a href="#automatic-calibration-zbitx-autocal">Automatic calibration</a></strong> with the <strong>zBitx Autocal</strong> app (added with v5.11) — the easiest option for most operators.</li>
+<li><strong><a href="#manual-calibration-hw-calibrator">Manual calibration</a></strong> with the <strong>zBitx HW Calibrator</strong> app — for fine‑tuning individual bands, or as a fallback.</li>
+</ul>
+<p>Whichever you use, <a href="#before-you-start-back-up-your-settings">back up your settings first</a>.</p>
+<hr>
+<h2 id="automatic-calibration-zbitx-autocal">Automatic Calibration (zBitx Autocal)<a class="hl" href="#automatic-calibration-zbitx-autocal" aria-label="Link to this section">#</a></h2>
+<p><strong>zBitx Autocal</strong> steps through each band and sets the scale factor automatically, pushing output to the highest usable level while avoiding distortion and overdriving the PA. It runs on the radio's desktop and is included in the zBitx Toolbox.</p>
+<h3 id="before-you-start">Before you start<a class="hl" href="#before-you-start" aria-label="Link to this section">#</a></h3>
+<p>The app asks you to confirm these pre‑flight safety checks before it will begin:</p>
+<ul>
+<li>A <strong>50 Ω dummy load rated for at least 10 W</strong> is connected to the antenna jack.</li>
+<li><strong>Batteries are charged</strong> (if your radio runs on batteries).</li>
+<li>The <strong>heatsink is cool</strong>. On the <strong>v1</strong> zBitx a <strong>cooling fan is required</strong> during calibration.</li>
+</ul>
+<h3 id="running-it">Running it<a class="hl" href="#running-it" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Back up <code>hw_settings.ini</code> (see below).</li>
+<li>Open the radio's desktop through VNC (see <a href="VNC-and-Remote-Desktop.html">VNC and Remote Desktop</a>).</li>
+<li>Open the <strong>zBitx Toolbox</strong> and launch <strong>zBitx Autocal</strong>.</li>
+<li>Press <strong>Connect</strong> to connect the app to the radio.</li>
+<li>Confirm the pre‑flight checks and start the calibration.</li>
+<li>Let it run. It takes roughly <strong>5–9 minutes</strong> and <strong>can't be stopped once started</strong>. Turn the radio's sidetone volume up first: you'll hear a series of steady tones while it works, and the tones stop when it's finished. Don't touch the radio until they do.</li>
+<li>Press <strong>Disconnect</strong>.</li>
+<li><strong>Restore the lines Autocal removed</strong> (see the warning below).</li>
+<li><strong>Power‑cycle the radio.</strong></li>
+</ol>
+<blockquote class="alert important"><p class="alert-t">Important</p><p><strong>Autocal rewrites <code>hw_settings.ini</code> and keeps only the calibration values.</strong> When it finishes, the file contains just <code>bfo_freq</code> and the <code>[tx_band]</code> entries. Everything else is removed, including:</p>
+<p><code>ini
+center_bin=xxx
+ssb_val=x.x
+hw=x
+[tcxo]
+cal=xxx</code></p>
+<p>and any TCI or HPSDR settings you added (see <a href="TCI-and-SDR-Apps.html#advanced-settings">TCI &amp; SDR Apps</a>). Before you start, <strong>copy <code>hw_settings.ini</code> somewhere safe</strong>. Afterwards, open both files in a text editor and copy back every line that's missing from the new file:</p>
+<ul>
+<li>Paste them at the <strong>top of the file</strong>, after <code>bfo_freq=</code> and <strong>above the first <code>[tx_band]</code></strong>.</li>
+<li>Put the plain <code>name=value</code> lines first, and the <code>[tcxo]</code> header with its <code>cal=</code> line last, just before the first <code>[tx_band]</code>. <code>cal=</code> is ignored if it isn't directly under <code>[tcxo]</code>.</li>
+<li>Keep the new <code>scale=</code> values. Those are the new calibration.</li>
+</ul>
+</blockquote>
+<p>If you want to adjust a particular band afterwards, use the manual procedure below.</p>
+<hr>
+<h2 id="manual-calibration-hw-calibrator">Manual Calibration (HW Calibrator)<a class="hl" href="#manual-calibration-hw-calibrator" aria-label="Link to this section">#</a></h2>
+<h3 id="what-you-need">What You Need<a class="hl" href="#what-you-need" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>zBitx transceiver</li>
+<li>50 Ω dummy load rated for at least 10 W</li>
+<li>External wattmeter</li>
+<li>Access to the radio's desktop through browser VNC or network VNC (see <a href="VNC-and-Remote-Desktop.html">VNC and Remote Desktop</a>)</li>
+<li>The <strong>zBitx HW Calibrator</strong> app, available in the zBitx Toolbox</li>
+</ul>
+<hr>
+<h3 id="before-you-start-back-up-your-settings">Before You Start: Back Up Your Settings<a class="hl" href="#before-you-start-back-up-your-settings" aria-label="Link to this section">#</a></h3>
+<p>Make a copy of <code>hw_settings.ini</code> before you change anything, for example by renaming it to <code>hw_settings.ini.bak</code>. See <a href="Saving-Your-Configuration-Files.html">Saving Your Configuration Files</a>.</p>
+<blockquote class="alert important"><p class="alert-t">Important</p><p><strong>The calibrator removes two settings from the file.</strong> When you save with the HW Calibrator, the following lines are removed from <code>hw_settings.ini</code>:</p>
+<p><code>ini
+center_bin=xxx
+ssb_val=x.x</code></p>
+<p>Write down your current values before you start. When calibration is finished, open <code>hw_settings.ini</code> in a text editor and add both lines back by hand with your original values.</p>
+</blockquote>
+<hr>
+<h3 id="procedure">Procedure<a class="hl" href="#procedure" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Connect the wattmeter and dummy load to the zBitx BNC jack in this order:
+   <strong>zBitx → wattmeter → dummy load</strong></li>
+<li>Power on the zBitx.</li>
+<li>Open the <strong>zBitx HW Calibrator</strong> from the zBitx Toolbox.</li>
+<li>If the radio is not already running, press <strong>Start zBitx</strong> in the HW Calibrator. Then set the radio to:</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequency</td>
+<td>3535 (or the next frequency from the table below)</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>USB</td>
+</tr>
+<tr>
+<td>Drive</td>
+<td>100</td>
+</tr>
+<tr>
+<td>AGC</td>
+<td>OFF</td>
+</tr>
+<tr>
+<td>TNDUR</td>
+<td>3</td>
+</tr>
+<tr>
+<td>TNPWR</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p>Press <strong>TUNE</strong>.
+5. Read the output power on the wattmeter. If you missed it, press <strong>TUNE</strong> again.
+6. In the HW Calibrator, adjust the <strong>Scale</strong> value for that band in small steps, then press <strong>Save</strong>.
+7. Press <strong>Close zBitx</strong>, then <strong>Start zBitx</strong>, and press <strong>TUNE</strong> again to check the new output.
+8. Repeat steps 4–7 until the output matches the target in the table below.
+9. Repeat for each frequency in the table. Press <strong>Save</strong> after every adjustment.
+10. When all bands are done, restore the <code>center_bin</code> and <code>ssb_val</code> lines in <code>hw_settings.ini</code> as described above.</p>
+<h4 id="tuning-tips">Tuning tips<a class="hl" href="#tuning-tips" aria-label="Link to this section">#</a></h4>
+<ul>
+<li>Raising the scale factor normally raises output power, until the amplifier saturates.</li>
+<li>Work up gradually toward the target power. <strong>Do not overdrive the amplifier.</strong> Too much drive shortens MOSFET life and causes spurious emissions.</li>
+<li>If you have gone too far, decrease the scale factor until output drops by about 1 W, then increase it again in very small steps (for example, 0.0045 → 0.0046) to fine-tune.</li>
+</ul>
+<hr>
+<h2 id="typical-output-power-v2-transceiver">Typical Output Power (v2 transceiver)<a class="hl" href="#typical-output-power-v2-transceiver" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Frequency (kHz)</th>
+<th style="text-align: right;">Output (W)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3535</td>
+<td style="text-align: right;">4.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">5330.5</td>
+<td style="text-align: right;">4.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">7035</td>
+<td style="text-align: right;">5.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">10135</td>
+<td style="text-align: right;">4.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">14035</td>
+<td style="text-align: right;">5.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">18068</td>
+<td style="text-align: right;">4.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">21035</td>
+<td style="text-align: right;">2.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">24895</td>
+<td style="text-align: right;">3.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">28035</td>
+<td style="text-align: right;">3.5</td>
+</tr>
+</tbody>
+</table></div></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

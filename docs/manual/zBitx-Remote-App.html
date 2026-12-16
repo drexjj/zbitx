@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zBitx Remote App (Android) · zBitx manual</title>
+<meta name="description" content="zBitx Remote is a native Android app for operating your zBitx from your phone or tablet: at home over WiFi, in the field over your phone&#x27;s hotspot, or from anywhere over the internet with Tailscale.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html" aria-current="page">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-it-does">What it does</a><a href="#what-you-need">What you need</a><a href="#quick-start-home-wifi">Quick start (home WiFi)</a><a href="#operating-away-from-home">Operating away from home</a><a href="#one-session-at-a-time">One session at a time</a><a href="#tips">Tips</a><a href="#troubleshooting">Troubleshooting</a><a href="#operate-responsibly">Operate responsibly</a></nav><article><h1 id="zbitx-remote-app-android">zBitx Remote App (Android)<a class="hl" href="#zbitx-remote-app-android" aria-label="Link to this section">#</a></h1>
+<p><strong>zBitx Remote</strong> is a native Android app for operating your zBitx from your phone or tablet: at home over WiFi, in the field over your phone's hotspot, or from anywhere over the internet with Tailscale.</p>
+<p>It's a fourth way to control the radio, alongside the front panel, the <a href="Voice-and-Digital-Modes.html">web interface</a>, and the <a href="VNC-and-Remote-Desktop.html">Pi desktop</a>. It uses the same connection as the web interface, so anything you change in the app also shows on the front panel.</p>
+<p>📦 <strong>Download and source:</strong> <a href="https://github.com/drexjj/zbitx-remote" target="_blank" rel="noopener">github.com/drexjj/zbitx-remote</a>
+📖 <strong>Full step‑by‑step guide:</strong> <a href="https://github.com/drexjj/zbitx-remote/blob/main/SETUP_GUIDE.md" target="_blank" rel="noopener">Installation &amp; Setup Guide</a></p>
+<hr>
+<h2 id="what-it-does">What it does<a class="hl" href="#what-it-does" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>SSB voice from your phone:</strong> hold to talk, using the phone's microphone. The button turns red only when the radio confirms it's on the air.</li>
+<li><strong>Live receive audio</strong>, tuned for mobile networks, and muted while you transmit.</li>
+<li><strong>Waterfall and spectrum:</strong> tap to tune, drag to pan, and zoom with the span buttons. Your receive filter is shown in blue.</li>
+<li><strong>Frequency control:</strong> tune with the on‑screen knob, type a frequency, VFO A/B, lock and split.</li>
+<li><strong>Radio controls:</strong> bands 80–10 m including 60 m, all modes, volume, IF gain, drive, bandwidth, compressor, AGC, ANR/DSP/NOTCH and TUNE.</li>
+<li><strong>Meters:</strong> S‑meter on receive, power and SWR on transmit.</li>
+<li><strong>FT8:</strong> color‑coded decodes. Tap a decode and the radio runs the whole QSO. Also auto mode, the <strong>All / CQ only</strong> filter, F1–F12 macros, and free text.</li>
+<li><strong>CW:</strong> decoded text, type‑to‑send through the radio's keyer, F1–F12 macros, and a QSO logger.</li>
+<li><strong>Logbook:</strong> browse and search the radio's log.</li>
+<li><strong>Keeps working in your pocket:</strong> stays connected with the screen off, and reconnects by itself after WiFi or cellular drops. If the link drops while you're transmitting, the radio is unkeyed when it reconnects.</li>
+</ul>
+<hr>
+<h2 id="what-you-need">What you need<a class="hl" href="#what-you-need" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radio software</td>
+<td>zBitx <strong>v5.14s or newer</strong> recommended</td>
+</tr>
+<tr>
+<td>Phone or tablet</td>
+<td>Android <strong>8.0 or newer</strong></td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Same WiFi as the radio, your phone's hotspot, or Tailscale for the internet</td>
+</tr>
+<tr>
+<td>Your passkey</td>
+<td>Set under <strong>Menu → SETUP → PASS KEY</strong> on the radio (case‑sensitive)</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is currently no iPhone version.</p>
+<hr>
+<h2 id="quick-start-home-wifi">Quick start (home WiFi)<a class="hl" href="#quick-start-home-wifi" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Connect the radio to WiFi</strong> (<a href="WiFi-Setup.html">WiFi Setup</a>) and set your <strong>passkey</strong> under <strong>Menu → SETUP</strong>.</li>
+<li><strong>Check the web interface works.</strong> On your phone's browser, open <code>https://zbitx.local:8443</code>, accept the certificate warning, and log in. If this works, the app will too. <strong>Close the browser tab afterwards</strong> (see <em>One session at a time</em> below).</li>
+<li><strong>Install the app.</strong> On your phone, open
+   <strong><a href="https://github.com/drexjj/zbitx-remote/releases/latest/download/zBitx-Remote.apk" target="_blank" rel="noopener">zBitx-Remote.apk (latest)</a></strong>
+   and open the downloaded file. The app isn't on the Play Store, so Android will ask you to allow installs from your browser, and Play Protect may warn that it doesn't recognize the app. Choose <strong>Install anyway</strong>.</li>
+<li><strong>Allow</strong> the microphone (for SSB) and notification (keeps the connection alive) permissions.</li>
+<li><strong>Connect:</strong> tap <strong>Local network</strong> and enter
+   - <strong>Radio address:</strong> <code>zbitx.local</code> (or the IP from <strong>Menu → WIFI</strong>)
+   - <strong>Port:</strong> <code>8443</code>
+   - <strong>Use TLS:</strong> on
+   - <strong>Passkey:</strong> your passkey</li>
+</ol>
+<p>Then tap <strong>Connect</strong>.
+6. Tap <strong>Set</strong> at the top to check your <strong>callsign and grid</strong>. They're stored on the radio, the same as Menu → SETUP.</p>
+<hr>
+<h2 id="operating-away-from-home">Operating away from home<a class="hl" href="#operating-away-from-home" aria-label="Link to this section">#</a></h2>
+<h3 id="in-the-field-phone-hotspot">In the field (phone hotspot)<a class="hl" href="#in-the-field-phone-hotspot" aria-label="Link to this section">#</a></h3>
+<p>Your phone makes its own WiFi network and the zBitx joins it. <strong>No internet or cell signal is needed.</strong></p>
+<ul>
+<li>Set the hotspot's band to <strong>2.4 GHz</strong>. The radio's Pi Zero 2 W can't see 5 GHz networks. (Pixel: <em>Extend compatibility</em>. Samsung: <em>Band → 2.4 GHz</em>.)</li>
+<li>Join the radio to the hotspot once from <strong>Menu → WIFI</strong> at home. It remembers it after that.</li>
+<li>In the field, connect the app using the IP address shown on the radio's <strong>Menu → WIFI</strong> screen if <code>zbitx.local</code> doesn't work. That address can change from one outing to the next.</li>
+<li>Turn Tailscale <strong>off</strong> on the phone while using the hotspot.</li>
+</ul>
+<h3 id="from-anywhere-tailscale">From anywhere (Tailscale)<a class="hl" href="#from-anywhere-tailscale" aria-label="Link to this section">#</a></h3>
+<p><a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a> creates a private, encrypted link between your phone and the radio. <strong>Don't port‑forward port 8443 on your router.</strong> Use Tailscale instead.</p>
+<p>The setup guide includes a script that installs Tailscale on the radio in one step. After that you connect the app with <strong>Tailscale (internet)</strong> and the radio's <code>100.x.y.z</code> address. Remote operation uses roughly <strong>2 MB per minute</strong> of data, mostly receive audio.</p>
+<p>See sections 9 and 10 of the <a href="https://github.com/drexjj/zbitx-remote/blob/main/SETUP_GUIDE.md" target="_blank" rel="noopener">setup guide</a> for the full steps.</p>
+<hr>
+<h2 id="one-session-at-a-time">One session at a time<a class="hl" href="#one-session-at-a-time" aria-label="Link to this section">#</a></h2>
+<p>The zBitx allows <strong>one remote session at a time</strong>. The app and the web interface share it. If you log in to the web interface on another device, the app is logged out (and the other way round). The app tells you when this happens. Close other browser sessions, then tap <strong>Reconnect</strong>.</p>
+<p>The front panel always works alongside the app.</p>
+<hr>
+<h2 id="tips">Tips<a class="hl" href="#tips" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Phone mic level:</strong> use the app's <strong>Phone mic</strong> slider. The radio's own MIC control doesn't apply to phone audio. <strong>COMP</strong> and the TX EQ still do.</li>
+<li><strong>Macro files:</strong> the app lists the <code>.mc</code> files on the radio (<code>~/sbitx/web</code>). CW and FT8 each remember their own choice.</li>
+<li><strong>Screen‑off drops:</strong> set Android <strong>Settings → Apps → zBitx Remote → Battery</strong> to <strong>Unrestricted</strong>.</li>
+<li><strong>Updating the app:</strong> download the APK from the same link and install it over the old one. Your settings are kept.</li>
+</ul>
+<hr>
+<h2 id="troubleshooting">Troubleshooting<a class="hl" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Login failed – check the passkey"</td>
+<td>The passkey is case‑sensitive. Check it under <strong>Menu → SETUP</strong>.</td>
+</tr>
+<tr>
+<td>"Connection failed"</td>
+<td>Make sure the phone is on the same WiFi as the radio. Try the IP address instead of <code>zbitx.local</code>. Port <code>8443</code>, TLS on. Confirm the web interface opens in a browser.</td>
+</tr>
+<tr>
+<td>"Another device logged in"</td>
+<td>Close the web interface on other devices, then tap <strong>Reconnect</strong>.</td>
+</tr>
+<tr>
+<td>Radio can't see the phone's hotspot</td>
+<td>Set the hotspot to <strong>2.4 GHz</strong>.</td>
+</tr>
+<tr>
+<td>Transmit audio quiet or distorted</td>
+<td>Adjust <strong>Phone mic</strong>, add a little <strong>COMP</strong>, and hold the phone 5–10 cm from your mouth.</td>
+</tr>
+<tr>
+<td>"App not installed" when updating</td>
+<td>You have a build from before v1.0.3. Uninstall it once, then install the new one.</td>
+</tr>
+</tbody>
+</table></div>
+<p>More in the <a href="https://github.com/drexjj/zbitx-remote/blob/main/SETUP_GUIDE.md#12-troubleshooting" target="_blank" rel="noopener">setup guide's troubleshooting section</a>. Report bugs on the app's <a href="https://github.com/drexjj/zbitx-remote/issues" target="_blank" rel="noopener">issues page</a>, and include the version shown under the app's title.</p>
+<hr>
+<h2 id="operate-responsibly">Operate responsibly<a class="hl" href="#operate-responsibly" aria-label="Link to this section">#</a></h2>
+<p><strong>You are the control operator whenever you transmit remotely.</strong> Make sure your license and local rules allow remote operation. Check the frequency, mode and power before transmitting, keep your passkey private, and know how to stop transmitting: release PTT, tap <strong>Stop</strong>, or tap <strong>Disconnect</strong>.</p>
+<hr>
+<p><em>zBitx Remote is based on the sBitx Remote app by VU3UBP, adapted for the zBitx by W9JES and the Radio &amp; Electronics Hub team.</em></p>
+<p><strong>Related:</strong> <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes »</a> · <a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps »</a> · <a href="WiFi-Setup.html">WiFi Setup »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

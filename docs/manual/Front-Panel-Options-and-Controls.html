@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Panel — Options &amp; Controls · zBitx manual</title>
+<meta name="description" content="Beyond the everyday controls on the main screen, the Radio menu holds a set of additional controls for CW, tuning, DSP, and the special features. This page describes what each does. Open the menu with">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html" aria-current="page">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#cw-controls">CW controls</a><a href="#1-tap--ft8-one-tap-qso-toggle">1‑TAP — FT8 one‑tap QSO toggle</a><a href="#macro--cwft8-message-macros">MACRO — CW/FT8 message macros</a><a href="#options--dsp-and-advanced-controls">OPTIONS — DSP and advanced controls</a><a href="#noise-reduction-and-filtering--practical-tips">Noise reduction and filtering — practical tips</a></nav><article><h1 id="front-panel--options--controls">Front Panel — Options &amp; Controls<a class="hl" href="#front-panel--options--controls" aria-label="Link to this section">#</a></h1>
+<p>Beyond the everyday controls on the main screen, the <strong>Radio</strong> menu holds a set of additional controls for CW, tuning, DSP, and the special features. This page describes what each does. Open the menu with <strong>Menu</strong>, then pick the item you want.</p>
+<p>The full Radio menu contains: the band buttons, <strong>VFO / SPLIT / RIT</strong>, <strong>1‑TAP</strong>, <strong>SETUP</strong>, <strong>CW_INPUT</strong>, <strong>CW_DELAY</strong>, <strong>SIDETONE</strong>, <strong>MACRO</strong>, <strong>USB</strong>, <strong>OPTIONS</strong>, <strong>WIFI</strong>, <strong>CLOSE</strong>, <strong>UPDATE</strong>, and <strong>SHUTDOWN</strong>.</p>
+<p>Items with their own pages: <a href="Front-Panel-Setup-Menu.html">SETUP</a> · <a href="USB-Mode.html">USB</a> · <a href="WiFi-Setup.html">WIFI</a> · <a href="Upgrading-the-Software.html">UPDATE</a>.</p>
+<hr>
+<h2 id="cw-controls">CW controls<a class="hl" href="#cw-controls" aria-label="Link to this section">#</a></h2>
+<p>These shape how the radio sends Morse. They're covered in depth on the <a href="CW-Operation.html">CW Operation</a> page; here's the quick reference.</p>
+<h3 id="cw_input--keyer-type">CW_INPUT — keyer type<a class="hl" href="#cw_input--keyer-type" aria-label="Link to this section">#</a></h3>
+<p>Tap <strong>CW_INPUT</strong> to cycle through the keyer modes, which determine how the radio turns your key/paddle inputs into Morse:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Keyer type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IAMBIC</strong></td>
+<td>Iambic mode A</td>
+</tr>
+<tr>
+<td><strong>IAMBICB</strong></td>
+<td>Iambic mode B</td>
+</tr>
+<tr>
+<td><strong>STRAIGHT</strong></td>
+<td>Straight key / hand key</td>
+</tr>
+<tr>
+<td><strong>ULTIMAT</strong></td>
+<td>Ultimatic keyer</td>
+</tr>
+<tr>
+<td><strong>BUG</strong></td>
+<td>Semi‑automatic "bug" emulation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pick the one that matches your key and sending style. If you're not sure, most paddle users want <strong>IAMBIC</strong> (mode A); straight‑key users want <strong>STRAIGHT</strong>.</p>
+<h3 id="cw_delay--break-in-delay">CW_DELAY — break‑in delay<a class="hl" href="#cw_delay--break-in-delay" aria-label="Link to this section">#</a></h3>
+<p>How long the radio stays in transmit after your last element before dropping back to receive. A longer delay keeps you in transmit between words; a shorter delay lets you hear between characters. Adjust to taste.</p>
+<h3 id="sidetone--cw-pitchvolume">SIDETONE — CW pitch/volume<a class="hl" href="#sidetone--cw-pitchvolume" aria-label="Link to this section">#</a></h3>
+<p>The tone you hear when sending CW. Set it to a pitch that's comfortable for you — many operators like something around 600–700 Hz.</p>
+<hr>
+<h2 id="1-tap--ft8-one-tap-qso-toggle">1‑TAP — FT8 one‑tap QSO toggle<a class="hl" href="#1-tap--ft8-one-tap-qso-toggle" aria-label="Link to this section">#</a></h2>
+<p><strong>1‑TAP</strong> turns the FT8 tap‑to‑call convenience on or off. It's covered fully on the <a href="FT8-Operation.html">FT8 Operation</a> page.</p>
+<ul>
+<li><strong>ON</strong> — tapping a decoded station in FT8 immediately starts calling them.</li>
+<li><strong>OFF</strong> — tapping a station just highlights it; you then confirm with the knob before it calls.</li>
+</ul>
+<p>Turn it <strong>OFF</strong> if you find yourself calling stations by accident, or <strong>ON</strong> for the fastest possible operating.</p>
+<hr>
+<h2 id="macro--cwft8-message-macros">MACRO — CW/FT8 message macros<a class="hl" href="#macro--cwft8-message-macros" aria-label="Link to this section">#</a></h2>
+<p><strong>MACRO</strong> selects a preset message sequence — for example a CQ call, a contest exchange, or a run/search‑and‑pounce set. Macros save you from sending the same thing by hand every time. Available sets include options like FT8, CW1, a contest "run" set, and a search‑and‑pounce set.</p>
+<hr>
+<h2 id="options--dsp-and-advanced-controls">OPTIONS — DSP and advanced controls<a class="hl" href="#options--dsp-and-advanced-controls" aria-label="Link to this section">#</a></h2>
+<p>The <strong>OPTIONS</strong> menu holds the digital‑signal‑processing and advanced tuning controls. Depending on your firmware these include:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NOTCH / BNDWTH</strong></td>
+<td>An automatic notch filter to null out a steady interfering tone (like a carrier), and its width</td>
+</tr>
+<tr>
+<td><strong>ANR</strong></td>
+<td>Automatic noise reduction, to pull voices out of background hiss</td>
+</tr>
+<tr>
+<td><strong>DSP</strong></td>
+<td>The main DSP noise/processing toggle</td>
+</tr>
+<tr>
+<td><strong>BFO</strong></td>
+<td>Beat‑frequency oscillator offset (fine audio‑pitch control)</td>
+</tr>
+<tr>
+<td><strong>TXMON</strong></td>
+<td>Transmit monitor — hear your own transmitted audio</td>
+</tr>
+<tr>
+<td><strong>TNPWR</strong></td>
+<td><strong>Tune power</strong> — the power level used when running the antenna tuner / tune carrier</td>
+</tr>
+<tr>
+<td><strong>TNDUR</strong></td>
+<td><strong>Tune duration</strong> — how long the tune carrier lasts before it auto‑stops</td>
+</tr>
+<tr>
+<td><strong>COMP</strong></td>
+<td>Speech compressor, to increase your average voice power</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>TNPWR and TNDUR matter for antenna tuning.</strong> When you send a tune carrier to adjust an antenna tuner, TNPWR sets how much power it uses and TNDUR sets how long it lasts before shutting off automatically. Keep TNPWR modest and TNDUR short — just long enough to peak your tuner.</p>
+</blockquote>
+<hr>
+<h2 id="noise-reduction-and-filtering--practical-tips">Noise reduction and filtering — practical tips<a class="hl" href="#noise-reduction-and-filtering--practical-tips" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Steady tone / carrier interference</strong> → use the <strong>NOTCH</strong>.</li>
+<li><strong>Background hiss on voice</strong> → try <strong>ANR</strong> and/or <strong>DSP</strong>.</li>
+<li><strong>Adjacent‑channel signal bleeding in</strong> → narrow your <strong>bandwidth (BW)</strong> on the main screen.</li>
+<li><strong>Everything too loud or too soft</strong> → adjust <strong>AGC</strong> (SLOW for SSB, FAST for CW) before reaching for other controls.</li>
+</ul>
+<p>Start with the simplest control that addresses your problem, and only stack DSP features if you need to — over‑processing can make audio sound worse.</p>
+<hr>
+<p><strong>Related:</strong> <a href="CW-Operation.html">CW Operation »</a> · <a href="FT8-Operation.html">FT8 Operation »</a> · <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

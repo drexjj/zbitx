@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrading the Software · zBitx manual</title>
+<meta name="description" content="This page explains how to bring your zBitx up to date. If you only read one section, read The short version .">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html" aria-current="page">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#first-what-are-you-updating">First, what are you updating?</a><a href="#the-short-version">The short version</a><a href="#updating-from-the-front-panel-menu--update">Updating from the front panel (Menu → UPDATE)</a><a href="#one-time-catch-up-for-older-radios">One‑time catch‑up for older radios</a><a href="#version-pairing-at-a-glance">Version pairing at a glance</a><a href="#if-the-update-fails">If the update fails</a><a href="#what-survives-an-update">What survives an update</a><a href="#update-faq">Update FAQ</a></nav><article><h1 id="upgrading-the-software">Upgrading the Software<a class="hl" href="#upgrading-the-software" aria-label="Link to this section">#</a></h1>
+<p>This page explains how to bring your zBitx up to date. If you only read one section, read <strong><a href="#the-short-version">The short version</a></strong>.</p>
+<hr>
+<h2 id="first-what-are-you-updating">First, what are you updating?<a class="hl" href="#first-what-are-you-updating" aria-label="Link to this section">#</a></h2>
+<p>The radio runs <strong>two pieces of software</strong>, and both may need updating:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Runs on</th>
+<th>Version looks like</th>
+<th>Where you see it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>zBitx software</strong></td>
+<td>the Raspberry Pi</td>
+<td><code>zbitx v5.15s</code></td>
+<td>Menu → SETUP → <em>Software version</em></td>
+</tr>
+<tr>
+<td><strong>Front‑panel firmware</strong></td>
+<td>the Pico behind the touchscreen</td>
+<td><code>5.16f</code></td>
+<td>Menu → SETUP → <em>Panel version</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each Pi release lists the <strong>minimum front‑panel firmware</strong> it needs in the release notes. If the two don't match you'll see odd behavior: missing menu items, blank fields, or buttons that do nothing.</p>
+<blockquote>
+<p><strong>Updating is not the same as reflashing.</strong> An update keeps your SD card, settings, calibration, logbook, and macros, and only replaces the software. <a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Reflashing the SD card</a> erases everything and starts over. You almost never need to reflash just to get a new version.</p>
+</blockquote>
+<hr>
+<h2 id="the-short-version">The short version<a class="hl" href="#the-short-version" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Your radio has…</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panel firmware <strong>5.16f or newer</strong> and Pi software <strong>v5.15 or newer</strong></td>
+<td>Tap <strong>Menu → UPDATE</strong>. It updates both the Pi software and the front panel for you.</td>
+</tr>
+<tr>
+<td>Anything older</td>
+<td>Do the <strong><a href="#one-time-catch-up-for-older-radios">one‑time catch‑up</a></strong> below. After that, use <strong>Menu → UPDATE</strong> from then on.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not sure? Open <strong>Menu → SETUP</strong> and check the two version lines. If you don't see an <strong>UPDATE</strong> button in the menu, you're on an older version.</p>
+<hr>
+<h2 id="updating-from-the-front-panel-menu--update">Updating from the front panel (Menu → UPDATE)<a class="hl" href="#updating-from-the-front-panel-menu--update" aria-label="Link to this section">#</a></h2>
+<p><em>Requires Pi software v5.15 or newer and front‑panel firmware 5.16f or newer.</em></p>
+<p>This is the easiest way to update and the one most operators should use. It needs no computer, terminal, or VNC.</p>
+<h3 id="before-you-start">Before you start<a class="hl" href="#before-you-start" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The radio must be <strong>connected to WiFi with internet access</strong> (see <a href="WiFi-Setup.html">WiFi Setup</a>).</li>
+<li>Use a <strong>reliable power source</strong>. A charged battery or a solid supply. The update can take a while, and the radio must not lose power partway through.</li>
+<li>Make sure you're not transmitting. The radio will be out of action until the update finishes.</li>
+</ul>
+<h3 id="steps">Steps<a class="hl" href="#steps" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Tap <strong>Menu</strong>, then <strong>UPDATE</strong> (between CLOSE and SHUTDOWN).</li>
+<li>The confirm screen checks GitHub and shows:
+   - <strong>Installed:</strong> the zBitx software you're running now.
+   - <strong>Available:</strong> the newest version, and how many changes it includes (or <em>up to date</em>).
+   - <strong>Front panel:</strong> the panel firmware you have, and the newest available (or <em>up to date</em>).</li>
+<li>Tap <strong>OK</strong> to start, or <strong>CANCEL</strong> to leave things as they are.</li>
+<li>The panel <strong>locks</strong> (touch and knob are ignored) and shows progress: <em>Downloading from GitHub…</em>, <em>Compiling…</em> (the longest step), <em>Finishing the build…</em>, then the front‑panel step.</li>
+<li>When it's done, the radio <strong>reboots by itself</strong>. The panel unlocks when the new software starts.</li>
+<li>Open <strong>Menu → SETUP</strong> and confirm the new version numbers.</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>Do not power off the radio while the update screen is showing</strong>, especially while it says <em>Updating the front panel</em>.</p>
+</blockquote>
+<h3 id="what-it-does">What it does<a class="hl" href="#what-it-does" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Pi software:</strong> if GitHub has a newer version, it downloads and rebuilds it. If you're already up to date, nothing is rebuilt.</li>
+<li><strong>Front panel:</strong> it downloads the newest published panel firmware and, if it's different from what the panel is running, sends it to the panel over the internal I2C link. The panel checks the new firmware before installing it, so a failed transfer leaves the old firmware in place.</li>
+<li><strong>Reboot:</strong> only if something actually changed. If both were already current, the panel tells you so and unlocks without rebooting.</li>
+<li><strong>Branch:</strong> it updates the branch your radio is already on (normally <code>main</code>). It won't switch you to a different branch.</li>
+</ul>
+<h3 id="messages-you-might-see">Messages you might see<a class="hl" href="#messages-you-might-see" aria-label="Link to this section">#</a></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Available: can't reach GitHub</em> / <em>no answer from GitHub</em></td>
+<td>The radio has no internet connection. Check WiFi and try again.</td>
+</tr>
+<tr>
+<td><em>Front panel: … (no update available)</em></td>
+<td>No newer panel firmware has been published, or your panel needs a one‑time USB flash before it can be updated this way (see below).</td>
+</tr>
+<tr>
+<td><em>Couldn't download the front panel firmware</em></td>
+<td>The Pi software updated, but the panel firmware download failed. The panel wasn't changed. Run UPDATE again later.</td>
+</tr>
+<tr>
+<td><em>UPDATE FAILED. The old version is still running.</em></td>
+<td>Nothing was changed. Check WiFi and try again.</td>
+</tr>
+<tr>
+<td><em>BUILD FAILED. Don't restart the radio yet</em></td>
+<td>The download worked but the build didn't, and the old program was already removed. <strong>Leave the radio on</strong> and see <a href="#if-the-update-fails">If the update fails</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A full log of every update is kept on the Pi in <code>~/.zbitx_update/update.log</code>. Include it when you ask for help.</p>
+<hr>
+<h2 id="one-time-catch-up-for-older-radios">One‑time catch‑up for older radios<a class="hl" href="#one-time-catch-up-for-older-radios" aria-label="Link to this section">#</a></h2>
+<p>If your radio doesn't have the <strong>UPDATE</strong> button yet, do these two steps once. After that, Menu → UPDATE handles everything.</p>
+<h3 id="step-1-update-the-pi-software">Step 1: update the Pi software<a class="hl" href="#step-1-update-the-pi-software" aria-label="Link to this section">#</a></h3>
+<p>Use <strong>either</strong> of these:</p>
+<p><strong>From the zBitx Toolbox</strong> (no typing): open the radio's desktop through <a href="VNC-and-Remote-Desktop.html">VNC</a>, open <strong>zBitx Toolbox</strong>, and run <strong>Update Manager</strong>.</p>
+<p><img loading="lazy" alt="toolboximg" src="images/ztoolbox.png">
+<img loading="lazy" alt="updatemgrimg" src="images/zupdatemgr.png"></p>
+<p><strong>From a terminal on the Pi</strong> (VNC terminal or SSH):</p>
+<pre><code class="language-console">cd $HOME/sbitx
+./update
+</code></pre>
+<p>The script keeps your settings, downloads the latest code for the branch you're on, and rebuilds the software. The build takes several minutes on the Pi Zero 2 W. When it prints <em>"zbitx software has been installed successfully"</em>, <strong>reboot the radio</strong>.</p>
+<h3 id="step-2-flash-the-front-panel-firmware-by-usb-once">Step 2: flash the front‑panel firmware by USB (once)<a class="hl" href="#step-2-flash-the-front-panel-firmware-by-usb-once" aria-label="Link to this section">#</a></h3>
+<p>Panels older than 5.16f can't receive firmware over the internal link, so the first jump to 5.16f or newer has to be done by USB:</p>
+<ol>
+<li>Download the newest <code>.uf2</code> from the front‑panel repository's <a href="https://github.com/drexjj/zbitxfrontpanel/tree/main/build" target="_blank" rel="noopener">build folder</a>.</li>
+<li>Put the Pico into bootloader mode: depress the <strong>tuning knob</strong> while connecting or powering it. It appears on your computer as a USB drive called <code>RPI-RP2</code>.</li>
+<li>Drag the <code>.uf2</code> onto that drive. The Pico reboots into the new firmware.</li>
+</ol>
+<p>Full details are on <a href="Installation-and-Flashing.html">Installation &amp; Flashing</a>.</p>
+<h3 id="step-3-check">Step 3: check<a class="hl" href="#step-3-check" aria-label="Link to this section">#</a></h3>
+<p>Reboot, then open <strong>Menu → SETUP</strong> and confirm both versions. You should now see <strong>UPDATE</strong> in the menu.</p>
+<hr>
+<h2 id="version-pairing-at-a-glance">Version pairing at a glance<a class="hl" href="#version-pairing-at-a-glance" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pi software</th>
+<th>Minimum front‑panel firmware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v5.15s</td>
+<td>5.15f (5.16f or newer for Menu → UPDATE)</td>
+</tr>
+<tr>
+<td>v5.14s</td>
+<td>5.15f</td>
+</tr>
+<tr>
+<td>v5.12s – v5.13s</td>
+<td>5.14f</td>
+</tr>
+<tr>
+<td>v5.08 – v5.11</td>
+<td>5.11f</td>
+</tr>
+</tbody>
+</table></div>
+<p>The release notes (<code>release_notes.md</code> in the <a href="https://github.com/drexjj/zbitx" target="_blank" rel="noopener">zbitx repository</a>) are always the final word.</p>
+<hr>
+<h2 id="if-the-update-fails">If the update fails<a class="hl" href="#if-the-update-fails" aria-label="Link to this section">#</a></h2>
+<p>The update stops at the first error and says what failed. The most common causes:</p>
+<ul>
+<li><strong>No internet:</strong> the Pi can't reach GitHub. Connect to <a href="WiFi-Setup.html">WiFi</a> and retry.</li>
+<li><strong>Out of disk space:</strong> a full SD card can make the build fail. Free some space and retry.</li>
+<li><strong>The panel says <em>BUILD FAILED</em> or the radio won't start after an update:</strong> the zBitx program needs rebuilding. Open a terminal on the Pi and run <code>cd $HOME/sbitx &amp;&amp; ./update</code>, then watch for the error it stops on. Because the browser VNC button lives in the zBitx web interface, it won't be available while the radio program is down. Use <strong>SSH</strong> (<code>ssh pi@zbitx.local</code>) or a network VNC client instead.</li>
+<li><strong>Power dropped during the update:</strong> run the update again, the same way.</li>
+<li><strong>Local edits:</strong> if you changed files in <code>~/sbitx</code> yourself, the update sets them aside (<code>git stash</code>) before downloading. Your edits aren't lost, but they won't be in the new build.</li>
+</ul>
+<p>If you're still stuck, ask on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a> and include <code>~/.zbitx_update/update.log</code> (front‑panel updates) or the terminal output (<code>./update</code>).</p>
+<hr>
+<h2 id="what-survives-an-update">What survives an update<a class="hl" href="#what-survives-an-update" aria-label="Link to this section">#</a></h2>
+<p>Updates keep everything in <code>~/sbitx/data</code> and your macro files in <code>~/sbitx/web</code>:</p>
+<ul>
+<li>your callsign, grid, passkey, last frequency, and band‑stack memories (<code>user_settings.ini</code>)</li>
+<li>your PA calibration (<code>hw_settings.ini</code>)</li>
+<li>your logbook (<code>sbitx.db</code>)</li>
+<li>your macros (<code>.mc</code> files)</li>
+</ul>
+<p>Backups are still cheap insurance before any big change. See <a href="Saving-Your-Configuration-Files.html">Saving Your Configuration Files</a>.</p>
+<p>After updating, check that your <strong>callsign and grid</strong> are still set (Menu → SETUP) and that the radio came up on your <strong>last frequency</strong>. If anything came back blank, see <a href="Troubleshooting.html">Troubleshooting</a>.</p>
+<hr>
+<h2 id="update-faq">Update FAQ<a class="hl" href="#update-faq" aria-label="Link to this section">#</a></h2>
+<p><strong>How often should I update?</strong>
+Whenever a new version is announced, or if you hit a bug that the release notes say is fixed. Menu → UPDATE tells you how many new changes are available.</p>
+<p><strong>Do I need to update the front panel every time?</strong>
+Only when a release needs it. Menu → UPDATE checks for you and skips the panel if it's already current.</p>
+<p><strong>Will updating erase my logbook or settings?</strong>
+No. Only reflashing the SD card does that.</p>
+<p><strong>Can I update over my phone's hotspot?</strong>
+Yes, as long as the hotspot has internet access. Expect the download to use some mobile data.</p>
+<p><strong>The Update Manager / <code>./update</code> finished, but the version didn't change.</strong>
+Reboot the radio. The new software starts on the next boot.</p>
+<p><strong>I'm on a test branch. Will UPDATE move me back to main?</strong>
+No. It updates whichever branch the radio is on.</p>
+<hr>
+<p><strong>Next:</strong> <a href="Front-Panel-Operation.html">Front Panel Operation »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

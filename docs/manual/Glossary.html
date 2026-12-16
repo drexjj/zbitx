@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · zBitx manual</title>
+<meta name="description" content="Plain‑language definitions of terms used throughout this manual and on the radio&#x27;s screens.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html" aria-current="page">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <article><h1 id="glossary">Glossary<a class="hl" href="#glossary" aria-label="Link to this section">#</a></h1>
+<p>Plain‑language definitions of terms used throughout this manual and on the radio's screens.</p>
+<hr>
+<p><strong>AGC (Automatic Gain Control)</strong> — Circuitry/DSP that keeps loud and soft signals at a comfortable listening level. Options: OFF, SLOW, MED, FAST. Use SLOW for SSB, FAST for CW.</p>
+<p><strong>ANR (Automatic Noise Reduction)</strong> — A DSP feature that reduces background hiss to make voices clearer.</p>
+<p><strong>Band stack</strong> — The radio's per‑band memory. Each band remembers its own last frequency, mode, and settings, so switching bands returns you to where you left off. Saved across power cycles.</p>
+<p><strong>BFO (Beat Frequency Oscillator)</strong> — An oscillator used to produce the audio tone from a received signal; the BFO offset control fine‑tunes audio pitch.</p>
+<p><strong>Bias (PA bias)</strong> — The small idle current set through the PA transistors so they amplify cleanly. Adjusted with the PA_BIAS1 trimmer; see <a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a>.</p>
+<p><strong>Bug</strong> — A semi‑automatic Morse key that makes dits automatically but dahs manually. The zBitx can emulate one (CW_INPUT → BUG).</p>
+<p><strong>Break‑in / QSK</strong> — CW operating where the radio drops to receive between elements/characters so you can hear the other station almost instantly. Controlled by CW_DELAY.</p>
+<p><strong>CAT (Computer Aided Transceiver)</strong> — A control interface that lets a computer read and set the radio's frequency, mode, and PTT. Used by logging and digital software. The zBitx has a built‑in hamlib‑compatible CAT server.</p>
+<p><strong>COMP (Compressor)</strong> — Speech processing that raises your average transmit power, improving voice readability — especially valuable at QRP.</p>
+<p><strong>CW / CWR</strong> — Continuous Wave (Morse code). CWR is the reverse‑sideband variant; pick whichever gives correctly‑pitched signals on your band.</p>
+<p><strong>DIGI / Digital mode</strong> — Data modes sent as audio tones (FT8, RTTY, PSK, JS8, etc.).</p>
+<p><strong>DRIVE</strong> — Your transmit power level setting.</p>
+<p><strong>DSP (Digital Signal Processing)</strong> — The math the Pi does to demodulate, filter, and clean up signals. Also the name of the main noise/processing toggle.</p>
+<p><strong>DX</strong> — A distant station or contact. "DX spots" are reports of active DX stations.</p>
+<p><strong>Dummy load</strong> — A resistor that safely absorbs transmit power so you can test transmitting without radiating a signal. Use one when you don't have an antenna connected.</p>
+<p><strong>FT8</strong> — A popular weak‑signal digital mode using 15‑second timed transmissions. Decoded and transmitted on the radio itself. Requires an accurate clock.</p>
+<p><strong>Grid / Maidenhead locator</strong> — A short code (e.g. <code>EM79</code>) identifying your location, exchanged in FT8 and shown on the grid map.</p>
+<p><strong>Hamlib</strong> — A widely‑used library/standard for computer rig control. The zBitx's CAT server speaks it, so most logging and digital software can control the radio.</p>
+<p><strong>Headless</strong> — Running the Pi application without a graphical window on the Pi, with the front panel and web interface as the control surfaces. Since v5.14 this is the only configuration: the old GTK window has been removed.</p>
+<p><strong>HPSDR Protocol 1</strong> — An open network protocol used by SDR programs such as SparkSDR, Thetis and SDR Console. The zBitx can send them its receive I/Q as a panadapter feed. See <a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a>.</p>
+<p><strong>I2C</strong> — The two‑wire communication bus the Pi and the front‑panel Pico use to exchange field values and commands.</p>
+<p><strong>Iambic (mode A / B)</strong> — Paddle keyer behavior. Mode A and Mode B differ in what happens when you release both paddles mid‑character. Set via CW_INPUT.</p>
+<p><strong>I/Q</strong> — The raw two‑channel signal an SDR program uses to draw a panadapter and demodulate signals itself.</p>
+<p><strong>IP address</strong> — The radio's address on your network (e.g. <code>192.168.1.42</code>), shown on the WiFi status line. Type it into a browser to reach the web interface.</p>
+<p><strong>LSB / USB</strong> — Lower and Upper Sideband, the two SSB voice modes. LSB below 40 m by convention; USB on 20 m and up.</p>
+<p><strong>Macro</strong> — A stored message (CQ call, exchange, etc.) the radio can send for you in CW or FT8.</p>
+<p><strong>Notch filter</strong> — A filter that removes a single steady interfering tone (like a carrier) from your receive audio.</p>
+<p><strong>PTT (Push To Talk)</strong> — The control that switches the radio from receive to transmit.</p>
+<p><strong>QRP</strong> — Low‑power operating, generally 5 watts or less. The zBitx is a 5‑watt QRP radio.</p>
+<p><strong>RIT (Receiver Incremental Tuning)</strong> — Nudges your receive frequency without moving your transmit frequency — useful when a station is slightly off your frequency.</p>
+<p><strong>RR73 / 73</strong> — Standard FT8/CW sign‑offs. <code>RR73</code> means "received, roger, best regards" (confirms the QSO); <code>73</code> means "best regards."</p>
+<p><strong>SPAN</strong> — How wide a slice of the band the spectrum/waterfall displays (25 K / 10 K / 6 K / 2.5 K).</p>
+<p><strong>SSB (Single Sideband)</strong> — The main HF voice mode (USB or LSB).</p>
+<p><strong>STEP</strong> — How much the frequency changes per click of the tuning knob (10 K down to 10 Hz).</p>
+<p><strong>Straight key</strong> — A simple up/down Morse key. Select CW_INPUT → STRAIGHT.</p>
+<p><strong>SWR (Standing Wave Ratio)</strong> — A measure of how well your antenna is matched. 1:1 is perfect; keep it under about 2:1. High SWR means a poor match — retune or move frequency.</p>
+<p><strong>Sidetone</strong> — The tone you hear locally while sending CW (not transmitted). Set its pitch/level to taste.</p>
+<p><strong>Tailscale</strong> — A free private‑network (VPN) service used to reach the radio securely over the internet, for example from the <a href="zBitx-Remote-App.html">zBitx Remote</a> app, without opening ports on your router.</p>
+<p><strong>TCI (Transceiver Control Interface)</strong> — A network protocol that carries control, receive and transmit audio, I/Q and CW over one connection. The zBitx runs a TCI server on port 50001. See <a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a>.</p>
+<p><strong>TNPWR / TNDUR</strong> — Tune power and tune duration: the power level and time length of the tune carrier used to adjust an antenna tuner.</p>
+<p><strong>TXMON (Transmit Monitor)</strong> — Lets you hear your own transmitted audio to check quality.</p>
+<p><strong>Ultimatic</strong> — A keyer mode where holding both paddles sends a stream of the last‑pressed element. Select CW_INPUT → ULTIMAT.</p>
+<p><strong>UF2</strong> — The file format used to flash firmware onto the RP2040 (Pico) by drag‑and‑drop. The front‑panel firmware is distributed as a <code>.uf2</code>.</p>
+<p><strong>UPDATE</strong> — The front‑panel menu button that updates both the Pi software and the front‑panel firmware over WiFi. See <a href="Upgrading-the-Software.html">Upgrading the Software</a>.</p>
+<p><strong>VFO (Variable Frequency Oscillator)</strong> — Your tuning "dial." The radio has VFO A and VFO B, used for split operation and quick frequency swaps.</p>
+<p><strong>VNC</strong> — A way to view and control the Pi's graphical desktop remotely — here, inside your web browser via the VNC button.</p>
+<p><strong>Waterfall</strong> — The scrolling display beneath the spectrum that paints signal history over time, making intermittent signals easy to spot.</p>
+<p><strong>WFCALL</strong> — A former feature that transmitted your callsign as a visible pattern in the waterfall. Removed from later builds on some hardware.</p>
+<hr>
+<p><strong>Related:</strong> <a href="index.html">Home »</a> · <a href="Overview-and-Architecture.html">Overview &amp; Architecture »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

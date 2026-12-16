@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing a Preconfigured Pi OS Image on Your zBitx · zBitx manual</title>
+<meta name="description" content="Installing a preconfigured Pi OS image on your zBitx is necessary when restoring the original system or upgrading to a new version.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html" aria-current="page">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#you-can-checkout-my-youtube-tutorial-httpswwwyoutubecomwatchvxwfmou4_gy0">You can checkout my YouTube tutorial https://www.youtube.com/watch?v=xwFMoU4_gY0</a><a href="#requirements">Requirements</a><a href="#installation-procedure">Installation Procedure</a><a href="#installing-the-sd-card-into-zbitx">Installing the SD Card into zBitx</a><a href="#troubleshooting">Troubleshooting</a></nav><article><h1 id="installing-a-preconfigured-pi-os-image-on-your-zbitx">Installing a Preconfigured Pi OS Image on Your zBitx<a class="hl" href="#installing-a-preconfigured-pi-os-image-on-your-zbitx" aria-label="Link to this section">#</a></h1>
+<p>Installing a preconfigured Pi OS image on your zBitx is necessary when restoring the original system or upgrading to a new version.</p>
+<h2 id="you-can-checkout-my-youtube-tutorial-httpswwwyoutubecomwatchvxwfmou4_gy0">You can checkout my YouTube tutorial https://www.youtube.com/watch?v=xwFMoU4_gY0<a class="hl" href="#you-can-checkout-my-youtube-tutorial-httpswwwyoutubecomwatchvxwfmou4_gy0" aria-label="Link to this section">#</a></h2>
+<h2 id="requirements">Requirements<a class="hl" href="#requirements" aria-label="Link to this section">#</a></h2>
+<h3 id="hardware">Hardware<a class="hl" href="#hardware" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>A Windows, Mac, or Linux computer</li>
+<li>A 32GB or larger SD card <em><strong>Do Not Use PNY Brand Cards Because They produce Write Errors</strong></em></li>
+<li>An SD card reader or USB adapter</li>
+<li>A hex key</li>
+<li>zBitx transceiver</li>
+</ul>
+<h3 id="software">Software<a class="hl" href="#software" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The zBitx image file: <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Download here</a></li>
+<li>A utility to write the image to the SD card:</li>
+<li><a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener">Raspberry Pi Imager</a></li>
+<li><a href="https://etcher.balena.io/#download-etcher" target="_blank" rel="noopener">Balena Etcher</a></li>
+<li><a href="https://rufus.ie/en/" target="_blank" rel="noopener">Rufus</a></li>
+</ul>
+<h2 id="installation-procedure">Installation Procedure<a class="hl" href="#installation-procedure" aria-label="Link to this section">#</a></h2>
+<h3 id="step-1-download-and-install-an-imaging-tool">Step 1: Download and Install an Imaging Tool<a class="hl" href="#step-1-download-and-install-an-imaging-tool" aria-label="Link to this section">#</a></h3>
+<p>Choose and install one of the following tools on your computer:</p>
+<ul>
+<li><a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener">Raspberry Pi Imager</a></li>
+<li><a href="https://etcher.balena.io/#download-etcher" target="_blank" rel="noopener">Balena Etcher</a></li>
+<li><a href="https://rufus.ie/en/" target="_blank" rel="noopener">Rufus</a></li>
+</ul>
+<h3 id="step-2-prepare-the-sd-card-or-usb-drive">Step 2: Prepare the SD Card or USB Drive<a class="hl" href="#step-2-prepare-the-sd-card-or-usb-drive" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Insert the SD card into your computer.</li>
+<li>Ensure the device is recognized and has enough capacity.</li>
+<li>Backup any important data, as this process will erase everything.</li>
+</ol>
+<h3 id="step-3-extract-the-image-file">Step 3: Extract the Image File<a class="hl" href="#step-3-extract-the-image-file" aria-label="Link to this section">#</a></h3>
+<p>Before writing the image, you should extract <strong>zbitxxxx.img</strong> from <strong>zbitxxxx.img.xz</strong> if you encounter errors:</p>
+<ul>
+<li>Use 7Zip or another extraction tool.</li>
+<li>Video tutorials: <a href="https://www.youtube.com/watch?v=nbqRj-svEAc" target="_blank" rel="noopener">7Zip Guide 1</a> | <a href="https://www.youtube.com/watch?v=N544dKhjVT8" target="_blank" rel="noopener">7Zip Guide 2</a></li>
+</ul>
+<h3 id="step-4-write-the-image-to-the-sd-card-or-usb-drive">Step 4: Write the Image to the SD Card or USB Drive<a class="hl" href="#step-4-write-the-image-to-the-sd-card-or-usb-drive" aria-label="Link to this section">#</a></h3>
+<h4 id="using-raspberry-pi-imager">Using Raspberry Pi Imager<a class="hl" href="#using-raspberry-pi-imager" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Open Raspberry Pi Imager.</li>
+<li>Click <strong>"Choose OS"</strong> → <strong>"Use custom"</strong> and select <strong>zbitxxxx.img</strong>.</li>
+<li>Click <strong>"Choose Storage"</strong> and select your SD card.</li>
+<li>Click <strong>"Write"</strong> to start the process.</li>
+<li>Wait for completion and safely eject the SD card.</li>
+</ol>
+<h4 id="using-balena-etcher">Using Balena Etcher<a class="hl" href="#using-balena-etcher" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Open Balena Etcher.</li>
+<li>Click <strong>"Flash from file"</strong> and select <strong>zbitxxxx.img</strong>.</li>
+<li>Click <strong>"Select target"</strong> and choose your SD card.</li>
+<li>Click <strong>"Flash"</strong> to begin writing.</li>
+<li>Once finished, safely eject the SD card.</li>
+</ol>
+<h2 id="installing-the-sd-card-into-zbitx">Installing the SD Card into zBitx<a class="hl" href="#installing-the-sd-card-into-zbitx" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Remove the zBitx battery cover to access the SD card slot.</li>
+<li>Insert the newly written SD card.</li>
+<li>Reassemble the battery cover.</li>
+<li>Power on your zBitx, and it should boot from the new image.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting<a class="hl" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>If the SD card is not recognized, try another card reader or USB port.</li>
+<li>Verify the image file’s integrity using a checksum (if available).</li>
+<li>Ensure the SD card has sufficient capacity before writing.</li>
+</ul>
+<p>Your zBitx is now ready with the newly installed Raspberry Pi image!</p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

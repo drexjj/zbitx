@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FT8 Operation · zBitx manual</title>
+<meta name="description" content="FT8 is a popular weak‑signal digital mode. The zBitx decodes and transmits FT8 right on the radio — you don&#x27;t need a separate computer running WSJT‑X for basic operating, though you can still use exte">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html" aria-current="page">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#before-you-start">Before you start</a><a href="#getting-on-ft8">Getting on FT8</a><a href="#filtering-the-decode-list-all--cq-only">Filtering the decode list (ALL / CQ ONLY)</a><a href="#compound-and-non-standard-callsigns">Compound and non‑standard callsigns</a><a href="#calling-a-station-tap-to-call">Calling a station (tap to call)</a><a href="#working-a-full-qso">Working a full QSO</a><a href="#using-the-web-interface-for-ft8">Using the web interface for FT8</a><a href="#timing-is-critical-for-ft8">Timing is critical for FT8</a><a href="#power-and-antenna-for-ft8">Power and antenna for FT8</a><a href="#troubleshooting-ft8">Troubleshooting FT8</a></nav><article><h1 id="ft8-operation">FT8 Operation<a class="hl" href="#ft8-operation" aria-label="Link to this section">#</a></h1>
+<p>FT8 is a popular weak‑signal digital mode. The zBitx <strong>decodes and transmits FT8 right on the radio</strong> — you don't need a separate computer running WSJT‑X for basic operating, though you can still use external software over CAT if you prefer.</p>
+<p>This page covers FT8 from the <strong>front panel</strong> and the <strong>web interface</strong>. (You can also run WSJT‑X on the Pi's desktop or an external PC — see <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a> and <a href="USB-Mode.html">USB Mode</a>.)</p>
+<hr>
+<h2 id="before-you-start">Before you start<a class="hl" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<p>Make sure you've set your <strong>callsign</strong> and <strong>grid</strong> in <a href="Front-Panel-Setup-Menu.html">Setup</a> — FT8 exchanges use both. Accurate time also matters a great deal for FT8 (see the timing note near the end).</p>
+<hr>
+<h2 id="getting-on-ft8">Getting on FT8<a class="hl" href="#getting-on-ft8" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Set the <strong>MODE</strong> to <strong>FT8</strong> (tap MODE on the main screen until it reads FT8).</li>
+<li>Tune to a standard FT8 frequency for your band. Common ones:
+   - 40 m: <strong>7.074 MHz</strong>
+   - 20 m: <strong>14.074 MHz</strong>
+   - 30 m: <strong>10.136 MHz</strong>
+   - 17 m: <strong>18.100 MHz</strong>
+   - 15 m: <strong>21.074 MHz</strong></li>
+<li>Watch the <strong>FT8 decode list</strong> populate as stations are received. Each line shows a decoded station and its message.</li>
+</ol>
+<p>The decode list is color‑coded so you can quickly see what's what — for example, stations calling CQ, stations responding, and messages that involve <strong>your</strong> callsign stand out.</p>
+<hr>
+<h2 id="filtering-the-decode-list-all--cq-only">Filtering the decode list (ALL / CQ ONLY)<a class="hl" href="#filtering-the-decode-list-all--cq-only" aria-label="Link to this section">#</a></h2>
+<p><em>Added in v5.14 (requires front‑panel firmware 5.15f or newer).</em></p>
+<p>A busy band can fill the decode list faster than you can read it. The <strong>ALL / CQ ONLY</strong> filter cuts it down:</p>
+<ul>
+<li><strong>ALL</strong> — every decoded message is shown (the classic behavior).</li>
+<li><strong>CQ ONLY</strong> — only stations calling CQ are shown, <strong>plus anything to or from your own callsign</strong>, so a QSO in progress never disappears from view.</li>
+</ul>
+<p>Where to find it:</p>
+<ul>
+<li><strong>Front panel</strong> — a slim <strong>ALL / CQ ONLY</strong> switch sits above the FT8 decode list. Tap it, or turn the encoder to flip it. (The switch takes a little space, so the panel list now shows 9 rows instead of 11.)</li>
+<li><strong>Web interface</strong> — an <strong>All / CQ</strong> switch in the header of the <strong>Band Activity</strong> list. The <strong>RX Frequency</strong> list is never filtered.</li>
+</ul>
+<p>The setting is saved with your other settings and stays in sync: flip it on the panel and the web interface follows, and vice versa.</p>
+<hr>
+<h2 id="compound-and-non-standard-callsigns">Compound and non‑standard callsigns<a class="hl" href="#compound-and-non-standard-callsigns" aria-label="Link to this section">#</a></h2>
+<p><em>Added in v5.14.</em></p>
+<p>The radio now decodes, displays, and can call stations with compound or non‑standard callsigns, such as <code>PJ4/K1ABC</code> or <code>K1ABC/P</code>, including special CQ forms. Click or tap them like any other station.</p>
+<p>FT8 sometimes sends these calls as a short <strong>hash</strong> instead of the full callsign. The radio remembers every full callsign it hears (and your own), so most hashed calls are shown as plain callsigns. If you see a call shown in angle brackets like <code>&lt;...&gt;</code>, the radio hasn't heard that station's full call yet. It <strong>won't answer an unresolved <code>&lt;...&gt;</code> call</strong> — wait until the station sends its full callsign (usually in its CQ) and it will resolve.</p>
+<hr>
+<h2 id="calling-a-station-tap-to-call">Calling a station (tap to call)<a class="hl" href="#calling-a-station-tap-to-call" aria-label="Link to this section">#</a></h2>
+<p>The zBitx has a <strong>tap‑to‑call</strong> feature that makes working FT8 fast:</p>
+<ol>
+<li>When you see a station you want to work in the decode list, <strong>tap their line</strong>.</li>
+<li>What happens next depends on the <strong>1‑TAP</strong> setting:
+   - <strong>1‑TAP ON</strong> (the default) — tapping the station <strong>immediately starts calling them</strong>. The radio builds the correct reply and begins transmitting on the next cycle.
+   - <strong>1‑TAP OFF</strong> — tapping just <strong>highlights</strong> the station. You then press the <strong>encoder knob</strong> to confirm and start the call. This gives you a "look before you leap" step.</li>
+</ol>
+<p>You can change the 1‑TAP setting any time from <strong>Menu → 1‑TAP</strong> (or in the Radio menu). Turn it <strong>OFF</strong> if you find yourself calling stations by accident; leave it <strong>ON</strong> for the quickest operating.</p>
+<blockquote>
+<p><strong>Tip:</strong> You can also move through the decode list with the <strong>encoder knob</strong> and press it to select — handy if you'd rather not tap.</p>
+</blockquote>
+<hr>
+<h2 id="working-a-full-qso">Working a full QSO<a class="hl" href="#working-a-full-qso" aria-label="Link to this section">#</a></h2>
+<p>FT8 QSOs follow a standard, automatic sequence. Once you start calling a station, the radio steps through the exchange:</p>
+<ol>
+<li><strong>You call them</strong> (your call + their call).</li>
+<li><strong>They reply</strong> with a signal report.</li>
+<li><strong>You send</strong> your signal report (often "R" + report).</li>
+<li><strong>They send</strong> <code>RR73</code> (roger, best regards) to confirm.</li>
+<li><strong>You send</strong> <code>73</code> to close.</li>
+</ol>
+<p>The QSO is then logged. The exchange is largely hands‑off once you initiate it — the software handles the timing and the standard message sequence.</p>
+<hr>
+<h2 id="using-the-web-interface-for-ft8">Using the web interface for FT8<a class="hl" href="#using-the-web-interface-for-ft8" aria-label="Link to this section">#</a></h2>
+<p>The web interface gives you a <strong>bigger, more comfortable</strong> FT8 experience on a phone, tablet, or computer. It shows:</p>
+<ul>
+<li>The decode lists — <strong>Band Activity</strong> (everything heard) and <strong>RX Frequency</strong> (activity on your frequency or involving your call).</li>
+<li>A <strong>grid map</strong> showing where stations are.</li>
+<li><strong>DX spot</strong> indicators.</li>
+</ul>
+<p>To call a station in the web interface, click its line — the same tap‑to‑call idea applies. Each decoded transmission appears once per pane (your own transmissions included).</p>
+<p>See <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a> for how to reach the web interface.</p>
+<hr>
+<h2 id="timing-is-critical-for-ft8">Timing is critical for FT8<a class="hl" href="#timing-is-critical-for-ft8" aria-label="Link to this section">#</a></h2>
+<p>FT8 transmissions start on precise 15‑second boundaries, so your radio's <strong>clock must be accurate</strong> — ideally within a second or so of real time. The zBitx keeps time synchronized over the network when it has an internet connection.</p>
+<ul>
+<li><strong>If your decodes look sparse or you're not being answered</strong>, suspect the clock first. Make sure the radio is <a href="WiFi-Setup.html">connected to WiFi</a> so it can sync time.</li>
+<li>Without a network connection, the clock can drift and FT8 will decode poorly or not at all.</li>
+</ul>
+<hr>
+<h2 id="power-and-antenna-for-ft8">Power and antenna for FT8<a class="hl" href="#power-and-antenna-for-ft8" aria-label="Link to this section">#</a></h2>
+<p>FT8 is a <strong>100%‑duty‑cycle</strong> mode — it transmits at full power for the entire 15‑second slot. On a 5‑watt QRP radio this is fine, but:</p>
+<ul>
+<li>Keep an eye on the <strong>SWR</strong> — a bad match is harder on the finals during long key‑downs.</li>
+<li>FT8 is a weak‑signal mode by design; <strong>5 watts works extremely well</strong>. You do not need more power to make contacts, even DX.</li>
+<li>If you're running the radio for long FT8 sessions, make sure it has adequate ventilation.</li>
+</ul>
+<hr>
+<h2 id="troubleshooting-ft8">Troubleshooting FT8<a class="hl" href="#troubleshooting-ft8" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause / fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No decodes at all</td>
+<td>Wrong frequency, wrong mode, no callsign entered, or antenna problem. Confirm you're on the band's FT8 frequency in FT8 mode.</td>
+</tr>
+<tr>
+<td>Decodes but poor / few</td>
+<td>Clock drift — connect to WiFi for time sync.</td>
+</tr>
+<tr>
+<td>Not getting answered</td>
+<td>Clock timing, or too little activity. Try a busier band/time.</td>
+</tr>
+<tr>
+<td>Accidentally calling stations</td>
+<td>Turn <strong>1‑TAP OFF</strong> so taps highlight instead of call.</td>
+</tr>
+<tr>
+<td>Web decode list looks doubled</td>
+<td>Update to v5.10 or newer — each transmission now shows once per pane.</td>
+</tr>
+<tr>
+<td>Messages addressed to my call are missing from the list</td>
+<td>Fixed in v5.14 / panel firmware 5.15f. Update both.</td>
+</tr>
+<tr>
+<td>List only shows CQ calls</td>
+<td>The filter is set to <strong>CQ ONLY</strong> — switch it back to <strong>ALL</strong> (see above).</td>
+</tr>
+<tr>
+<td>A callsign shows as <code>&lt;...&gt;</code> and I can't call it</td>
+<td>It's a hashed call the radio hasn't resolved yet. Wait until that station sends its full call.</td>
+</tr>
+<tr>
+<td>Compound calls like <code>PJ4/K1ABC</code> don't appear</td>
+<td>Update to v5.14 or newer.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p><strong>Related:</strong> <a href="CW-Operation.html">CW Operation »</a> · <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes »</a> · <a href="WiFi-Setup.html">WiFi Setup »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

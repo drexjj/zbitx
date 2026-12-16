@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CW Operation · zBitx manual</title>
+<meta name="description" content="CW (Morse code) is a highly effective mode for QRP — its narrow bandwidth and simplicity mean 5 watts goes a long way. The zBitx supports straight keys, paddles with several keyer types, and macro sen">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html" aria-current="page">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#getting-on-cw">Getting on CW</a><a href="#choosing-your-keyer-type-cw_input">Choosing your keyer type (CW_INPUT)</a><a href="#sidetone--the-sound-you-send-by">Sidetone — the sound you send by</a><a href="#break-in-delay-cw_delay">Break‑in delay (CW_DELAY)</a><a href="#sending-with-macros">Sending with macros</a><a href="#zero-beating-a-station">Zero‑beating a station</a><a href="#receive-filtering-for-cw">Receive filtering for CW</a><a href="#power-and-qrp-cw">Power and QRP CW</a></nav><article><h1 id="cw-operation">CW Operation<a class="hl" href="#cw-operation" aria-label="Link to this section">#</a></h1>
+<p>CW (Morse code) is a highly effective mode for QRP — its narrow bandwidth and simplicity mean 5 watts goes a long way. The zBitx supports straight keys, paddles with several keyer types, and macro sending.</p>
+<hr>
+<h2 id="getting-on-cw">Getting on CW<a class="hl" href="#getting-on-cw" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Set the <strong>MODE</strong> to <strong>CW</strong> (or <strong>CWR</strong> — the reverse‑sideband variant; use whichever gives you correctly‑pitched signals on your band).</li>
+<li>Tune to the CW portion of the band (the lower end of each band is CW territory).</li>
+<li>Set a fine <strong>STEP</strong> (100 Hz or 10 Hz) so you can zero‑beat signals precisely.</li>
+</ol>
+<hr>
+<h2 id="choosing-your-keyer-type-cw_input">Choosing your keyer type (CW_INPUT)<a class="hl" href="#choosing-your-keyer-type-cw_input" aria-label="Link to this section">#</a></h2>
+<p>Open <strong>Menu → CW_INPUT</strong> and tap to cycle through the keyer types. Pick the one that matches your key:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Use it if you…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>STRAIGHT</strong></td>
+<td>Use a straight (hand) key</td>
+</tr>
+<tr>
+<td><strong>IAMBIC</strong></td>
+<td>Use paddles and prefer iambic <strong>mode A</strong></td>
+</tr>
+<tr>
+<td><strong>IAMBICB</strong></td>
+<td>Use paddles and prefer iambic <strong>mode B</strong></td>
+</tr>
+<tr>
+<td><strong>ULTIMAT</strong></td>
+<td>Prefer an <strong>ultimatic</strong> keyer's behavior</td>
+</tr>
+<tr>
+<td><strong>BUG</strong></td>
+<td>Want <strong>semi‑automatic "bug"</strong> emulation (auto dits, manual dahs)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not sure?</strong> Straight‑key operators pick <strong>STRAIGHT</strong>. Paddle operators who don't have a strong preference usually start with <strong>IAMBIC</strong> (mode A).</p>
+<blockquote>
+<p><strong>Smoother keying since v5.13.</strong> The CW handler now buffers key and paddle events, so element timing stays clean even when the radio is busy with other work. Thanks to PA3CNO for this improvement. The waterfall also scrolls faster in CW mode, making it easier to spot signals as they appear.</p>
+<p>Iambic A vs B is about what happens when you release both paddles mid‑character. If your keyer "adds an extra element," try switching between A and B.</p>
+</blockquote>
+<hr>
+<h2 id="sidetone--the-sound-you-send-by">Sidetone — the sound you send by<a class="hl" href="#sidetone--the-sound-you-send-by" aria-label="Link to this section">#</a></h2>
+<p>The <strong>SIDETONE</strong> setting (Menu → SIDETONE) controls the tone you hear as you send. It doesn't go on the air — it's your local monitor.</p>
+<ul>
+<li>Set the <strong>pitch</strong> to something comfortable for your ears; <strong>~600–700 Hz</strong> is a common choice.</li>
+<li>Set the <strong>level</strong> so it's audible but not startling.</li>
+</ul>
+<p>Matching your sidetone pitch to your receive pitch offset makes zero‑beating signals more intuitive.</p>
+<hr>
+<h2 id="break-in-delay-cw_delay">Break‑in delay (CW_DELAY)<a class="hl" href="#break-in-delay-cw_delay" aria-label="Link to this section">#</a></h2>
+<p><strong>CW_DELAY</strong> (Menu → CW_DELAY) sets how long the radio stays in transmit after your last element before returning to receive:</p>
+<ul>
+<li><strong>Longer delay</strong> — the radio stays keyed between letters and words, so you don't hear the band mid‑word. Good for rag‑chews at a steady pace.</li>
+<li><strong>Shorter delay</strong> — the radio drops to receive quickly between characters (approaching full break‑in / QSK), letting you hear the other station almost immediately.</li>
+</ul>
+<p>Tune this to your sending speed and preference.</p>
+<hr>
+<h2 id="sending-with-macros">Sending with macros<a class="hl" href="#sending-with-macros" aria-label="Link to this section">#</a></h2>
+<p>The <strong>MACRO</strong> menu lets you send preset messages — a CQ call, a signal report, your standard exchange — without keying every character by hand. This is a big help in contests and for repetitive calling. Character and word spacing in macros is handled correctly so your sent code sounds clean.</p>
+<hr>
+<h2 id="zero-beating-a-station">Zero‑beating a station<a class="hl" href="#zero-beating-a-station" aria-label="Link to this section">#</a></h2>
+<p>To answer a CW station, you want to transmit on <em>their</em> frequency (zero‑beat). To do this:</p>
+<ol>
+<li>Tune until the received tone matches your sidetone pitch — that's when you're on their frequency.</li>
+<li>Use a fine <strong>STEP</strong> (10 Hz) for precise adjustment.</li>
+<li>The spectrum/waterfall helps too — line your marker up with theirs.</li>
+</ol>
+<p>RIT can help if you want to fine‑tune your receive without moving your transmit frequency (see <a href="Front-Panel-Operation.html">Front Panel Operation</a>).</p>
+<hr>
+<h2 id="receive-filtering-for-cw">Receive filtering for CW<a class="hl" href="#receive-filtering-for-cw" aria-label="Link to this section">#</a></h2>
+<p>CW benefits from a <strong>narrow receive bandwidth</strong> — it cuts out adjacent signals and noise, leaving just the tone you want.</p>
+<ul>
+<li>Narrow the <strong>BW</strong> filter on the main screen to 500 Hz or smaller.</li>
+<li>Set <strong>AGC</strong> to <strong>FAST</strong> for CW — it responds quickly to the on/off nature of Morse.</li>
+<li>Use the <strong>NOTCH</strong> (in OPTIONS) if a steady carrier is interfering.</li>
+</ul>
+<hr>
+<h2 id="power-and-qrp-cw">Power and QRP CW<a class="hl" href="#power-and-qrp-cw" aria-label="Link to this section">#</a></h2>
+<p>CW is where QRP shines. At 5 watts:</p>
+<ul>
+<li>A good antenna matters more than power — put your effort there.</li>
+<li>Slower, cleaner sending gets answered more than fast, sloppy sending.</li>
+<li>Patience and good operating technique routinely make DX contacts at 5 watts on CW.</li>
+</ul>
+<p>Keep your <strong>SWR</strong> low, as always, and enjoy how far a few watts of CW will take you.</p>
+<hr>
+<p><strong>Related:</strong> <a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls »</a> · <a href="FT8-Operation.html">FT8 Operation »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

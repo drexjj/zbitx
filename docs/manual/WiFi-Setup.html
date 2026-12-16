@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiFi Setup · zBitx manual</title>
+<meta name="description" content="Connecting the radio to WiFi unlocks the web interface, VNC, accurate time sync (important for FT8), and internet‑connected apps and updates. You can manage WiFi right from the front panel — no keyboa">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html" aria-current="page">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-wifi-setup-screen">The WiFi Setup screen</a><a href="#connecting-to-a-network">Connecting to a network</a><a href="#checking-your-connection">Checking your connection</a><a href="#disconnecting">Disconnecting</a><a href="#tips-and-troubleshooting">Tips and troubleshooting</a><a href="#why-wifi-matters-for-ft8">Why WiFi matters for FT8</a></nav><article><h1 id="wifi-setup">WiFi Setup<a class="hl" href="#wifi-setup" aria-label="Link to this section">#</a></h1>
+<p>Connecting the radio to WiFi unlocks the web interface, VNC, accurate time sync (important for FT8), and internet‑connected apps and updates. You can manage WiFi <strong>right from the front panel</strong> — no keyboard or separate computer needed.</p>
+<p>Open it with <strong>Menu → WIFI</strong>.</p>
+<hr>
+<h2 id="the-wifi-setup-screen">The WiFi Setup screen<a class="hl" href="#the-wifi-setup-screen" aria-label="Link to this section">#</a></h2>
+<p>The WiFi screen shows:</p>
+<ul>
+<li><strong>Status line</strong> (top) — your current connection: the network name, IP address, and signal strength. Reads <strong>"Not connected"</strong> when you're offline.</li>
+<li><strong>Scan list</strong> — the networks found nearby (strongest first). Secured networks are marked.</li>
+<li><strong>SSID</strong> and <strong>Password</strong> fields — where you enter the network you want to join.</li>
+<li><strong>SCAN</strong>, <strong>CONNECT</strong>, and <strong>DISCONN</strong> buttons.</li>
+</ul>
+<hr>
+<h2 id="connecting-to-a-network">Connecting to a network<a class="hl" href="#connecting-to-a-network" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Menu → WIFI</strong>.</li>
+<li>Tap <strong>SCAN</strong>. After a few seconds the list fills with nearby networks. (The status line briefly shows "Scanning…".)</li>
+<li>Find your network in the list and note its exact name.</li>
+<li>Tap the <strong>SSID</strong> field and type your network name. (Type it exactly — names are case‑sensitive.)</li>
+<li>Tap the <strong>Password</strong> field and type your WiFi password.
+   - Use the keyboard's <strong>case/symbol key</strong> to reach lowercase letters and symbols — most passwords need them.</li>
+<li>Tap <strong>CONNECT</strong>.</li>
+<li>Watch the <strong>status line</strong>. On success it updates to show your network, IP address, and signal. This can take several seconds while the connection is negotiated.</li>
+</ol>
+<p>Once connected, the radio will reconnect to that network automatically on future power‑ups.</p>
+<hr>
+<h2 id="checking-your-connection">Checking your connection<a class="hl" href="#checking-your-connection" aria-label="Link to this section">#</a></h2>
+<p>The <strong>status line</strong> at the top of the WiFi screen tells you where you stand:</p>
+<ul>
+<li><strong><code>MyNetwork  192.168.1.42  78%</code></strong> — connected, with the network name, your IP address, and signal strength.</li>
+<li><strong><code>Not connected</code></strong> — offline.</li>
+<li><strong><code>Connecting…</code></strong> / <strong><code>Scanning…</code></strong> — an operation is in progress.</li>
+</ul>
+<p>Your <strong>IP address</strong> is what you type into a browser to reach the <a href="Voice-and-Digital-Modes.html">web interface</a>.</p>
+<hr>
+<h2 id="disconnecting">Disconnecting<a class="hl" href="#disconnecting" aria-label="Link to this section">#</a></h2>
+<p>Tap <strong>DISCONN</strong> to disconnect from the current network. The status line returns to "Not connected." Use this if you want to take the radio off the network, or before connecting to a different one.</p>
+<hr>
+<h2 id="tips-and-troubleshooting">Tips and troubleshooting<a class="hl" href="#tips-and-troubleshooting" aria-label="Link to this section">#</a></h2>
+<p><strong>Type the SSID exactly.</strong> Network names are case‑sensitive and may contain spaces. Copy it exactly as it appears in the scan list.</p>
+<p><strong>Passwords need lowercase and symbols.</strong> The on‑screen keyboard starts in uppercase — tap the case/symbol key to reach lowercase letters, numbers, and symbols. A wrong case is the most common reason a connect fails.</p>
+<p><strong>"Connect failed."</strong> Usually a wrong password or the network moved out of range. Re‑scan, confirm the name, and re‑enter the password carefully.</p>
+<p><strong>Weak signal.</strong> If the signal percentage is low, the connection may be unreliable. Move the radio closer to your access point, or use a better antenna position.</p>
+<p><strong>The list is short.</strong> The scan shows the strongest nearby networks. If yours isn't listed, it may be too weak, hidden, or on a band the adapter doesn't see — move closer and scan again.</p>
+<p><strong>Nothing happens when I tap SCAN/CONNECT.</strong> If the WiFi buttons don't respond at all, the front panel and Pi may not be communicating, or the WiFi controls in the software may be out of date. Make sure your Pi software and panel firmware are current (see <a href="Upgrading-the-Software.html">Upgrading</a>); WiFi control has been fixed and improved across releases.</p>
+<hr>
+<h2 id="why-wifi-matters-for-ft8">Why WiFi matters for FT8<a class="hl" href="#why-wifi-matters-for-ft8" aria-label="Link to this section">#</a></h2>
+<p>FT8 depends on an <strong>accurate clock</strong>, and the radio keeps time synchronized over the network. If you operate FT8, connecting to WiFi (or otherwise giving the Pi internet access for time sync) makes a real difference in how well you decode and get answered. See <a href="FT8-Operation.html">FT8 Operation</a>.</p>
+<hr>
+<p><strong>Related:</strong> <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes »</a> · <a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop »</a> · <a href="Troubleshooting.html">Troubleshooting »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

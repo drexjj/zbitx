@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB Mode · zBitx manual</title>
+<meta name="description" content="The radio&#x27;s USB port can serve two different purposes , and you can switch between them right from the front panel:">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html" aria-current="page">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#switching-modes">Switching modes</a><a href="#when-to-use-cat-mode">When to use CAT mode</a><a href="#configuring-your-software-for-cat">Configuring your software for CAT</a><a href="#-important-use-a-data-only-cable-for-cat">⚠️ Important: use a data‑only cable for CAT</a><a href="#when-to-use-mousekeyboard-mode">When to use Mouse/Keyboard mode</a><a href="#how-it-works-briefly">How it works (briefly)</a><a href="#troubleshooting">Troubleshooting</a></nav><article><h1 id="usb-mode">USB Mode<a class="hl" href="#usb-mode" aria-label="Link to this section">#</a></h1>
+<p>The radio's USB port can serve <strong>two different purposes</strong>, and you can switch between them right from the front panel:</p>
+<ul>
+<li><strong>CAT mode</strong> — the USB port acts as a <strong>rig‑control (CAT) interface</strong>, so an external computer can read and set your frequency, mode, and PTT for logging and digital software.</li>
+<li><strong>Mouse/Keyboard mode</strong> — the USB port acts as a <strong>keyboard/mouse input</strong>, so you can plug in (or act as) input devices for the Pi.</li>
+</ul>
+<p>Open it with <strong>Menu → USB</strong>.</p>
+<hr>
+<h2 id="switching-modes">Switching modes<a class="hl" href="#switching-modes" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Menu → USB</strong> (shown on the button as <strong>USB_Mode</strong>).</li>
+<li>Each tap <strong>toggles</strong> between the two modes.</li>
+<li>The button shows the <strong>current mode</strong> — <strong>CAT</strong> or <strong>MOUSE</strong> — so you can see which one is active at a glance.</li>
+</ol>
+<p>That's it — the switch takes effect immediately.</p>
+<hr>
+<h2 id="when-to-use-cat-mode">When to use CAT mode<a class="hl" href="#when-to-use-cat-mode" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>CAT</strong> when you want an <strong>external computer</strong> to control the radio:</p>
+<ul>
+<li>Running a <strong>logging program</strong> that reads your frequency and mode.</li>
+<li>Running <strong>WSJT‑X, JS8Call, FlDigi</strong>, or similar on a laptop/PC connected to the radio.</li>
+<li>Any software that expects a hamlib/rig‑control connection.</li>
+</ul>
+<p>In CAT mode, point your software at the radio as a hamlib‑compatible rig. The radio's built‑in CAT server handles frequency, mode, and PTT.</p>
+<blockquote>
+<p>If you'd rather run digital software <strong>on the Pi itself</strong> instead of an external computer, you don't need CAT mode — use the Pi desktop via <a href="VNC-and-Remote-Desktop.html">VNC</a>. CAT mode is specifically for an <em>external</em> computer over USB.</p>
+</blockquote>
+<hr>
+<h2 id="configuring-your-software-for-cat">Configuring your software for CAT<a class="hl" href="#configuring-your-software-for-cat" aria-label="Link to this section">#</a></h2>
+<p>CAT mode presents the zBitx to your computer as a <strong>standard USB rig connection</strong>. When you plug in, your computer sees two things:</p>
+<ul>
+<li>a <strong>virtual COM port</strong> (serial port) for rig control, and</li>
+<li>a <strong>USB audio interface</strong> for sending and receiving audio.</li>
+</ul>
+<blockquote>
+<p>Remember to set the mode to DIGI on the front panel.</p>
+</blockquote>
+<p>Set your logging or digital‑mode software up like this:</p>
+<p><strong>Rig / CAT control</strong></p>
+<ul>
+<li><strong>Radio model:</strong> select <strong>Icom IC‑746</strong>.</li>
+<li><strong>CI‑V address:</strong> set to <strong>56</strong>, if your software asks for one.</li>
+<li><strong>COM port:</strong> choose the virtual COM port that appeared when you connected the radio. (The port number varies by computer; pick the one that showed up when you plugged in.)</li>
+</ul>
+<p><strong>Audio (for digital modes and voice)</strong></p>
+<ul>
+<li><strong>Input (from radio):</strong> <strong>Microphone (Source/Sink)</strong></li>
+<li><strong>Output (to radio):</strong> <strong>Speaker (Source/Sink)</strong></li>
+</ul>
+<p>With those settings, programs like WSJT‑X, JS8Call, and FlDigi — and most loggers — will control the radio and pass audio correctly.</p>
+<blockquote>
+<p>The Icom IC‑746 / CI‑V 56 selection is a <strong>compatibility profile</strong> — you're not telling the software you own an IC‑746, you're picking the control protocol the zBitx emulates so the two speak the same language.</p>
+</blockquote>
+<hr>
+<h2 id="-important-use-a-data-only-cable-for-cat">⚠️ Important: use a data‑only cable for CAT<a class="hl" href="#-important-use-a-data-only-cable-for-cat" aria-label="Link to this section">#</a></h2>
+<p><strong>When connecting an external device for CAT, use a USB cable that does <em>not</em> supply power to the zBitx Pi Zero during normal operation.</strong></p>
+<p>The Pi Zero 2 W does <strong>not</strong> isolate its USB power input from the 5 V rail on the header pins. If a second power source (your external computer, through the USB cable) is connected at the same time as the radio's own supply, the two can <strong>backfeed</strong> — one supply pushing current into the other. That can cause:</p>
+<ul>
+<li>instability and random resets,</li>
+<li>overheating, and</li>
+<li>potential hardware damage.</li>
+</ul>
+<p><strong>How to avoid it — block the power wires on the CAT cable:</strong></p>
+<ul>
+<li>Use a <strong>"data‑only" USB cable</strong> (the 5 V power wires are absent). These are ideal but can be hard to find.</li>
+<li>Or add a <strong>USB power blocker</strong> (a data‑only adapter) inline, which passes data but blocks the 5 V. This is the easy, reliable option.</li>
+</ul>
+<p>A data‑only adapter that works: <strong>https://a.co/d/0d9IruKX</strong></p>
+<blockquote>
+<p>This only matters for <strong>CAT mode with an external computer</strong>, where a second cable to a powered device is involved. It's the single most important thing to get right before wiring the radio to a PC — do this before your first CAT connection.</p>
+</blockquote>
+<hr>
+<h2 id="when-to-use-mousekeyboard-mode">When to use Mouse/Keyboard mode<a class="hl" href="#when-to-use-mousekeyboard-mode" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>MOUSE</strong> (Mouse/Keyboard mode) when you want the USB port to handle <strong>input devices</strong> — for example, using a keyboard/mouse with the Pi's desktop environment.</p>
+<hr>
+<h2 id="how-it-works-briefly">How it works (briefly)<a class="hl" href="#how-it-works-briefly" aria-label="Link to this section">#</a></h2>
+<p>Behind the scenes, the front‑panel button asks the Pi to run its USB‑mode helper, which reconfigures the port and reports back the new mode. The button then updates to show <strong>CAT</strong> or <strong>MOUSE</strong>. Because the radio remembers and displays the active mode, you always know which role the USB port is currently playing.</p>
+<hr>
+<h2 id="troubleshooting">Troubleshooting<a class="hl" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<blockquote>
+<p><strong>After switching USB mode, reboot the radio for the change to fully take effect.</strong> The mode switch is applied immediately, but the USB port's new role isn't always fully active until the Pi restarts — especially the first time you switch, or when moving between CAT and Mouse/Keyboard. If your external computer or input device doesn't behave as expected right after switching, <strong>shut down cleanly (Menu → SHUTDOWN → OK, wait for the LED) and power back up</strong>, then reconnect.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode change didn't seem to work</td>
+<td><strong>Reboot the radio</strong> — the new USB role may need a restart to fully apply (see the note above).</td>
+</tr>
+<tr>
+<td>Button doesn't change mode</td>
+<td>Make sure your Pi software and panel firmware are current — USB‑mode control is a newer feature. See <a href="Upgrading-the-Software.html">Upgrading</a>.</td>
+</tr>
+<tr>
+<td>External software can't see the radio</td>
+<td>Confirm the button reads <strong>CAT</strong>, check your USB cable, reboot after switching, and point your software at the correct port as a hamlib device.</td>
+</tr>
+<tr>
+<td>Software connects but won't control the rig</td>
+<td>Check the CAT settings: radio model <strong>Icom IC‑746</strong>, <strong>CI‑V address 56</strong>, and the correct virtual <strong>COM port</strong>.</td>
+</tr>
+<tr>
+<td>No audio to/from digital software</td>
+<td>Set the audio devices: input <strong>Microphone (Source/Sink)</strong>, output <strong>Speaker (Source/Sink)</strong>.</td>
+</tr>
+<tr>
+<td>Keyboard/mouse not working</td>
+<td>Confirm the button reads <strong>MOUSE</strong>, and reboot if you just switched from CAT.</td>
+</tr>
+<tr>
+<td>Radio resets, overheats, or acts unstable on CAT</td>
+<td>You may be <strong>backfeeding power</strong> through the CAT cable — use a <strong>data‑only cable or USB power blocker</strong> (see the warning above).</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p><strong>Related:</strong> <a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes »</a> · <a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

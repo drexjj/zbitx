@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice &amp; Digital Modes · zBitx manual</title>
+<meta name="description" content="This page covers SSB voice operation, the web interface (including transmitting voice from your phone/laptop microphone), and running third‑party digital software like WSJT‑X, JS8Call, and FlDigi.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html" aria-current="page">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#ssb-voice-usb--lsb">SSB voice (USB / LSB)</a><a href="#the-web-interface">The web interface</a><a href="#running-third-party-digital-software">Running third‑party digital software</a><a href="#cat-control-for-logging-and-digital-software">CAT control (for logging and digital software)</a><a href="#which-approach-should-i-use">Which approach should I use?</a></nav><article><h1 id="voice--digital-modes">Voice &amp; Digital Modes<a class="hl" href="#voice--digital-modes" aria-label="Link to this section">#</a></h1>
+<p>This page covers SSB voice operation, the web interface (including transmitting voice from your phone/laptop microphone), and running third‑party digital software like WSJT‑X, JS8Call, and FlDigi.</p>
+<hr>
+<h2 id="ssb-voice-usb--lsb">SSB voice (USB / LSB)<a class="hl" href="#ssb-voice-usb--lsb" aria-label="Link to this section">#</a></h2>
+<p>Single‑sideband is the main voice mode on HF.</p>
+<ol>
+<li>Set <strong>MODE</strong> to <strong>USB</strong> or <strong>LSB</strong>:
+   - <strong>USB</strong> — upper sideband, used on <strong>20 m and higher</strong> by convention.
+   - <strong>LSB</strong> — lower sideband, used on <strong>40 m and lower</strong> by convention.</li>
+<li>Tune to a voice portion of the band (the phone segments, generally higher in frequency than the CW/digital segments).</li>
+<li>Key up with your PTT and speak.</li>
+</ol>
+<h3 id="getting-good-voice-reports-at-qrp">Getting good voice reports at QRP<a class="hl" href="#getting-good-voice-reports-at-qrp" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Watch the <strong>Watts</strong> and <strong>SWR</strong> meters when you transmit — keep SWR under about 2:1.</li>
+<li>Use the <strong>compressor (COMP</strong> in OPTIONS<strong>)</strong> to raise your average power — this noticeably improves readability at 5 watts.</li>
+<li><strong>TXMON</strong> (transmit monitor) lets you hear your own audio so you can check it sounds clean.</li>
+<li>Speak close to the mic at a steady level; clean, well‑processed audio beats raw volume.</li>
+</ul>
+<hr>
+<h2 id="the-web-interface">The web interface<a class="hl" href="#the-web-interface" aria-label="Link to this section">#</a></h2>
+<p>The web interface is one of the zBitx's best features — it turns any phone, tablet, or computer into a full control head with a big screen.</p>
+<h3 id="getting-connected">Getting connected<a class="hl" href="#getting-connected" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Make sure the radio is <a href="WiFi-Setup.html">connected to WiFi</a> (or on your wired network).</li>
+<li>Find the radio's address — it's shown on the front panel Wifi menu, or check your router.</li>
+<li>Open a web browser on your device and go to <strong>https://zbitx.local:8443</strong>. If that name doesn't resolve on your network, use the radio's IP address instead. (Since v5.11 the radio's certificate is issued for <code>zbitx.local</code>, so connecting by IP may show a certificate‑name warning — that's expected.)</li>
+<li>Log in with your <strong>passkey</strong> (set in <a href="Front-Panel-Setup-Menu.html">Setup</a>).</li>
+</ol>
+<h3 id="what-the-web-interface-gives-you">What the web interface gives you<a class="hl" href="#what-the-web-interface-gives-you" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Full <strong>tuning and control</strong>, including <strong>drag tuning</strong> on the spectrum.</li>
+<li>Live <strong>spectrum and waterfall</strong>.</li>
+<li><strong>FT8</strong> decode lists (Band Activity and RX Frequency), a <strong>grid map</strong>, and <strong>DX spot</strong> indicators — see <a href="FT8-Operation.html">FT8 Operation</a>.</li>
+<li><strong>Watts and SWR meters</strong> during transmit, scaled for the 5‑watt QRP radio.</li>
+<li>A panel to <strong>launch and control third‑party apps</strong> (WSJT‑X, JS8Call, FlDigi, and more).</li>
+</ul>
+<h3 id="transmitting-voice-from-your-device">Transmitting voice from your device<a class="hl" href="#transmitting-voice-from-your-device" aria-label="Link to this section">#</a></h3>
+<p>The web interface can use <strong>your phone/tablet/laptop microphone</strong> to transmit voice — so you can operate SSB remotely from another room or over the network, speaking into the device you're holding rather than a mic on the radio. This is great for casual operating and for reaching the radio when it's in a less convenient spot.</p>
+<hr>
+<h2 id="running-third-party-digital-software">Running third‑party digital software<a class="hl" href="#running-third-party-digital-software" aria-label="Link to this section">#</a></h2>
+<p>It is not recommended to install and run third-party applications on the Raspberry Pi 0 2W due to limited processing capability.</p>
+<h3 id="on-an-external-computer-via-usb-cat">On an external computer (via USB CAT)<a class="hl" href="#on-an-external-computer-via-usb-cat" aria-label="Link to this section">#</a></h3>
+<p>You can also connect an <strong>external PC</strong> and run your software there, using the radio's <strong>USB port in CAT mode</strong> for control. See <a href="USB-Mode.html">USB Mode</a> for how to switch the port to CAT.</p>
+<h3 id="on-an-external-computer-over-the-network-tci">On an external computer (over the network, TCI)<a class="hl" href="#on-an-external-computer-over-the-network-tci" aria-label="Link to this section">#</a></h3>
+<p>Since v5.15, programs that support <strong>TCI</strong>, such as <strong>SDR Oxide</strong>, <strong>JTDX</strong>, <strong>WSJT‑X Improved</strong> and <strong>MSHV</strong>, can connect to the radio over WiFi with <strong>no cable and no audio setup</strong>. Control, receive audio and transmit audio all travel over one network connection. See <a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a>.</p>
+<hr>
+<h2 id="cat-control-for-logging-and-digital-software">CAT control (for logging and digital software)<a class="hl" href="#cat-control-for-logging-and-digital-software" aria-label="Link to this section">#</a></h2>
+<p>The zBitx runs a built‑in <strong>hamlib‑compatible CAT server</strong>. Logging programs and digital‑mode software use CAT to read and set your frequency, mode, and PTT.</p>
+<ul>
+<li>For software on an <strong>external computer</strong>, put the <strong>USB port in CAT mode</strong> (<a href="USB-Mode.html">USB Mode</a>) and point your program at it as a hamlib/rig‑control device.</li>
+<li>Over the <strong>network</strong>, programs can use Hamlib's <strong>NET rigctl</strong> rig type at <code>zbitx.local:4532</code> (or <code>&lt;radio-IP&gt;:4532</code>).</li>
+<li>Set the mode on the front panel to DIGI.</li>
+</ul>
+<blockquote>
+<p>If your program supports <strong>TCI</strong>, prefer it over Hamlib. It also carries the audio, so you don't need loopbacks or sound‑card setup. See <a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a>.</p>
+</blockquote>
+<hr>
+<h2 id="which-approach-should-i-use">Which approach should I use?<a class="hl" href="#which-approach-should-i-use" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>You want to…</th>
+<th>Best path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casual FT8/CW without extra gear</td>
+<td>Built‑in modes on the front panel</td>
+</tr>
+<tr>
+<td>A big screen and remote voice TX</td>
+<td>The <strong>web interface</strong></td>
+</tr>
+<tr>
+<td>Operate from your Android phone, at home, in the field or away</td>
+<td>The <strong><a href="zBitx-Remote-App.html">zBitx Remote</a></strong> app</td>
+</tr>
+<tr>
+<td>A full panadapter and keyboard CW on a computer</td>
+<td><strong><a href="TCI-and-SDR-Apps.html">SDR Oxide over TCI</a></strong> (48 kHz)</td>
+</tr>
+<tr>
+<td>FT8/FT4 on a laptop with no cables</td>
+<td><strong>JTDX</strong> or <strong>WSJT‑X Improved</strong> over <strong><a href="TCI-and-SDR-Apps.html">TCI</a></strong></td>
+</tr>
+<tr>
+<td>Your favorite logger/software on a laptop like WSJT‑X/JS8Call/FlDigi/FreeDV</td>
+<td><strong>USB CAT mode</strong> to an external computer, or Hamlib over the network (port 4532)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p><strong>Related:</strong> <a href="FT8-Operation.html">FT8 Operation »</a> · <a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop »</a> · <a href="USB-Mode.html">USB Mode »</a> · <a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps »</a> · <a href="zBitx-Remote-App.html">zBitx Remote App »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

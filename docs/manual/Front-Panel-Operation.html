@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Panel Operation · zBitx manual</title>
+<meta name="description" content="The front panel is the 3.5″ touchscreen and the encoder knob on the radio itself. This page is your tour of the main screen and how to drive it. Two menu areas — the Setup menu and the Options/control">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html" aria-current="page">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-main-screen-at-a-glance">The main screen at a glance</a><a href="#tuning-with-the-knob">Tuning with the knob</a><a href="#changing-bands">Changing bands</a><a href="#choosing-a-mode">Choosing a mode</a><a href="#receive-controls">Receive controls</a><a href="#the-spectrum-and-waterfall">The spectrum and waterfall</a><a href="#transmitting">Transmitting</a><a href="#split-and-rit">Split and RIT</a><a href="#the-menu-button">The Menu button</a><a href="#shutting-down-safely">Shutting down safely</a><a href="#on-screen-keyboard-tips">On‑screen keyboard tips</a></nav><article><h1 id="front-panel-operation">Front Panel Operation<a class="hl" href="#front-panel-operation" aria-label="Link to this section">#</a></h1>
+<p>The front panel is the 3.5″ touchscreen and the encoder knob on the radio itself. This page is your tour of the main screen and how to drive it. Two menu areas — the <strong>Setup</strong> menu and the <strong>Options/controls</strong> — have their own detailed pages linked at the end.</p>
+<hr>
+<h2 id="the-main-screen-at-a-glance">The main screen at a glance<a class="hl" href="#the-main-screen-at-a-glance" aria-label="Link to this section">#</a></h2>
+<p>The main screen shows everything you need for day‑to‑day operating:</p>
+<ul>
+<li><strong>Frequency</strong> — the large VFO readout. This is what you tune.</li>
+<li><strong>Mode</strong> — USB, LSB, CW, CWR, FT8, AM, and DIGI.</li>
+<li><strong>VFO A / VFO B</strong> — the two tuning memories, with a <strong>SPLIT</strong> and <strong>RIT</strong> option.</li>
+<li><strong>Spectrum &amp; waterfall</strong> — a live view of the band, so you can see activity and click near a signal.</li>
+<li><strong>S‑meter</strong> (on receive) and <strong>Watts / SWR meters</strong> (on transmit).</li>
+<li><strong>Battery voltage</strong> — shown at the top right so you can keep an eye on your supply.</li>
+<li>A row of quick controls: <strong>SPAN</strong>, <strong>STEP</strong>, <strong>AGC</strong>, <strong>BW</strong>, and audio level.</li>
+</ul>
+<hr>
+<h2 id="tuning-with-the-knob">Tuning with the knob<a class="hl" href="#tuning-with-the-knob" aria-label="Link to this section">#</a></h2>
+<p>The encoder knob is your primary tuning control.</p>
+<ul>
+<li><strong>Turn</strong> the knob to change frequency.</li>
+<li>The size of each step is set by the <strong>STEP</strong> control (see below). Pick a big step to move across a band quickly, then a small step to zero in on a signal.</li>
+</ul>
+<h3 id="the-tuning-step-step">The tuning step (STEP)<a class="hl" href="#the-tuning-step-step" aria-label="Link to this section">#</a></h3>
+<p>Tap <strong>STEP</strong> to cycle through the available step sizes:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>STEP</th>
+<th>Moves per click</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10K</strong></td>
+<td>10 kHz</td>
+<td>Jumping across a band</td>
+</tr>
+<tr>
+<td><strong>1K</strong></td>
+<td>1 kHz</td>
+<td>Getting into the right neighborhood</td>
+</tr>
+<tr>
+<td><strong>500H</strong></td>
+<td>500 Hz</td>
+<td>Coarse zeroing</td>
+</tr>
+<tr>
+<td><strong>100H</strong></td>
+<td>100 Hz</td>
+<td>Fine tuning SSB</td>
+</tr>
+<tr>
+<td><strong>10H</strong></td>
+<td>10 Hz</td>
+<td>Precise CW / digital zero‑beat</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="changing-bands">Changing bands<a class="hl" href="#changing-bands" aria-label="Link to this section">#</a></h2>
+<p>The band buttons cover the radio's range: <strong>80, 60, 40, 30, 20, 17, 15, 12, 10</strong> meters. Tap a band and the radio jumps to it, restoring the last frequency and mode you used there (this is the <strong>band stack</strong> — see below).</p>
+<blockquote>
+<p><strong>The band stack remembers each band.</strong> Each band keeps its own last frequency, mode, and settings. Switch to 20 m, tune around, switch to 40 m, and when you come back to 20 m you'll be right where you left off. These memories are saved and survive a power cycle.</p>
+</blockquote>
+<hr>
+<h2 id="choosing-a-mode">Choosing a mode<a class="hl" href="#choosing-a-mode" aria-label="Link to this section">#</a></h2>
+<p>Tap <strong>MODE</strong> to cycle through the operating modes:</p>
+<ul>
+<li><strong>USB / LSB</strong> — single‑sideband voice (USB on 20 m and up, LSB on 40 m and down, by convention).</li>
+<li><strong>CW / CWR</strong> — Morse code (CWR is the reverse‑sideband variant).</li>
+<li><strong>FT8</strong> — the popular weak‑signal digital mode, decoded right on the radio. See <a href="FT8-Operation.html">FT8 Operation</a>.</li>
+<li><strong>AM</strong>, <strong>DIGI</strong>, <strong>2TONE</strong> — AM, general digital, and a two‑tone test signal.</li>
+</ul>
+<p>Each mode is covered in its own page under <strong>Operating Modes</strong> in the sidebar.</p>
+<hr>
+<h2 id="receive-controls">Receive controls<a class="hl" href="#receive-controls" aria-label="Link to this section">#</a></h2>
+<p><strong>SPAN</strong> — how wide a slice of the band the spectrum/waterfall shows. Tap to cycle 25 K / 10 K / 6 K / 2.5 K. A wide span shows more of the band; a narrow span zooms in.</p>
+<p><strong>AGC</strong> — automatic gain control, which keeps loud and soft signals at a comfortable level. Tap to cycle:</p>
+<ul>
+<li><strong>OFF</strong> — no AGC (manual gain; rarely needed)</li>
+<li><strong>SLOW</strong> — best for SSB and steady signals</li>
+<li><strong>MED</strong> — a good general‑purpose default</li>
+<li><strong>FAST</strong> — best for CW and fast‑changing signals</li>
+</ul>
+<p><strong>BW (bandwidth)</strong> — the receive filter. Narrowing the bandwidth cuts out adjacent‑signal noise; widening it lets more audio through. BW control adjusts a range from 50 to 5000 Hz</p>
+<p><strong>Audio level</strong> — your receive volume.</p>
+<hr>
+<h2 id="the-spectrum-and-waterfall">The spectrum and waterfall<a class="hl" href="#the-spectrum-and-waterfall" aria-label="Link to this section">#</a></h2>
+<p>The spectrum (top) shows signal strength across the band right now; the waterfall (below) scrolls downward, painting a history of activity so you can spot intermittent signals like FT8 bursts or CW calls.</p>
+<p>You can tap near a signal on the display to move toward it — handy for pouncing on activity you can see but haven't tuned to yet.</p>
+<hr>
+<h2 id="transmitting">Transmitting<a class="hl" href="#transmitting" aria-label="Link to this section">#</a></h2>
+<p>When you key up (via PTT, a CW key, or a digital transmission), the panel switches to <strong>transmit</strong> and shows the <strong>Watts</strong> and <strong>SWR</strong> meters in place of the S‑meter.</p>
+<ul>
+<li><strong>Watts</strong> — your forward power, up to the radio's 5‑watt maximum.</li>
+<li><strong>SWR</strong> — how well your antenna is matched. Lower is better; <strong>keep it under about 2:1</strong>. A high SWR means the antenna isn't a good match on this frequency — retune the antenna or move frequency, and reduce power if it stays high.</li>
+</ul>
+<p><strong>DRIVE</strong> sets your transmit power level. Start low and bring it up while watching the SWR and watts meters.</p>
+<blockquote>
+<p><strong>Never disconnect power while transmitting</strong>, and always transmit into a real antenna or dummy load.</p>
+</blockquote>
+<hr>
+<h2 id="split-and-rit">Split and RIT<a class="hl" href="#split-and-rit" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>SPLIT</strong> — transmit on one VFO and receive on the other. Used when working a station (often a DX station or a pileup) that listens on a different frequency than they transmit.</li>
+<li><strong>RIT</strong> (Receiver Incremental Tuning) — nudge your <em>receive</em> frequency slightly without moving your <em>transmit</em> frequency. Useful when someone is slightly off your frequency and you want to fine‑tune them in without moving your own signal.</li>
+</ul>
+<hr>
+<h2 id="the-menu-button">The Menu button<a class="hl" href="#the-menu-button" aria-label="Link to this section">#</a></h2>
+<p>The <strong>Menu</strong> (or the menu control) opens the <strong>Radio</strong> menu — a list that includes the band buttons, VFO/SPLIT/RIT, the <strong>1‑TAP</strong> FT8 toggle, <strong>SETUP</strong>, CW input options, <strong>SIDETONE</strong>, <strong>MACRO</strong>, <strong>USB</strong> mode, <strong>OPTIONS</strong>, <strong>WIFI</strong>, <strong>UPDATE</strong> (software update, see <a href="Upgrading-the-Software.html">Upgrading the Software</a>), and <strong>SHUTDOWN</strong>.</p>
+<p>The most important menu items each have their own page:</p>
+<ul>
+<li><a href="Front-Panel-Setup-Menu.html">Setup Menu</a> — callsign, grid, passkey, versions</li>
+<li><a href="Front-Panel-Options-and-Controls.html">Options &amp; Controls</a> — DSP, notch, tune settings, and more</li>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+</ul>
+<hr>
+<h2 id="shutting-down-safely">Shutting down safely<a class="hl" href="#shutting-down-safely" aria-label="Link to this section">#</a></h2>
+<p>Always shut the radio down cleanly rather than just pulling power — this makes sure your settings and logbook are saved.</p>
+<ol>
+<li><strong>Menu → SHUTDOWN</strong>.</li>
+<li>A confirmation screen appears: <strong>"Shutdown zBitx OS?"</strong> with a reminder to close remote sessions and wait for the LED.</li>
+<li>Tap <strong>OK</strong> to power down, or <strong>CANCEL</strong> to back out.</li>
+<li><strong>Wait for the green LED on the Pi to turn off before disconnecting power.</strong> The Pi needs a few seconds to finish writing and shut down cleanly.</li>
+</ol>
+<p>Pulling power before the LED goes out risks corrupting the SD card and losing recent setting changes.</p>
+<hr>
+<h2 id="on-screen-keyboard-tips">On‑screen keyboard tips<a class="hl" href="#on-screen-keyboard-tips" aria-label="Link to this section">#</a></h2>
+<p>When you tap a text field (like your callsign), an on‑screen keyboard appears:</p>
+<ul>
+<li>Tap the <strong>case/symbol key</strong> to cycle between <strong>ABC</strong> (uppercase), <strong>abc</strong> (lowercase), and <strong>#@!</strong> (symbols).</li>
+<li>Use <strong>space</strong> and <strong>del</strong> as expected, and the <strong>[x]</strong> key to close the keyboard.</li>
+</ul>
+<hr>
+<p><strong>Related:</strong> <a href="Front-Panel-Setup-Menu.html">Setup Menu »</a> · <a href="Front-Panel-Options-and-Controls.html">Options &amp; Controls »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation &amp; Flashing · zBitx manual</title>
+<meta name="description" content="This page covers getting the software onto a fresh radio. There are two parts:">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html" aria-current="page">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#before-you-begin--back-up-your-data">Before you begin — back up your data!</a><a href="#part-1--the-pi-software">Part 1 — The Pi software</a><a href="#part-2--the-front-panel-firmware-the-uf2">Part 2 — The front‑panel firmware (the .uf2 )</a><a href="#part-3--match-the-versions">Part 3 — Match the versions</a><a href="#part-4--restore-your-backup-if-you-made-one">Part 4 — Restore your backup (if you made one)</a><a href="#first-time-checklist">First‑time checklist</a></nav><article><h1 id="installation--flashing">Installation &amp; Flashing<a class="hl" href="#installation--flashing" aria-label="Link to this section">#</a></h1>
+<p>This page covers getting the software onto a fresh radio. There are two parts:</p>
+<ol>
+<li><strong>The Pi software</strong> — installed on the Raspberry Pi Zero 2 W by writing the preconfigured SD‑card image. This is the only supported way to install it.</li>
+<li><strong>The front‑panel firmware</strong> — a <code>.uf2</code> file flashed onto the Pi Pico that runs the touchscreen.</li>
+</ol>
+<blockquote>
+<p><strong>Already running the software and just want a newer version?</strong> See <a href="Upgrading-the-Software.html">Upgrading the Software</a> instead — it's simpler.</p>
+</blockquote>
+<p>Please refer to these detailed instructions as needed. <a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></p>
+<hr>
+<h2 id="before-you-begin--back-up-your-data">Before you begin — back up your data!<a class="hl" href="#before-you-begin--back-up-your-data" aria-label="Link to this section">#</a></h2>
+<p>Writing a new image <strong>erases the SD card</strong>. If you have <em>any</em> existing setup on the radio, <strong>back it up first.</strong> Your logbook, hardware calibration and user settings live in the <code>sbitx/data</code> folder, and your macros live in <code>sbitx/web</code>.</p>
+<p>The easiest way is <strong>EZ Data</strong> in the zBitx Toolbox, which copies them to a USB drive. See <a href="Saving-Your-Configuration-Files.html">Saving Your Configuration Files</a>. You'll restore them after installing (see the end of this page).</p>
+<hr>
+<h2 id="part-1--the-pi-software">Part 1 — The Pi software<a class="hl" href="#part-1--the-pi-software" aria-label="Link to this section">#</a></h2>
+<p><strong>Flash the preconfigured SD‑card image</strong></p>
+<p>A preconfigured Raspberry Pi image is provided in the project's <strong>Releases</strong> section. It targets a <strong>32 GB SD card or USB drive</strong> and comes with the zBitx software plus other useful ham tools already installed.</p>
+<ol>
+<li>Download the latest image from the project <strong>Releases</strong> page.</li>
+<li>Write it to a 32 GB card using <strong>Raspberry Pi Imager</strong> or <strong>Balena Etcher</strong>.</li>
+<li>Insert the card into the Pi and power up.</li>
+<li>Copy your hw_settings.ini file over from your backup using EZ Data.</li>
+</ol>
+<hr>
+<h2 id="part-2--the-front-panel-firmware-the-uf2">Part 2 — The front‑panel firmware (the <code>.uf2</code>)<a class="hl" href="#part-2--the-front-panel-firmware-the-uf2" aria-label="Link to this section">#</a></h2>
+<p>The touchscreen is run by the Pi Pico, which needs its own firmware, published as a ready‑to‑flash <code>.uf2</code> file.</p>
+<h3 id="download-the-uf2">Download the UF2<a class="hl" href="#download-the-uf2" aria-label="Link to this section">#</a></h3>
+<p>The <code>.uf2</code> is published in the front‑panel repository's <strong><code>build</code></strong> folder here https://github.com/drexjj/zbitxfrontpanel/tree/main/build . Download the version that matches (or exceeds) what your Pi software requires.</p>
+<h3 id="flash-the-uf2-to-the-pico">Flash the UF2 to the Pico<a class="hl" href="#flash-the-uf2-to-the-pico" aria-label="Link to this section">#</a></h3>
+<p>Flashing an RP2040 is a drag‑and‑drop operation — no special tools:</p>
+<ol>
+<li><strong>Enter bootloader mode.</strong> With the Pico powered off, depress the dial knob while connecting it to a computer via USB (or while powering it up). It will appear as a <strong>USB drive</strong> named <code>RPI-RP2</code>.</li>
+<li><strong>Copy the file.</strong> Drag the <code>.uf2</code> file onto that drive.</li>
+<li>The Pico reboots automatically and starts running the new firmware. The drive disappears — that's normal and means it worked.</li>
+</ol>
+<hr>
+<h2 id="part-3--match-the-versions">Part 3 — Match the versions<a class="hl" href="#part-3--match-the-versions" aria-label="Link to this section">#</a></h2>
+<p>After installing both parts, confirm they're compatible:</p>
+<ol>
+<li>Power up the radio.</li>
+<li>On the front panel, open <strong>Menu → SETUP</strong>.</li>
+<li>Read the two version lines:
+   - <strong>Panel version</strong> — the front‑panel firmware (e.g. <code>5.14f</code>)
+   - <strong>Software version</strong> — the Pi application (e.g. <code>zbitx v5.11s</code>)</li>
+<li>Check the project's release notes (<code>release_notes.md</code> in the repository): each Pi release lists the minimum panel firmware it needs.</li>
+</ol>
+<p>If the panel version is older than required, re‑flash the Pico with a newer <code>.uf2</code>.</p>
+<hr>
+<h2 id="part-4--restore-your-backup-if-you-made-one">Part 4 — Restore your backup (if you made one)<a class="hl" href="#part-4--restore-your-backup-if-you-made-one" aria-label="Link to this section">#</a></h2>
+<p>Bring your logbook, calibration, settings and macros back with <strong>EZ Data</strong> in the zBitx Toolbox: open the desktop through <a href="VNC-and-Remote-Desktop.html">VNC</a>, plug in the USB drive with your backup, and restore the files. At the very least restore <code>hw_settings.ini</code>, which holds the PA calibration for your radio. See <a href="Saving-Your-Configuration-Files.html">Saving Your Configuration Files</a>.</p>
+<p>Restart the radio afterward so it picks up your restored settings.</p>
+<hr>
+<h2 id="first-time-checklist">First‑time checklist<a class="hl" href="#first-time-checklist" aria-label="Link to this section">#</a></h2>
+<p>Once everything is installed:</p>
+<ul>
+<li>☐ Both version numbers show up under <strong>Menu → SETUP</strong> and are compatible</li>
+<li>☐ Set your <strong>callsign</strong> and <strong>grid</strong> (Menu → SETUP) — see <a href="Front-Panel-Setup-Menu.html">Setup Menu</a></li>
+<li>☐ Connect to <strong>WiFi</strong> so you can use the web interface and time sync — see <a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li>☐ Connect an <strong>antenna or dummy load</strong> before your first transmit</li>
+<li>☐ Do a quick <strong>receive test</strong> on a busy band (40 m in the evening is reliable)</li>
+</ul>
+<hr>
+<p><strong>Next:</strong> <a href="Front-Panel-Operation.html">Front Panel Operation »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

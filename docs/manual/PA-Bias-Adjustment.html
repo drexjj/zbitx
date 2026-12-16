@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA Bias Adjustment · zBitx manual</title>
+<meta name="description" content="This page explains how to set the bias of the zBitx power amplifier (PA) transistors. The bias sets how much current the final transistors draw with no signal. Too little gives distorted, splattery SS">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html" aria-current="page">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#which-zbitx-do-you-have">Which zBitx do you have?</a><a href="#how-the-bias-circuit-works">How the bias circuit works</a><a href="#what-you-need">What you need</a><a href="#procedure">Procedure</a><a href="#replacing-the-pa-transistors-summary">Replacing the PA transistors: summary</a><a href="#troubleshooting">Troubleshooting</a></nav><article><h1 id="pa-bias-adjustment">PA Bias Adjustment<a class="hl" href="#pa-bias-adjustment" aria-label="Link to this section">#</a></h1>
+<p>This page explains how to set the <strong>bias</strong> of the zBitx power amplifier (PA) transistors. The bias sets how much current the final transistors draw with no signal. Too little gives distorted, splattery SSB. Too much makes the transistors run hot and can destroy them.</p>
+<p><strong>You need to do this:</strong></p>
+<ul>
+<li><strong>after replacing the PA (final) transistors</strong>, always, before transmitting at any real power</li>
+<li>if your output is distorted or low even after <a href="PA-hardware-Calibration.html">power calibration</a></li>
+<li>if the PA runs unusually hot when keyed with no audio</li>
+</ul>
+<p>When the bias is set, <strong>recalibrate the power output</strong> (see <a href="#7-recalibrate-the-power-output">Step 7</a>).</p>
+<blockquote class="alert caution"><p class="alert-t">Caution</p><p>This procedure means opening the radio and adjusting it while it's powered and transmitting. Work slowly. The safe bias window is small, and turning the trimmer too far can destroy the new transistors within seconds.</p>
+</blockquote>
+<hr>
+<h2 id="which-zbitx-do-you-have">Which zBitx do you have?<a class="hl" href="#which-zbitx-do-you-have" aria-label="Link to this section">#</a></h2>
+<p>The zBitx has been made with two different PA designs. <strong>The procedure is the same for both</strong>; only the transistors differ.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>zBitx v1</strong></th>
+<th><strong>zBitx v2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Final transistors</td>
+<td>2 × <strong>IRFZ24N</strong> MOSFET, push‑pull</td>
+<td>2 × <strong>AFT05MS004NT1</strong> LDMOS, push‑pull</td>
+</tr>
+<tr>
+<td>Bias trimmer</td>
+<td><strong>PA_BIAS1</strong> (10 kΩ)</td>
+<td><strong>PA_BIAS1</strong> (10 kΩ)</td>
+</tr>
+<tr>
+<td>Target bias (both transistors together)</td>
+<td><strong>100–200 mA</strong> above TX idle</td>
+<td><strong>100–200 mA</strong> above TX idle</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you're not sure which you have, read the part numbers on the two final transistors, or check the model printed on the board or the box.</p>
+<hr>
+<h2 id="how-the-bias-circuit-works">How the bias circuit works<a class="hl" href="#how-the-bias-circuit-works" aria-label="Link to this section">#</a></h2>
+<p>Understanding this makes the procedure much easier to follow.</p>
+<ul>
+<li>The bias supply is <strong>only switched on while the radio is transmitting</strong>. When you key up, the TX line turns on regulator <strong>U6 (L4941)</strong>, which feeds a <strong>5.6 V zener (D6)</strong> through <strong>R77</strong>.</li>
+<li>The <strong>PA_BIAS1</strong> trimmer takes a portion of that 5.6 V and feeds it to the gates of both final transistors through small resistors (R73/R75 and R74/R741).</li>
+<li>More voltage on the gates means more idle current through the finals.</li>
+</ul>
+<p>Because the bias only exists in transmit, <strong>you can only measure and adjust it while the radio is keyed</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>zBitx v1 (IRFZ24N)</th>
+<th>zBitx v2 (AFT05MS004)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img loading="lazy" alt="zBitx v1 PA bias circuit" src="images/zbias_v1.png"></td>
+<td><img loading="lazy" alt="zBitx v2 PA bias circuit" src="images/zbias_v2.png"></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Schematic excerpts from HF Signals' <a href="https://github.com/afarhan/zbitx" target="_blank" rel="noopener">zBitx</a> and <a href="https://github.com/afarhan/zbitxv2" target="_blank" rel="noopener">zBitx v2</a> repositories, © Ashhar Farhan, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</em></p>
+<hr>
+<h2 id="what-you-need">What you need<a class="hl" href="#what-you-need" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>50 Ω dummy load</strong> rated for at least 10 W</li>
+<li><strong>RF wattmeter</strong> (inline between the radio and the dummy load)</li>
+<li><strong>Multimeter</strong> that can measure DC current up to 3 A, connected <strong>in series</strong> with the power supply</li>
+<li><strong>Bench power supply</strong> set to <strong>9.0 V</strong> with the current limit set to about <strong>1.5 A</strong></li>
+<li>A small <strong>flat‑blade screwdriver or plastic trimmer tool</strong></li>
+<li>An <strong>ESD wrist strap</strong>. LDMOS transistors in particular are easily damaged by static.</li>
+</ul>
+<blockquote>
+<p><strong>Don't run this from the batteries.</strong> Remove the 18650 cells so that all of the radio's current flows through your meter. Don't exceed <strong>9 V</strong>: the zBitx is rated for 6–9 V.</p>
+</blockquote>
+<hr>
+<h2 id="procedure">Procedure<a class="hl" href="#procedure" aria-label="Link to this section">#</a></h2>
+<h3 id="1-prepare-the-radio">1. Prepare the radio<a class="hl" href="#1-prepare-the-radio" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Disconnect power and <strong>remove the batteries</strong>.</li>
+<li>Connect <strong>zBitx → wattmeter → dummy load</strong> to the antenna jack.</li>
+<li>Open the case so you can reach the <strong>PA_BIAS1</strong> trimmer.</li>
+<li>Turn <strong>PA_BIAS1</strong> to <strong>minimum bias</strong>. On most units that's <strong>fully counter‑clockwise</strong>. You'll confirm the direction in step 4.</li>
+<li>Connect the multimeter <strong>in series</strong> with the supply's positive lead, set to its DC amps range.</li>
+<li>Power the radio from the bench supply at <strong>9.0 V</strong> and let the software start.</li>
+</ol>
+<blockquote class="alert important"><p class="alert-t">Important</p><p><strong>New transistors: start at minimum.</strong> Always turn PA_BIAS1 to minimum <em>before</em> the first power‑up with new finals. The trimmer's previous position was set for the old transistors and may be far too high for the new ones.</p>
+</blockquote>
+<h3 id="2-set-up-the-radio-so-nothing-is-transmitted">2. Set up the radio so nothing is transmitted<a class="hl" href="#2-set-up-the-radio-so-nothing-is-transmitted" aria-label="Link to this section">#</a></h3>
+<p>On the front panel (or web interface):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequency</td>
+<td><strong>7.035 MHz</strong></td>
+</tr>
+<tr>
+<td>Mode</td>
+<td><strong>USB</strong></td>
+</tr>
+<tr>
+<td><strong>DRIVE</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><strong>MIC</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>With DRIVE and MIC at 0 and no audio, the PA has no signal to amplify. The only current that changes when you adjust PA_BIAS1 is the bias current.</p>
+<h3 id="3-measure-the-tx-idle-current">3. Measure the TX idle current<a class="hl" href="#3-measure-the-tx-idle-current" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><strong>Key the transmitter</strong>: tap <strong>TX</strong> on the front panel, or use your PTT. <strong>Don't speak into the microphone</strong>, and don't use TUNE (it sends a carrier).</li>
+<li>Read the supply current on the multimeter and <strong>write it down</strong>. This is your <strong>TX idle current</strong>, with zero bias on the finals. It includes the Raspberry Pi, the display and the driver stage.</li>
+<li>Unkey.</li>
+</ol>
+<h3 id="4-raise-the-bias">4. Raise the bias<a class="hl" href="#4-raise-the-bias" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Key the transmitter again.</li>
+<li>Turn <strong>PA_BIAS1</strong> <strong>very slowly</strong>, a small fraction of a turn at a time, in the direction that <strong>increases</strong> the current. If the current doesn't move after a little rotation, you may be turning the wrong way. Return to the start and try the other direction.</li>
+<li>Watch the meter. Stop when the current is <strong>100–200 mA above</strong> the idle current from step 3. Aim for the middle, about <strong>150 mA above idle</strong>.</li>
+</ol>
+<p><strong>Example:</strong> idle reading 0.62 A → set the bias so the meter reads about <strong>0.77 A</strong> (anywhere from 0.72 to 0.82 A is fine).</p>
+<ol start="4">
+<li>Unkey.</li>
+</ol>
+<blockquote class="alert warning"><p class="alert-t">Warning</p><p><strong>Never let the bias go more than 200 mA above idle.</strong> The current rises steeply near the top of the trimmer's range. If the reading jumps or keeps climbing on its own, unkey immediately and turn the trimmer back towards minimum.</p>
+</blockquote>
+<h3 id="5-check-that-its-stable">5. Check that it's stable<a class="hl" href="#5-check-that-its-stable" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Let the radio sit in receive for 30 seconds or so.</li>
+<li>Key the transmitter again (DRIVE still 0, no audio) and hold for <strong>30 seconds</strong> while watching the meter.
+   - The reading should settle and stay <strong>100–200 mA above idle</strong>.
+   - <strong>If it keeps creeping up</strong> as the transistors warm, the bias is too high. Turn it down a little and test again.
+   - <strong>If it's below 100 mA above idle</strong>, turn it up slightly.</li>
+<li>Carefully feel the area around the final transistors. It should be <strong>warm, not hot</strong>. On the <strong>v1</strong>, use a cooling fan, as you would for <a href="PA-hardware-Calibration.html">power calibration</a>.</li>
+<li>Unkey.</li>
+</ol>
+<h3 id="6-test-with-rf">6. Test with RF<a class="hl" href="#6-test-with-rf" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Set <strong>DRIVE</strong> to about <strong>20</strong> and send a short <strong>TUNE</strong> carrier, or a few seconds of CW, into the dummy load.</li>
+<li>Check the wattmeter shows output, and that the supply current goes up smoothly as you raise DRIVE.</li>
+<li>Increase DRIVE step by step. The zBitx is a <strong>5 W</strong> radio. Stop at around 5 W, even if the radio can give more on some bands.</li>
+<li>If you have a second receiver nearby, listen to your SSB audio for distortion.</li>
+</ol>
+<p>If output is very low, or the radio draws heavy current with little output, recheck the transistor soldering and orientation before going further.</p>
+<h3 id="7-recalibrate-the-power-output">7. Recalibrate the power output<a class="hl" href="#7-recalibrate-the-power-output" aria-label="Link to this section">#</a></h3>
+<p>New transistors don't have exactly the same gain as the old ones, so the per‑band power settings need redoing.</p>
+<ol>
+<li>Close the case and <strong>refit the batteries</strong> if you use them.</li>
+<li>Run <strong><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></strong>. <strong>zBitx Autocal</strong> is the easiest option. Follow the warning on that page about backing up <code>hw_settings.ini</code> before you start.</li>
+<li>Compare your results with the <strong>Typical Output Power</strong> table on that page.</li>
+</ol>
+<hr>
+<h2 id="replacing-the-pa-transistors-summary">Replacing the PA transistors: summary<a class="hl" href="#replacing-the-pa-transistors-summary" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Back up your files, especially <code>hw_settings.ini</code> (<a href="Saving-Your-Configuration-Files.html">Saving Your Configuration Files</a>).</li>
+<li>Replace <strong>both</strong> final transistors with the <strong>same part number</strong> as your model: IRFZ24N (v1) or AFT05MS004NT1 (v2). Use matched parts from the same batch if you can.</li>
+<li>Turn <strong>PA_BIAS1 to minimum</strong> before powering up.</li>
+<li>Set the bias using this page.</li>
+<li>Recalibrate the power output (<a href="PA-hardware-Calibration.html">PA Hardware Calibration</a>).</li>
+</ol>
+<hr>
+<h2 id="troubleshooting">Troubleshooting<a class="hl" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause / what to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current doesn't change at all when turning PA_BIAS1</td>
+<td>You're not transmitting (bias only exists in TX), you're turning the wrong way, or a final transistor isn't connected. Check the gate resistors and solder joints.</td>
+</tr>
+<tr>
+<td>Current jumps by far more than 200 mA</td>
+<td>Unkey at once and turn to minimum. Check for a shorted transistor or a solder bridge before trying again.</td>
+</tr>
+<tr>
+<td>Bias creeps upward while keyed</td>
+<td>Bias too high, or poor cooling. Turn it down, and on the v1 make sure a fan is blowing on the PA.</td>
+</tr>
+<tr>
+<td>Plenty of current but little RF output</td>
+<td>A final mounted or soldered wrongly, or a problem in the output transformer or low‑pass filters.</td>
+</tr>
+<tr>
+<td>Output fine but SSB sounds distorted</td>
+<td>Bias too low. Bring it towards the middle of the window (about +150 mA).</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<p><strong>Related:</strong> <a href="PA-hardware-Calibration.html">PA Hardware Calibration »</a> · <a href="Saving-Your-Configuration-Files.html">Saving Your Configuration Files »</a> · <a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zBitx Custom Software — Operator Manual · zBitx manual</title>
+<meta name="description" content="Welcome to the operator manual for the zBitx custom software and matching front‑panel firmware. This wiki is written for people who operate the radio — getting it installed, learning the front panel a">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html" aria-current="page">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-here">Start here</a><a href="#quick-facts">Quick facts</a><a href="#a-word-on-safety-and-rf">A word on safety and RF</a></nav><article><h1 id="zbitx-custom-software--operator-manual">zBitx Custom Software — Operator Manual<a class="hl" href="#zbitx-custom-software--operator-manual" aria-label="Link to this section">#</a></h1>
+<p>Welcome to the operator manual for the <strong>zBitx</strong> custom software and matching front‑panel firmware. This wiki is written for people who <em>operate</em> the radio — getting it installed, learning the front panel and web interface, running FT8/CW/digital modes, and using the WiFi, USB‑mode, and VNC features.</p>
+<p>The zBitx is a <strong>5‑watt QRP HF transceiver</strong> covering the <strong>80‑ through 10‑meter</strong> bands. It is driven by a Raspberry Pi Zero 2 W running a custom application, with a Raspberry Pi Pico (RP2040) driving the front‑panel touchscreen.</p>
+<blockquote>
+<p><strong>Two pieces of software, two versions.</strong> The radio needs two things kept in sync: the <strong>Pi application</strong> (runs on the Raspberry Pi) and the <strong>front‑panel firmware</strong> (a <code>.uf2</code> file flashed to the Pico). Each release of the Pi software lists the minimum front‑panel firmware it needs. Always check the project's release notes when upgrading.</p>
+</blockquote>
+<hr>
+<p>If you have questions or need assistance, feel free to join our Discord community. We offer dedicated channels for both development discussions and general community support.
+Discord: <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">https://discord.gg/tCCjw5g5Pf</a>
+YouTube: <a href="https://www.youtube.com/@radioelectronicshub" target="_blank" rel="noopener">https://www.youtube.com/@radioelectronicshub</a>  </p>
+<hr>
+<h2 id="start-here">Start here<a class="hl" href="#start-here" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understand what the radio is and how the parts fit together</td>
+<td><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></td>
+</tr>
+<tr>
+<td>Save your configuration files</td>
+<td><a href="Saving-Your-Configuration-Files.html">Save your config files</a></td>
+</tr>
+<tr>
+<td>Put the software on a fresh SD card</td>
+<td><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></td>
+</tr>
+<tr>
+<td>Update to a newer version (Menu → UPDATE)</td>
+<td><a href="Upgrading-the-Software.html">Upgrading the Software</a></td>
+</tr>
+<tr>
+<td>Learn the touchscreen and knob</td>
+<td><a href="Front-Panel-Operation.html">Front Panel Operation</a></td>
+</tr>
+<tr>
+<td>Set your callsign, grid, and passkey</td>
+<td><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></td>
+</tr>
+<tr>
+<td>Operate FT8</td>
+<td><a href="FT8-Operation.html">FT8 Operation</a></td>
+</tr>
+<tr>
+<td>Operate CW</td>
+<td><a href="CW-Operation.html">CW Operation</a></td>
+</tr>
+<tr>
+<td>Operate SSB / voice and other digital modes</td>
+<td><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></td>
+</tr>
+<tr>
+<td>Connect the radio to WiFi</td>
+<td><a href="WiFi-Setup.html">WiFi Setup</a></td>
+</tr>
+<tr>
+<td>Switch the USB port between CAT and keyboard/mouse</td>
+<td><a href="USB-Mode.html">USB Mode</a></td>
+</tr>
+<tr>
+<td>Open the Pi desktop in your browser</td>
+<td><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></td>
+</tr>
+<tr>
+<td>Operate from your Android phone, at home or away</td>
+<td><a href="zBitx-Remote-App.html">zBitx Remote App</a></td>
+</tr>
+<tr>
+<td>Connect SDR Oxide, JTDX or other software over the network (TCI)</td>
+<td><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></td>
+</tr>
+<tr>
+<td>Fix a problem</td>
+<td><a href="Troubleshooting.html">Troubleshooting</a></td>
+</tr>
+<tr>
+<td>Calibrate the PA Amplifier</td>
+<td><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></td>
+</tr>
+<tr>
+<td>Set the PA bias after replacing the final transistors</td>
+<td><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></td>
+</tr>
+<tr>
+<td>V1 Tombstone and Shield Mod</td>
+<td><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></td>
+</tr>
+<tr>
+<td>Look up a term</td>
+<td><a href="Glossary.html">Glossary</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="quick-facts">Quick facts<a class="hl" href="#quick-facts" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Power:</strong> 5 W maximum (QRP)</li>
+<li><strong>Bands:</strong> 80, 60, 40, 30, 20, 17, 15, 12, 10 meters</li>
+<li><strong>Modes:</strong> USB, LSB, CW, CWR, FT8/digital, and more</li>
+<li><strong>Control surfaces:</strong> front‑panel 3.5″ touchscreen + encoder knob, a web interface (phone/tablet/laptop), the <a href="zBitx-Remote-App.html">zBitx Remote</a> Android app, and the Pi's own desktop (via screen or VNC)</li>
+<li><strong>CAT control:</strong> built‑in hamlib‑compatible server (network port 4532, or USB) for logging and digital‑mode software</li>
+<li><strong>Network control:</strong> TCI server (port 50001) for SDR Oxide, JTDX, WSJT‑X Improved and more, plus an HPSDR Protocol 1 panadapter feed. See <a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+<li><strong>Updates:</strong> one tap from the front panel, <strong>Menu → UPDATE</strong>. See <a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<hr>
+<h2 id="a-word-on-safety-and-rf">A word on safety and RF<a class="hl" href="#a-word-on-safety-and-rf" aria-label="Link to this section">#</a></h2>
+<p>This is a real transmitter. Always have a proper antenna or dummy load connected before you transmit, keep an eye on your SWR, and never disconnect power mid‑transmission. The shutdown screen on the front panel will remind you to wait for the green LED to go out before pulling power — please do.</p>
+<hr>
+<p><em>This manual documents the community "drexjj" build of the zBitx software. It is maintained by the operators who use it. If you find something inaccurate or out of date, corrections are welcome.</em></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

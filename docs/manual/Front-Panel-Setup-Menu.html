@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Panel — Setup Menu · zBitx manual</title>
+<meta name="description" content="The Setup menu is where you enter your station identity and check your software versions. You&#x27;ll use it once when you first set up the radio, and occasionally afterward.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html" aria-current="page">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#whats-in-the-setup-menu">What's in the Setup menu</a><a href="#setting-your-callsign">Setting your callsign</a><a href="#setting-your-grid-locator">Setting your grid locator</a><a href="#setting-the-passkey">Setting the passkey</a><a href="#checking-your-software-versions">Checking your software versions</a><a href="#do-my-settings-save-automatically">Do my settings save automatically?</a></nav><article><h1 id="front-panel--setup-menu">Front Panel — Setup Menu<a class="hl" href="#front-panel--setup-menu" aria-label="Link to this section">#</a></h1>
+<p>The <strong>Setup</strong> menu is where you enter your station identity and check your software versions. You'll use it once when you first set up the radio, and occasionally afterward.</p>
+<p>Open it with <strong>Menu → SETUP</strong>.</p>
+<hr>
+<h2 id="whats-in-the-setup-menu">What's in the Setup menu<a class="hl" href="#whats-in-the-setup-menu" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MY CALL</strong></td>
+<td>Your amateur radio callsign</td>
+</tr>
+<tr>
+<td><strong>MY GRID</strong></td>
+<td>Your Maidenhead grid locator (e.g. <code>EM79</code>)</td>
+</tr>
+<tr>
+<td><strong>PASS KEY</strong></td>
+<td>The passkey used to protect remote/web access</td>
+</tr>
+<tr>
+<td><strong>Panel version</strong></td>
+<td>The front‑panel firmware version (display only)</td>
+</tr>
+<tr>
+<td><strong>Software version</strong></td>
+<td>The Pi application version (display only)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="setting-your-callsign">Setting your callsign<a class="hl" href="#setting-your-callsign" aria-label="Link to this section">#</a></h2>
+<p>Your callsign is used on the air (in FT8 and CW exchanges), in your logbook, and in the web interface.</p>
+<ol>
+<li><strong>Menu → SETUP</strong>.</li>
+<li>Tap the <strong>MY CALL</strong> field.</li>
+<li>The on‑screen keyboard appears. Type your callsign.
+   - Tap the <strong>case/symbol key</strong> to switch between uppercase, lowercase, and symbols. Callsigns are normally uppercase.</li>
+<li>Tap <strong>[x]</strong> to close the keyboard when done.</li>
+</ol>
+<blockquote>
+<p>Until you set a callsign, some features (like FT8 auto‑replies that use your call) won't work correctly. Set this first.</p>
+</blockquote>
+<hr>
+<h2 id="setting-your-grid-locator">Setting your grid locator<a class="hl" href="#setting-your-grid-locator" aria-label="Link to this section">#</a></h2>
+<p>Your grid square is your Maidenhead locator — a short code that identifies your location (for example, <code>EM79</code> or <code>FN31</code>). It's exchanged in FT8 and used by the grid map in the web interface.</p>
+<ol>
+<li><strong>Menu → SETUP</strong>.</li>
+<li>Tap the <strong>MY GRID</strong> field.</li>
+<li>Type your grid (usually 4 characters, uppercase letters and digits).</li>
+<li>Close the keyboard.</li>
+</ol>
+<p>If you don't know your grid, you can look it up online from your location, or the web interface's grid map can help you find it.</p>
+<hr>
+<h2 id="setting-the-passkey">Setting the passkey<a class="hl" href="#setting-the-passkey" aria-label="Link to this section">#</a></h2>
+<p>The <strong>PASS KEY</strong> protects remote access to your radio (for example, controlling it over the web interface from outside your own network). Set a passkey you'll remember.</p>
+<ol>
+<li><strong>Menu → SETUP</strong>.</li>
+<li>Tap the <strong>PASS KEY</strong> field.</li>
+<li>Type your chosen key.</li>
+<li>Close the keyboard.</li>
+</ol>
+<blockquote>
+<p><strong>The passkey is case‑sensitive.</strong> Since v5.12 it is stored exactly as you type it, and you must enter it the same way at the web interface login. (Callsign and grid are still converted to uppercase.) If you set your passkey on the front panel <em>before</em> v5.12, it was stored in all uppercase — re‑enter it after upgrading, or log in to the web interface using uppercase.</p>
+<p>Treat this like a password — if you plan to expose the web interface beyond your local network, choose something not easily guessed.</p>
+</blockquote>
+<hr>
+<h2 id="checking-your-software-versions">Checking your software versions<a class="hl" href="#checking-your-software-versions" aria-label="Link to this section">#</a></h2>
+<p>The two version lines in the Setup menu are <strong>display only</strong> — you can't edit them, but they're important:</p>
+<ul>
+<li><strong>Panel version</strong> — the firmware running on the front‑panel Pico (e.g. <code>5.15f</code>).</li>
+<li><strong>Software version</strong> — the zBitx application on the Pi (e.g. <code>zbitx v5.14s</code>).</li>
+</ul>
+<p>Use these when you <a href="Upgrading-the-Software.html">upgrade</a>: each Pi release lists the minimum panel firmware it requires, and this is how you confirm the two are compatible.</p>
+<blockquote>
+<p><strong>The Software version appears a moment after you open Setup.</strong> When you open the Setup menu, the panel asks the Pi for its version and displays the reply. If it briefly shows <code>---</code> before filling in, that's normal. If it <em>stays</em> at <code>---</code>, the panel and Pi aren't communicating — see <a href="Troubleshooting.html">Troubleshooting</a>.</p>
+</blockquote>
+<hr>
+<h2 id="do-my-settings-save-automatically">Do my settings save automatically?<a class="hl" href="#do-my-settings-save-automatically" aria-label="Link to this section">#</a></h2>
+<p>Yes. Anything you set here is stored on the Pi and saved automatically — a few seconds after you change it, and again on a clean shutdown. After a reboot, your callsign, grid, and passkey should reappear on their own.</p>
+<p>If they <em>don't</em> come back after a power cycle, see the settings section of <a href="Troubleshooting.html">Troubleshooting</a> — this is usually a save/recall issue that has a known fix.</p>
+<hr>
+<p><strong>Related:</strong> <a href="Front-Panel-Operation.html">Front Panel Operation »</a> · <a href="Front-Panel-Options-and-Controls.html">Options &amp; Controls »</a></p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

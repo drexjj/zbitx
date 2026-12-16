@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zBitx custom software — a 5 W QRP HF transceiver, made better</title>
+<meta name="claude:search" content="Project website for the zBitx custom software, an open-source 5 W QRP HF transceiver build. Dark landing page with features, network ports, downloads, install and update steps, plus a searchable operating manual moved from the GitHub wiki.">
+<meta name="description" content="Improved, open-source software for the zBitx 5-watt QRP HF transceiver: front-panel touchscreen, web interface, Android remote app, FT8 and CW on the radio, TCI, HPSDR Protocol 1 and Hamlib, and one-tap updates.">
+<meta property="og:title" content="zBitx custom software">
+<meta property="og:description" content="Front-panel touchscreen, web interface, Android remote app, FT8 and CW on the radio, TCI, HPSDR Protocol 1, Hamlib CAT and one-tap updates for the zBitx QRP transceiver.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drexjj.github.io/zbitx/">
+<meta property="og:image" content="https://drexjj.github.io/zbitx/assets/zbitx-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/zbitx-icon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/zbitx-icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/zbitx-icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="zBitx"><img src="assets/zbitx-icon-64.png" alt="" width="30" height="30">zBitx</a>
+    <div class="links">
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#connect">Connect</a>
+      <a href="#download">Download</a>
+      <a href="#install">Install</a>
+      <a class="opt" href="#update">Update</a>
+      <a class="opt" href="manual/index.html">Manual</a>
+      <a class="opt opt2" href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Report a bug</a>
+      <a class="opt opt2" href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Community</a>
+      <a class="pill" href="https://www.paypal.com/donate/?hosted_button_id=SWPB76LVNUHEY" target="_blank" rel="noopener">Donate</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="drawer">
+        <a href="#features">Features</a>
+        <a href="#connect">Connect</a>
+        <a href="#download">Download</a>
+        <a href="#install">Install</a>
+        <a href="#update">Update</a>
+        <a href="manual/index.html">Manual</a>
+        <a href="#manage">Help</a>
+        <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Report a bug</a>
+        <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Community</a>
+        <a href="https://www.paypal.com/donate/?hosted_button_id=SWPB76LVNUHEY" target="_blank" rel="noopener">Donate</a>
+      </div>
+    </details>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="spectrum" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="wordmark">zBitx</p>
+    <h1>Your zBitx, made better.</h1>
+    <p class="lede">Improved, open-source software for the zBitx, a 5-watt QRP HF transceiver for 80 through
+      10 metres. It runs on the radio's Raspberry Pi Zero 2 W, together with matching firmware for the
+      front-panel touchscreen.</p>
+    <p class="lede">Operate from the touchscreen and knob, from a browser on your phone, tablet or computer, from the
+      Android remote app, or connect the software you already use over TCI, HPSDR Protocol 1 and Hamlib.</p>
+    <ul class="facts">
+      <li><b>5 W</b> QRP</li>
+      <li><b>80–10 m</b> incl. 60 m</li>
+      <li>USB · LSB · CW · CWR · AM · FT8</li>
+      <li>TCI <b>50001</b></li>
+      <li>Hamlib <b>4532</b></li>
+    </ul>
+    <div class="cta">
+      <a class="btn primary" href="#download">Download</a>
+      <a class="btn" href="#update">Update my radio</a>
+      <a class="btn" href="manual/index.html">Operating manual</a>
+      <span class="ver" id="hero-ver">Latest release</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="screens">
+  <div class="wrap panelshot">
+    <img src="assets/zbitx-front-panel.jpg" alt="The zBitx front panel on 20 metres, USB at 14.339 MHz: buttons for mode, drive, IF and audio along the top, an S-meter and the frequency on the right, the spectrum and waterfall in the middle, and large TX, RX and TUNE buttons at the bottom" width="1400" height="945" loading="lazy">
+    <div>
+      <h2>The radio in your hand</h2>
+      <p class="sub" style="margin-bottom:20px">The 3.5″ touchscreen and the tuning knob run everything. The Pi Pico behind the screen draws it, and the Pi Zero 2 W does the radio.</p>
+      <ul class="plain">
+        <li><b>Tap a field</b>, then turn the knob: mode, drive, IF gain, volume, span, bandwidth, step and AGC.</li>
+        <li><b>Spectrum and waterfall</b> with the passband shaded, so you can see where to tune.</li>
+        <li><b>Big TX, RX and TUNE buttons</b>, and logging fields for call, exchange and report.</li>
+        <li><b>Menu</b> for setup, WiFi, USB mode, VNC, one-tap updates and a safe shutdown.</li>
+      </ul>
+      <p style="margin-top:18px"><a href="manual/Front-Panel-Operation.html"><b>Front panel operation &rarr;</b></a></p>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What's inside</h2>
+    <p class="sub">Everything runs on the radio. All the ways of controlling it stay in sync: a change on the front panel shows up in the browser, the app and your logging software.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">Updates</span><h3>One tap to update</h3>
+        <p><b>Menu → UPDATE</b> on the front panel checks GitHub, rebuilds the Pi software and sends new firmware to the front panel over the radio's internal link, then reboots. No computer, terminal or VNC needed, and your settings, calibration, logbook and macros are kept.</p></div>
+      <div class="card"><span class="tag">Web UI</span><h3>The radio in any browser</h3>
+        <p>Open <code>https://zbitx.local:8443</code> on a phone, tablet or laptop: drag tuning on a live spectrum and waterfall, FT8 decode lists with a grid map and DX spots, watts and SWR meters, and voice transmit from your device's microphone.</p></div>
+      <div class="card"><span class="tag">Android</span><h3>zBitx Remote app</h3>
+        <p>A native app for your phone: hold-to-talk SSB, live receive audio, waterfall tap-to-tune, FT8 and CW with macros, and the logbook. At home on WiFi, in the field on a phone hotspot, or from anywhere with Tailscale.</p></div>
+      <div class="card"><span class="tag">FT8</span><h3>FT8 on the radio itself</h3>
+        <p>Decodes right on the front panel. Tap a station and the radio runs the whole QSO, with 1-TAP mode, an ALL / CQ ONLY filter, macros, and compound callsigns such as <code>PJ4/K1ABC</code>. No computer needed.</p></div>
+      <div class="card"><span class="tag">CW</span><h3>Keyers, macros and break-in</h3>
+        <p>Straight key, iambic A and B, ultimatic and bug, with adjustable sidetone and break-in delay. Send stored macros, zero-beat a station, and narrow the filter for a crowded band.</p></div>
+      <div class="card"><span class="tag">TCI</span><h3>Network control with no cables <span class="new">NEW</span></h3>
+        <p>A TCI server on port 50001 carries control, receive and transmit audio, I/Q and CW over one WiFi connection: SDR Oxide, JTDX, WSJT-X Improved, MSHV and TCI-aware loggers, with no audio loopbacks to set up. A lightweight TCI panel runs on the Pi desktop too.</p></div>
+      <div class="card"><span class="tag">Panadapter</span><h3>HPSDR Protocol 1 <span class="new">NEW</span></h3>
+        <p>A receive panadapter feed on UDP 1024 for SparkSDR, SDR Console, Thetis, piHPSDR and linHPSDR.</p></div>
+      <div class="card"><span class="tag">CAT</span><h3>Hamlib, over the network or USB</h3>
+        <p>A built-in Hamlib-compatible server on port 4532 for loggers and digital-mode software, or switch the radio's USB port to CAT and it shows up as a serial port and a USB sound card (IC-746 profile, CI-V 56).</p></div>
+      <div class="card"><span class="tag">Desktop</span><h3>The Pi desktop in your browser</h3>
+        <p>The VNC button opens the Raspberry Pi's desktop in a browser window, for the zBitx Toolbox and other companion apps. Closing the window frees the memory and CPU for the radio again.</p></div>
+      <div class="card"><span class="tag">WiFi &amp; USB</span><h3>Set up from the front panel</h3>
+        <p>Scan, join and leave WiFi networks from the touchscreen, see your IP address, and switch the USB port between CAT and keyboard/mouse on the fly.</p></div>
+      <div class="card"><span class="tag">Toolbox</span><h3>Calibration and backups</h3>
+        <p>The zBitx Toolbox adds automatic PA power calibration on every band, a manual HW calibrator, EZ Data for backing up your files to a USB drive, log export and the Update Manager.</p></div>
+      <div class="card"><span class="tag">Hardware</span><h3>Bias, PA and mods</h3>
+        <p>Step-by-step PA bias adjustment for both versions of the radio (v1 IRFZ24N and v2 AFT05MS004), PA calibration after replacing the final transistors, and the v1 tombstone and shield mod.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="wrap">
+    <h2>Connect your software</h2>
+    <p class="sub">Everything below runs automatically when the radio starts. All you need is its address: <code>zbitx.local</code>, or the IP address shown in <b>Menu → WIFI</b>.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Interface</th><th>Port</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td>Web interface</td><td class="port">TCP 8443</td><td>The radio in any browser over HTTPS, at <code>https://zbitx.local:8443</code>. Log in with the passkey set in Menu → SETUP. Also used by the zBitx Remote app and the VNC desktop.</td></tr>
+          <tr><td>TCI</td><td class="port">TCP 50001</td><td>SDR Oxide, JTDX, WSJT-X Improved, MSHV and TCI loggers: rig control, receive and transmit audio, I/Q and CW. Up to 4 apps at once. Use 48 kHz. <a href="manual/TCI-and-SDR-Apps.html">Setup guide</a></td></tr>
+          <tr><td>HPSDR Protocol 1</td><td class="port">UDP 1024</td><td>Receive-only panadapter in SparkSDR, SDR Console, Thetis, piHPSDR and linHPSDR.</td></tr>
+          <tr><td>Hamlib rigctld</td><td class="port">TCP 4532</td><td>Standard WSJT-X, fldigi, JS8Call and loggers: rig model <em>Hamlib NET rigctl</em>, at <code>zbitx.local:4532</code>. Don't use Hamlib's own "TCI" backend.</td></tr>
+          <tr><td>USB CAT</td><td class="port">USB</td><td>A virtual COM port and a USB audio interface for a computer plugged into the radio. Rig <em>Icom IC-746</em>, CI-V address 56. Use a data-only cable. <a href="manual/USB-Mode.html">USB mode</a></td></tr>
+          <tr><td>Android app</td><td class="port">TCP 8443</td><td><a href="https://github.com/drexjj/zbitx-remote" target="_blank" rel="noopener">zBitx Remote</a>: address <code>zbitx.local</code>, port 8443, TLS on, and your passkey.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:16px;font-size:.92rem">For digital modes over TCI or CAT, set the radio's mode to <b>DIGI</b>. Running third-party programs on the Pi Zero 2 W itself is not recommended: it doesn't have the processing power to spare.</p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">Two pieces of software, kept in step: the zBitx software on the Raspberry Pi, and the front-panel firmware on the Pico behind the touchscreen. Each Pi release lists the front-panel firmware it needs.</p>
+
+    <div class="release" id="release">
+      <div class="head"><span class="v" id="r-ver">Latest release</span><span class="d" id="r-date">from release_notes.md</span></div>
+      <p class="n" id="r-notes"></p>
+    </div>
+
+    <div class="dl dl3">
+      <div class="card">
+        <span class="tag">Fresh start</span>
+        <h3>SD card image</h3>
+        <ol>
+          <li>A ready-made 32-bit Raspberry Pi OS image for the Pi Zero 2 W, with the zBitx software and other ham radio tools installed.</li>
+          <li>Write it to a <b>32&nbsp;GB or larger</b> card with Raspberry Pi Imager, balenaEtcher or Rufus. Avoid PNY cards.</li>
+          <li>Writing an image erases the card: <a href="#manage">back up</a> first.</li>
+        </ol>
+        <a class="btn primary" id="dl-img" href="https://github.com/drexjj/zbitx/releases">Get the SD card image</a>
+      </div>
+      <div class="card">
+        <span class="tag">Front panel</span>
+        <h3>Panel firmware (.uf2)</h3>
+        <ol>
+          <li>The touchscreen's firmware, for the Pi Pico (RP2040).</li>
+          <li>On <b>5.16f or newer</b>, Menu → UPDATE installs new panel firmware for you.</li>
+          <li>Older panels need one flash by USB: hold the tuning knob in while connecting, then drag the <code>.uf2</code> onto <code>RPI-RP2</code>.</li>
+        </ol>
+        <a class="btn" id="dl-uf2" href="https://github.com/drexjj/zbitxfrontpanel/tree/main/build">Get the panel firmware</a>
+      </div>
+      <div class="card">
+        <span class="tag">Android</span>
+        <h3>zBitx Remote app</h3>
+        <ol>
+          <li>For Android 8.0 or newer. There's no iPhone version.</li>
+          <li>Not on the Play Store: allow installs from your browser, and choose <b>Install anyway</b> if Play Protect warns.</li>
+          <li>Update by installing the new APK over the old one; your settings are kept.</li>
+        </ol>
+        <a class="btn" href="https://github.com/drexjj/zbitx-remote/releases/latest/download/zBitx-Remote.apk">Download the APK</a>
+      </div>
+    </div>
+    <p style="margin-top:18px;color:var(--muted);font-size:.92rem">On GitHub: <a href="https://github.com/drexjj/zbitx">zbitx</a> (Pi software) · <a href="https://github.com/drexjj/zbitxfrontpanel">zbitxfrontpanel</a> (panel firmware) · <a href="https://github.com/drexjj/zbitx-remote">zbitx-remote</a> (Android app) · <a href="https://github.com/drexjj/zbitx-toolbox">zbitx-toolbox</a> (calibration, backups, Update Manager).</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install on a fresh card</h2>
+    <p class="sub">For a new radio, a new SD card, or starting over. The preconfigured SD card image is the only supported way to install the zBitx software. Already running it? You don't need any of this: <a href="#update">update</a> instead.</p>
+
+    <div class="two">
+      <div>
+        <h3 class="h3gap">Before you start</h3>
+        <ul class="plain">
+          <li>A Windows, Mac or Linux computer and an SD card reader.</li>
+          <li>A <b>32&nbsp;GB or larger</b> microSD card (not PNY: they have caused write errors).</li>
+          <li>A hex key, to take off the zBitx battery cover.</li>
+          <li><a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener">Raspberry Pi Imager</a>, <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a> or <a href="https://rufus.ie/" target="_blank" rel="noopener">Rufus</a>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h3gap">Back up first</h3>
+        <p class="muted">If the radio already has a setup, save your files before you write a new card. <code>hw_settings.ini</code> holds the PA calibration for <em>your</em> radio and is the one file you must restore afterwards. See <a href="#manage">Managing your radio</a>, or <a href="https://www.youtube.com/watch?v=xwFMoU4_gY0" target="_blank" rel="noopener">watch the video walkthrough</a>.</p>
+      </div>
+    </div>
+
+    <ol class="steps big">
+      <li><h3>Write the image</h3>
+        <p>Download the <code>.img.xz</code> from the <a href="https://github.com/drexjj/zbitx/releases">releases page</a>. In Raspberry Pi Imager choose <em>Choose OS → Use custom</em>; in balenaEtcher <em>Flash from file</em>. Pick the card and write it. If the tool reports errors, extract the <code>.img</code> with 7-Zip first and write that.</p></li>
+      <li><h3>Put the card in the radio</h3>
+        <p>Take off the battery cover, put the card in the Pi's SD slot, put the cover back and switch on. The radio boots from the new image.</p></li>
+      <li><h3>Flash the front panel, if it needs it</h3>
+        <p>The image may be newer than your panel firmware. Download the newest <code>.uf2</code> from the <a href="https://github.com/drexjj/zbitxfrontpanel/tree/main/build">build folder</a>. With the Pico powered off, hold the tuning knob in while you connect it to your computer by USB; it appears as a drive called <code>RPI-RP2</code>. Drag the <code>.uf2</code> onto it. The Pico reboots into the new firmware and the drive disappears: that means it worked.</p></li>
+      <li><h3>Check the versions match</h3>
+        <p>Open <b>Menu → SETUP</b> and read <em>Panel version</em> and <em>Software version</em>. The <a href="https://github.com/drexjj/zbitx/blob/main/release_notes.md">release notes</a> say which panel firmware each Pi release needs.</p></li>
+      <li><h3>Set up your station</h3>
+        <p>In <b>Menu → SETUP</b>, enter your callsign, grid and a passkey for the web interface. Join your WiFi in <b>Menu → WIFI</b>: the clock, the web interface and updates need it. Restore <code>hw_settings.ini</code> with EZ Data, or run the <a href="manual/PA-hardware-Calibration.html">PA calibration</a> into a dummy load.</p></li>
+      <li><h3>Get on the air</h3>
+        <p>Connect an antenna or dummy load before you transmit, then try receiving on a busy band: 40 m in the evening is reliable. Next stop: <a href="manual/FT8-Operation.html">FT8</a>, <a href="manual/CW-Operation.html">CW</a> or <a href="manual/Voice-and-Digital-Modes.html">voice</a>.</p></li>
+    </ol>
+
+  </div>
+</section>
+
+<section id="update">
+  <div class="wrap">
+    <h2>Update your radio</h2>
+    <p class="sub">An update keeps your SD card, settings, calibration, logbook and macros. Only writing a new SD card image erases them, so you almost never need to reflash just to get a new version.</p>
+    <div class="two">
+      <div>
+        <h3 class="h3gap">Panel 5.16f or newer: Menu → UPDATE</h3>
+        <ol class="steps">
+          <li>Connect to WiFi with internet access, and use a charged battery or a solid supply.</li>
+          <li>Tap <b>Menu → UPDATE</b>. The screen shows the installed and available versions for the Pi software and the front panel.</li>
+          <li>Tap <b>OK</b>. The panel locks and shows progress: downloading, compiling (the longest step), then the front panel.</li>
+          <li>The radio reboots by itself. Check the new versions in <b>Menu → SETUP</b>.</li>
+        </ol>
+        <div class="warn"><b>Don't switch off while the update screen is showing</b>, especially while it says <em>Updating the front panel</em>.</div>
+      </div>
+      <div>
+        <h3 class="h3gap">No UPDATE button? Catch up once</h3>
+        <ol class="steps">
+          <li>Update the Pi software: in the <a href="manual/VNC-and-Remote-Desktop.html">VNC desktop</a>, open <b>zBitx Toolbox → Update Manager</b>, or run this in a terminal and reboot when it says it's installed:
+            <div class="cmd" style="margin-top:8px"><pre id="cmd2">cd $HOME/sbitx &amp;&amp; ./update</pre><button class="copy" data-copy="cmd2">Copy</button></div></li>
+          <li>Flash the newest front-panel <code>.uf2</code> by USB, once (see <a href="#install">step 3 above</a>).</li>
+          <li>Reboot. From now on, <b>Menu → UPDATE</b> does both.</li>
+        </ol>
+      </div>
+    </div>
+    <h3 class="h3gap" style="margin-top:40px">Version pairing</h3>
+    <div class="tablewrap" style="max-width:560px">
+      <table class="pair">
+        <thead><tr><th>Pi software</th><th>Minimum panel firmware</th></tr></thead>
+        <tbody>
+          <tr><td>v5.15s and newer</td><td>5.15f (5.16f for Menu → UPDATE)</td></tr>
+          <tr><td>v5.14s</td><td>5.15f</td></tr>
+          <tr><td>v5.12s – v5.13s</td><td>5.14f</td></tr>
+          <tr><td>v5.08 – v5.11</td><td>5.11f</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.92rem;margin-top:12px">The <a href="https://github.com/drexjj/zbitx/blob/main/release_notes.md">release notes</a> are always the final word. Error messages, logs and an FAQ: <a href="manual/Upgrading-the-Software.html">Upgrading the software</a>.</p>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <h2>Operating manual</h2>
+    <p class="sub">Every screen, mode and setting, explained and searchable. This is the manual that used to be on the GitHub wiki.</p>
+    <form class="docsearch" action="manual/index.html" method="get" role="search">
+      <input name="q" type="search" placeholder="Search the manual: passkey, SWR, bias, FT8 …" aria-label="Search the manual">
+      <button class="btn primary" type="submit">Search</button>
+    </form>
+    <div class="doclinks">
+      <a href="manual/Overview-and-Architecture.html"><b>Overview and architecture</b><span>RF board, Pi, Pico and how they talk</span></a>
+      <a href="manual/Front-Panel-Operation.html"><b>Front panel operation</b><span>Tuning, bands, modes, TX, split, RIT</span></a>
+      <a href="manual/Front-Panel-Setup-Menu.html"><b>Setup menu</b><span>Callsign, grid, passkey, versions</span></a>
+      <a href="manual/FT8-Operation.html"><b>FT8 operation</b><span>Tap to call, filters, timing</span></a>
+      <a href="manual/CW-Operation.html"><b>CW operation</b><span>Keyers, sidetone, break-in, macros</span></a>
+      <a href="manual/TCI-and-SDR-Apps.html"><b>TCI and SDR apps</b><span>SDR Oxide, JTDX, panadapters</span></a>
+      <a href="manual/zBitx-Remote-App.html"><b>zBitx Remote app</b><span>Home, hotspot and Tailscale</span></a>
+      <a href="manual/PA-hardware-Calibration.html"><b>PA calibration</b><span>Autocal and the HW Calibrator</span></a>
+      <a href="manual/PA-Bias-Adjustment.html"><b>PA bias adjustment</b><span>v1 and v2, after replacing the finals</span></a>
+      <a href="manual/Troubleshooting.html"><b>Troubleshooting</b><span>What to check when it doesn't work</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="manage">
+  <div class="wrap two">
+    <div>
+      <h2>Managing your radio</h2>
+      <p class="sub" style="margin-bottom:20px">Where your files are, how to back them up, and how to shut down safely.</p>
+      <ul class="plain">
+        <li>The software lives in <code>~/sbitx</code> on the Pi and runs headless: there's no zBitx window on the desktop.</li>
+        <li><code>~/sbitx/data/hw_settings.ini</code>: the PA power calibration for your radio. <b>The most important file to keep.</b></li>
+        <li><code>~/sbitx/data/user_settings.ini</code>: callsign, grid, passkey, last frequency and band memories. Saved a few seconds after a change, on transmit and on shutdown.</li>
+        <li><code>~/sbitx/data/sbitx.db</code>: your logbook. <code>~/sbitx/web/*.mc</code>: your CW and FT8 macros.</li>
+        <li><b>Back up</b> with EZ Data in the <a href="https://github.com/drexjj/zbitx-toolbox">zBitx Toolbox</a> to a USB drive on an OTG adapter, or from a terminal:</li>
+      </ul>
+      <div class="cmd" style="margin-top:10px"><pre id="cmd3">mkdir -p $HOME/zbitx_backup
+cp $HOME/sbitx/data/hw_settings.ini $HOME/sbitx/data/user_settings.ini $HOME/sbitx/data/sbitx.db $HOME/zbitx_backup/
+cp $HOME/sbitx/web/*.mc $HOME/zbitx_backup/</pre><button class="copy" data-copy="cmd3">Copy</button></div>
+      <p class="muted" style="font-size:.92rem">Then copy <code>zbitx_backup</code> off the radio (USB drive or <code>scp</code>): reflashing erases the card.</p>
+      <div class="note"><b>Shutting down:</b> use <b>Menu → SHUTDOWN</b> and wait for the green LED to go out before you pull the power. Never cut the power while transmitting or during an update.</div>
+    </div>
+    <div>
+      <h2>If it doesn't work</h2>
+      <p class="sub" style="margin-bottom:20px">The <a href="manual/Troubleshooting.html">troubleshooting guide</a> has the full list. The ones that come up most:</p>
+      <ul class="plain">
+        <li><b>Settings forgotten after a power cycle</b>: shut down from Menu → SHUTDOWN instead of pulling the power, so the settings file is written.</li>
+        <li><b>Blank fields or buttons that do nothing</b>: the panel firmware and Pi software don't match. Check both in Menu → SETUP.</li>
+        <li><b>Web page won't load</b>: use <code>https://</code> and port <code>8443</code>; try the IP address from Menu → WIFI if <code>zbitx.local</code> doesn't resolve. A certificate warning is expected by IP.</li>
+        <li><b>Can't log in</b>: the passkey is case-sensitive, and only one browser or app session works at a time.</li>
+        <li><b>FT8 decodes poorly</b>: the clock is probably off. Join WiFi so the radio can set its time.</li>
+        <li><b>Low or distorted output after replacing the PA transistors</b>: set the <a href="manual/PA-Bias-Adjustment.html">bias</a>, then <a href="manual/PA-hardware-Calibration.html">recalibrate</a>.</li>
+        <li><b>Random resets with a computer on USB</b>: use a data-only cable or a USB power blocker for CAT.</li>
+        <li><b>Update failed</b>: the log is in <code>~/.zbitx_update/update.log</code>. Include it when you ask for help.</li>
+        <li><b>Still stuck?</b> Ask in our <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord community</a>, or <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">open an issue</a> with your versions from Menu → SETUP.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <h2>Help make the zBitx better</h2>
+    <p class="sub">The zBitx software is free and open source. Bug reports, testing, documentation and donations all keep it going.</p>
+    <div id="community" class="mb">
+    <div class="community">
+      <img src="assets/rehub-logo.png" alt="Radio &amp; Electronics Hub" width="88" height="88">
+      <div>
+        <span class="tag">Community · Discord</span>
+        <h3>Join the Radio &amp; Electronics Hub</h3>
+        <p>Live help with the zBitx, development discussion, and other radio and electronics enthusiasts. Video walkthroughs are on the <a href="https://www.youtube.com/@radioelectronicshub" target="_blank" rel="noopener">YouTube channel</a>.</p>
+      </div>
+      <a class="btn discord ext" href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Join on Discord</a>
+    </div>
+    </div>
+    <div class="support">
+      <div class="card">
+        <span class="tag">Feedback</span>
+        <h3>Found a bug or have an idea?</h3>
+        <p>Tell us what happened, with your Pi software and panel firmware versions from Menu → SETUP. Corrections to the manual are welcome too.</p>
+        <a class="btn ext" href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Open an issue</a>
+      </div>
+      <div class="card">
+        <span class="tag">Support</span>
+        <h3>Enjoying your zBitx?</h3>
+        <p>Every donation, big or small, helps keep development going. Can't donate? Contributing code, documentation or spreading the word helps just as much.</p>
+        <a class="btn primary ext" href="https://www.paypal.com/donate/?hosted_button_id=SWPB76LVNUHEY" target="_blank" rel="noopener">Donate</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="brand" style="margin-bottom:14px"><img src="assets/zbitx-icon-64.png" alt="" width="30" height="30">zBitx</p>
+    <p>zBitx custom software, core development by JJ, W9JES and Mike, KB2ML. Thanks to Viric, Juan WP3DN, Frank PA3CNO, Evan AC9TU, Bob KD8CGH, Andy KC1WCH and Ed KV1P for testing, development and feedback. The TCI and HPSDR servers are ported from <a href="https://github.com/MikeJohnshoy/maxibitx">maxibitx</a>.</p>
+    <p>Thanks to Ashhar Farhan, VU2ESE and the HF Signals team for creating the sBitx and zBitx. This is a community project; the zBitx hardware is made by HF Signals.</p>
+    <p><a href="https://github.com/drexjj/zbitx">github.com/drexjj/zbitx</a> · <a href="https://github.com/drexjj/zbitx/releases">All releases</a> · <a href="manual/index.html">Manual</a> · <a href="https://github.com/drexjj/zbitx/issues">Report a bug</a> · <a href="https://discord.gg/tCCjw5g5Pf">Discord community</a> · <a href="https://www.youtube.com/@radioelectronicshub">YouTube</a> · <a href="https://www.paypal.com/donate/?hosted_button_id=SWPB76LVNUHEY">Donate</a></p>
+  </div>
+</footer>
+
+<script>
+// Latest versions, read live from GitHub so this page never needs editing for
+// a release: the top entry of release_notes.md, the newest SD card image on
+// the releases page, and the newest .uf2 in the front panel's build folder.
+(function () {
+  const $ = id => document.getElementById(id);
+  const fmtSize = n => n > 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : n > 1048576 ? (n / 1048576).toFixed(0) + ' MB' : Math.round(n / 1024) + ' kB';
+
+  fetch('https://raw.githubusercontent.com/drexjj/zbitx/main/release_notes.md', { cache: 'no-cache' })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => {
+      const m = /^#\s*(v[\d.]+\w*)\s*\n([\s\S]*?)(?=^#\s|$(?![\s\S]))/m.exec(t);
+      if (!m) return;
+      const v = m[1];
+      $('r-ver').textContent = 'zBitx ' + v;
+      $('r-date').textContent = 'Pi software · newest in release_notes.md';
+      $('r-notes').textContent = m[2].split('\n').map(s => s.trim()).filter(Boolean).map(s => s.replace(/^-\s*/, '• ')).join('\n');
+      $('hero-ver').textContent = 'Latest: ' + v;
+    })
+    .catch(() => {});
+
+  fetch('https://api.github.com/repos/drexjj/zbitx/releases?per_page=30')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(list => {
+      for (const rel of (list || []).filter(x => !x.draft)) {
+        const img = (rel.assets || []).find(a => /\.img(\.xz|\.gz|\.zip)?$/i.test(a.name));
+        if (img) {
+          $('dl-img').href = img.browser_download_url;
+          $('dl-img').textContent = 'Download image (' + fmtSize(img.size) + ')';
+          $('dl-img').title = img.name + ' (' + (rel.name || rel.tag_name) + ')';
+          return;
+        }
+      }
+    })
+    .catch(() => {});
+
+  fetch('https://api.github.com/repos/drexjj/zbitxfrontpanel/contents/build')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(files => {
+      const ver = n => (/v?(\d+)(\d\d)?(\w)?\.uf2$/i.exec(n) || [0, 0])[1] * 1;
+      const uf2 = (files || []).filter(f => /\.uf2$/i.test(f.name)).sort((a, b) => ver(b.name) - ver(a.name))[0];
+      if (!uf2) return;
+      $('dl-uf2').href = uf2.download_url;
+      $('dl-uf2').textContent = 'Download ' + uf2.name.replace(/^zbitxfrontpanel\./, '');
+      $('dl-uf2').title = uf2.name;
+    })
+    .catch(() => {});
+})();
+
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+  const t = document.getElementById(b.dataset.copy).textContent;
+  const done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {});
+}));
+document.querySelectorAll('details.menu').forEach(function (m) {
+  m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { m.open = false; }); });
+  document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+});
+</script>
+<script src="assets/spectrum.js"></script>
+</body>
+</html>

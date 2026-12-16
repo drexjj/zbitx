@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tombstone and Shield Modification (zBitx v1) · zBitx manual</title>
+<meta name="description" content="Applies to: zBitx v1 hardware only. zBitx v2 has improved isolation and does not need this mod.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html" aria-current="page">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#overview">Overview</a><a href="#why-this-mod-helps">Why This Mod Helps</a><a href="#tools-and-materials">Tools and Materials</a><a href="#procedure">Procedure</a><a href="#expected-results">Expected Results</a><a href="#references">References</a><a href="#disclaimer">Disclaimer</a></nav><article><h1 id="tombstone-and-shield-modification-zbitx-v1">Tombstone and Shield Modification (zBitx v1)<a class="hl" href="#tombstone-and-shield-modification-zbitx-v1" aria-label="Link to this section">#</a></h1>
+<blockquote>
+<p><strong>Applies to:</strong> zBitx v1 hardware only. zBitx v2 has improved isolation and does not need this mod.</p>
+</blockquote>
+<h2 id="overview">Overview<a class="hl" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>The <strong>tombstone and shield modification</strong> is a hardware improvement for the original zBitx v1. It reduces spurious emissions, digital noise coupling, and unwanted mixing products.</p>
+<p>It combines two techniques:</p>
+<ul>
+<li><strong>Tombstoning</strong> two components near the Si5351 to reduce PCB coupling and stray capacitance</li>
+<li><strong>Shielding</strong> the nearby coils to isolate them from the noisy digital and oscillator circuitry</li>
+</ul>
+<p><img loading="lazy" alt="zBitx v1 board" src="images/zv1board.jpg"></p>
+<hr>
+<h2 id="why-this-mod-helps">Why This Mod Helps<a class="hl" href="#why-this-mod-helps" aria-label="Link to this section">#</a></h2>
+<p>On the zBitx v1, high-speed digital circuitry (Raspberry Pi, Si5351 clock generator, display) sits close to sensitive RF stages. This can cause:</p>
+<ul>
+<li>Spurs from Si5351 mixing products</li>
+<li>Broadband noise from digital switching</li>
+<li>Noise coupling into the IF and RF paths</li>
+<li>Degraded spectral purity at lower output power</li>
+</ul>
+<p>Tombstoning and shielding reduce the parasitic coupling paths and contain radiated noise.</p>
+<h3 id="what-tombstoning-means">What "tombstoning" means<a class="hl" href="#what-tombstoning-means" aria-label="Link to this section">#</a></h3>
+<p>Tombstoning means mounting a surface-mount part on end (vertically) instead of flat on the board, so only one end touches a pad. This reduces capacitive coupling to the ground plane, removes unwanted RF paths, and improves isolation at sensitive nodes.</p>
+<h3 id="what-shielding-means">What "shielding" means<a class="hl" href="#what-shielding-means" aria-label="Link to this section">#</a></h3>
+<p>Shielding means placing a grounded conductive barrier around a noise source or a sensitive RF section.</p>
+<hr>
+<h2 id="tools-and-materials">Tools and Materials<a class="hl" href="#tools-and-materials" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Fine-tip soldering iron</li>
+<li>Tweezers and magnification</li>
+<li>Snips or Wire Cutters</li>
+<li>Short lengths of thin wire for jumpers</li>
+<li>Copper tape or thin copper/brass sheet</li>
+<li>Kapton tape for insulation</li>
+<li>Multimeter with continuity mode</li>
+</ul>
+<hr>
+<h2 id="procedure">Procedure<a class="hl" href="#procedure" aria-label="Link to this section">#</a></h2>
+<p>Disconnect power and remove the battery before you begin.</p>
+<h3 id="step-1-tombstone-r70">Step 1: Tombstone R70<a class="hl" href="#step-1-tombstone-r70" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Locate <strong>R70</strong> near the Si5351.</li>
+<li>Desolder R70.</li>
+<li>Stand it on end and solder it to the pad <strong>closest to the Si5351</strong>.</li>
+</ol>
+<h3 id="step-2-tombstone-c33">Step 2: Tombstone C33<a class="hl" href="#step-2-tombstone-c33" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Locate <strong>C33</strong> near the Si5351.</li>
+<li>Desolder C33.</li>
+<li>Stand it on end and solder it to the pad <strong>closest to the Si5351</strong>.</li>
+</ol>
+<h3 id="step-3-jumper-r70-and-c33">Step 3: Jumper R70 and C33<a class="hl" href="#step-3-jumper-r70-and-c33" aria-label="Link to this section">#</a></h3>
+<p>Connect the free (upper) ends of R70 and C33 with a short piece of wire.</p>
+<blockquote>
+<p><strong>Keep this jumper as short as possible.</strong> Long leads can act as antennas.</p>
+</blockquote>
+<p><img loading="lazy" alt="Tombstoned R70 and C33" src="images/ztombstone.jpg"></p>
+<h3 id="step-4-ground-the-unused-c33-pad">Step 4: Ground the unused C33 pad<a class="hl" href="#step-4-ground-the-unused-c33-pad" aria-label="Link to this section">#</a></h3>
+<p>C33's second pad is now unused. Connect it to the <strong>nearest pad of R41</strong> with a short wire or a solder bridge.</p>
+<blockquote>
+<p>Keep this connection as short as possible. It provides an additional <strong>1–2 dB</strong> of spur reduction.</p>
+</blockquote>
+<p><img loading="lazy" alt="Solder bridge from C33 pad to R41" src="images/zsolderbridge.png"></p>
+<h3 id="step-5-build-the-dog-house-shield">Step 5: Build the "dog house" shield<a class="hl" href="#step-5-build-the-dog-house-shield" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Cut and bend a small <strong>U-shaped copper shield</strong> that will cover the <strong>three nearby coils (inductors)</strong> on the top and sides, like a small dog house.</li>
+<li>Cover the inside and outside of the shield with Kapton tape.</li>
+<li>Check the fit:
+   - The shield must not touch any component leads.
+   - Leave a small air gap above the components.
+   - The coils should be fully covered from the sides and top.</li>
+</ol>
+<p><img loading="lazy" alt="Dog house shield" src="images/zshield.jpg"></p>
+<h3 id="step-6-ground-the-shield">Step 6: Ground the shield<a class="hl" href="#step-6-ground-the-shield" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Solder the shield to capacitors <strong>C52, C56, C58, C60, and C63</strong> next to the coils. This grounds the shield and holds it in place.</li>
+<li><strong>Do not solder to the crystal filters.</strong></li>
+<li>Clip the display header leads so they cannot touch the shield.</li>
+</ol>
+<p><img loading="lazy" alt="Shield soldered in place" src="images/zsoldershield.png">
+<img loading="lazy" alt="Display Leads" src="images/zdisplayleads.png"></p>
+<h3 id="step-7-inspect">Step 7: Inspect<a class="hl" href="#step-7-inspect" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Look carefully for accidental solder bridges.</li>
+<li>Use a multimeter in continuity mode to confirm the shield is grounded (not floating) and that nothing is shorted.</li>
+</ul>
+<hr>
+<h2 id="expected-results">Expected Results<a class="hl" href="#expected-results" aria-label="Link to this section">#</a></h2>
+<p>After the mod, users typically see:</p>
+<ul>
+<li>Lower spur levels</li>
+<li>A cleaner transmitted spectrum</li>
+<li>Better performance at lower output power</li>
+<li>Less digital noise coupling</li>
+</ul>
+<p>Results vary with build quality and layout tolerances.</p>
+<hr>
+<h2 id="references">References<a class="hl" href="#references" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="https://groups.io/g/BITX20/message/125435" target="_blank" rel="noopener">BITX20 groups.io – message 125435</a></li>
+<li><a href="https://groups.io/g/BITX20/message/121775" target="_blank" rel="noopener">BITX20 groups.io – message 121775</a></li>
+</ul>
+<hr>
+<h2 id="disclaimer">Disclaimer<a class="hl" href="#disclaimer" aria-label="Link to this section">#</a></h2>
+<p>This modification requires fine-pitch soldering and some RF experience. Perform it at your own risk. A poor job can degrade performance or damage the board. We are not responsible for any damage resulting from this mod. If you have doubts, then please seek a professional technician to perform the work for you.</p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

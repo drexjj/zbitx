@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backing Up Your zBitx Configuration Files · zBitx manual</title>
+<meta name="description" content="Backing up your configuration files helps prevent headaches and saves time when changing, reloading, or upgrading your zBitx operating system.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../assets/zbitx-icon-32.png" type="image/png">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><img src="../assets/zbitx-icon-64.png" alt="" width="32" height="32"><b>zBitx</b><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">zBitx home</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Getting Started</strong></p>
+<ul>
+<li><a href="Overview-and-Architecture.html">Overview &amp; Architecture</a></li>
+<li><a href="Saving-Your-Configuration-Files.html" aria-current="page">Configuration Files</a></li>
+<li><a href="Installation-and-Flashing.html">Installation &amp; Flashing</a></li>
+<li><a href="Flashing-the-zBitx-image-To-Your-SD-Card.html">Flashing the SD Card</a></li>
+<li><a href="Upgrading-the-Software.html">Upgrading the Software</a></li>
+</ul>
+<p><strong>Using the Radio</strong></p>
+<ul>
+<li><a href="Front-Panel-Operation.html">Front Panel Operation</a></li>
+<li><a href="Front-Panel-Setup-Menu.html">Front Panel — Setup Menu</a></li>
+<li><a href="Front-Panel-Options-and-Controls.html">Front Panel — Options &amp; Controls</a></li>
+</ul>
+<p><strong>Operating Modes</strong></p>
+<ul>
+<li><a href="FT8-Operation.html">FT8 Operation</a></li>
+<li><a href="CW-Operation.html">CW Operation</a></li>
+<li><a href="Voice-and-Digital-Modes.html">Voice &amp; Digital Modes</a></li>
+</ul>
+<p><strong>Connectivity &amp; Features</strong></p>
+<ul>
+<li><a href="WiFi-Setup.html">WiFi Setup</a></li>
+<li><a href="USB-Mode.html">USB Mode</a></li>
+<li><a href="VNC-and-Remote-Desktop.html">VNC &amp; Remote Desktop</a></li>
+<li><a href="zBitx-Remote-App.html">zBitx Remote App (Android)</a></li>
+<li><a href="TCI-and-SDR-Apps.html">TCI &amp; SDR Apps</a></li>
+</ul>
+<p><strong>Miscellaneous</strong></p>
+<ul>
+<li><a href="PA-hardware-Calibration.html">PA Hardware Calibration</a></li>
+<li><a href="PA-Bias-Adjustment.html">PA Bias Adjustment</a></li>
+<li><a href="Tombstone-and-Shield-Mod.html">V1 Tombstone and Shield Mod</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+<li><a href="Glossary.html">Glossary</a></li>
+</ul><p class="ver">zBitx software v5.18</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#important-files-their-purpose-and-locations">Important Files, Their Purpose, and Locations</a><a href="#backup-requirements">Backup Requirements</a><a href="#backup-procedures">Backup Procedures</a><a href="#important-note">Important Note</a></nav><article><h1 id="backing-up-your-zbitx-configuration-files">Backing Up Your zBitx Configuration Files<a class="hl" href="#backing-up-your-zbitx-configuration-files" aria-label="Link to this section">#</a></h1>
+<p>Backing up your configuration files helps prevent headaches and saves time when changing, reloading, or upgrading your zBitx operating system.  </p>
+<h2 id="important-files-their-purpose-and-locations">Important Files, Their Purpose, and Locations<a class="hl" href="#important-files-their-purpose-and-locations" aria-label="Link to this section">#</a></h2>
+<h3 id="essential-configuration-files-highly-recommended-for-backup"><strong>Essential Configuration Files</strong> (Highly Recommended for Backup)<a class="hl" href="#essential-configuration-files-highly-recommended-for-backup" aria-label="Link to this section">#</a></h3>
+<p>These files store critical settings and logs unique to your setup:  </p>
+<ul>
+<li><strong>hw_settings.ini</strong>  </li>
+<li>Contains power output calibration data unique to each sBitx mainboard.  </li>
+<li>
+<p><strong>Location:</strong> <em>/home/pi/sbitx/data</em>  </p>
+</li>
+<li>
+<p><strong>user_settings.ini</strong>  </p>
+</li>
+<li>Stores callsign information, band-stacking frequency data, and other custom settings in the GUI.  </li>
+<li>
+<p><strong>Location:</strong> <em>/home/pi/sbitx/data</em>  </p>
+</li>
+<li>
+<p><strong>sbitx.db</strong>  </p>
+</li>
+<li>Stores QSO logs.  </li>
+<li>
+<p><strong>Location:</strong> <em>/home/pi/sbitx/data</em>  </p>
+</li>
+<li>
+<p><strong>"filename".mc</strong>  </p>
+</li>
+<li>Contains macros used in FT8 and CW modes.  </li>
+<li><strong>Location:</strong> <em>/home/pi/sbitx/web</em>  </li>
+</ul>
+<hr>
+<h2 id="backup-requirements"><strong>Backup Requirements</strong><a class="hl" href="#backup-requirements" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>A USB storage drive (1GB or larger)  </li>
+<li>Micro USB to USB OTG adapter https://a.co/d/0evBM0Le</li>
+<li>zBitx transceiver</li>
+</ul>
+<hr>
+<h2 id="backup-procedures"><strong>Backup Procedures</strong><a class="hl" href="#backup-procedures" aria-label="Link to this section">#</a></h2>
+<h3 id="1-using-ezdata-recommended"><strong>1. Using EZData (Recommended)</strong><a class="hl" href="#1-using-ezdata-recommended" aria-label="Link to this section">#</a></h3>
+<p>The zBitx-Toolbox application, EZ Data, provides an easy way to back up essential files.  Get it from https://github.com/drexjj/zbitx-toolbox</p>
+<h4 id="steps"><strong>Steps:</strong><a class="hl" href="#steps" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Power on the zBitx.  </li>
+<li>Insert the USB storage drive into the micro-USB adapter and then insert it into the port labelled USB</li>
+<li>Open the VNC Window in a web browser from https://zbitx.local:8443</li>
+<li>Open <strong>zBitx-Toolbox</strong>, then launch <strong>EZ Data</strong>.  </li>
+<li>Click <strong>Refresh</strong> and select your USB drive.  </li>
+<li>Press <strong>"Backup Files To The Selected USB Drive"</strong> and wait for a completion message.  </li>
+</ol>
+<h3 id="2-manual-backup-alternative-method"><strong>2. Manual Backup (Alternative Method)</strong><a class="hl" href="#2-manual-backup-alternative-method" aria-label="Link to this section">#</a></h3>
+<p>For manual backups, you can use the file manager to copy files to your USB storage drive.  </p>
+<h4 id="steps-1"><strong>Steps:</strong><a class="hl" href="#steps-1" aria-label="Link to this section">#</a></h4>
+<ol>
+<li>Power on the zBitx.  </li>
+<li>Insert the USB storage drive into the micro-USB adapter and then insert it into the port labelled USB  </li>
+<li>Open <strong>File Manager</strong> and navigate to the directories listed above.  </li>
+<li>Open another <strong>File Manager</strong> window and go to <strong>/media/pi/"USB drive name"</strong>.  </li>
+<li>Right-click the necessary files in the zBitx directories, select <strong>Copy</strong>, then <strong>Paste</strong> them into the USB drive folder. </li>
+</ol>
+<hr>
+<h2 id="important-note"><strong>Important Note</strong><a class="hl" href="#important-note" aria-label="Link to this section">#</a></h2>
+<p>When changing operating systems or reflashing the SD card, you must restore at least the <strong>hw_settings.ini</strong> file to retain calibration data.  </p></article>
+    <footer><p>zBitx custom software by JJ, W9JES, Mike, KB2ML and contributors. Something wrong or out of date? <a href="https://github.com/drexjj/zbitx/issues" target="_blank" rel="noopener">Tell us on GitHub</a> or on <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord</a>. · <a href="https://github.com/drexjj/zbitx/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>
